@@ -1,0 +1,29 @@
+import 'package:bee_fit/core/utils/formatters.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+void main() {
+  setUpAll(() => initializeDateFormatting('pt_BR'));
+
+  test('números pt-BR', () {
+    expect(Formatters.integer(1850), '1.850');
+    expect(Formatters.decimal(72.5), '72,5');
+    expect(Formatters.decimal(72), '72');
+  });
+
+  test('unidades', () {
+    expect(Formatters.kg(62.5), '62,5 kg');
+    expect(Formatters.kg(69), '69 kg');
+    expect(Formatters.kcal(1850), '1.850 kcal');
+    expect(Formatters.heightCm(174), '1,74 m');
+    expect(Formatters.heightCm(180), '1,80 m');
+    expect(Formatters.age(28), '28 anos');
+  });
+
+  test('datas e horas', () {
+    final d = DateTime(2026, 9, 28, 8, 40);
+    expect(Formatters.date(d), '28/09/2026');
+    expect(Formatters.longDate(DateTime(2026, 3, 2)), '2 de março de 2026');
+    expect(Formatters.time(d), '08:40');
+  });
+}
