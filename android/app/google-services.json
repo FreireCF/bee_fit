@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "422122239263",
+    "project_id": "bee-fit-8b816",
+    "storage_bucket": "bee-fit-8b816.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:422122239263:android:c7dee49d4a1fd45e7a2c2a",
+        "android_client_info": {
+          "package_name": "br.com.beefit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "422122239263-8226q5lm9cb064pt0b5d3lt0rccsrln8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBG2SzsRvWUpYPKFtdkOrbIRTmoQvFaOcI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "422122239263-8226q5lm9cb064pt0b5d3lt0rccsrln8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
