@@ -726,8 +726,8 @@ O documento `users/{uid}` em si também é coberto pela regra acima.
 
 **Requisição** (`http`, `POST https://api.anthropic.com/v1/messages`, timeout de 30 s):
 - Headers: `x-api-key: <ANTHROPIC_API_KEY>`, `anthropic-version: 2023-06-01`, `content-type: application/json`.
-- `model: "claude-sonnet-5-5"`, `max_tokens: 1024`, `temperature: 0`.
-- **Saída estruturada por tool use:** uma ferramenta `registrar_estimativa` com `input_schema` (abaixo) e `tool_choice: {"type": "tool", "name": "registrar_estimativa"}`. O app lê `content[].input` do bloco `tool_use`.
+- `model: "claude-sonnet-5-5"`, `max_tokens: 4096`, `output_config: {"effort": "low"}`. Sem `temperature` (o modelo rejeita valores diferentes do padrão).
+- **Saída estruturada por tool use:** uma ferramenta `registrar_estimativa` com `input_schema` (abaixo), `"strict": true` e `tool_choice: {"type": "auto"}` (o modelo rejeita forçar a ferramenta com `"tool"`/`"any"`; o prompt de sistema manda sempre chamá-la). O app lê `content[].input` do bloco `tool_use`.
 - Foto: bloco `{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":"…"}}` seguido de um bloco de texto com a instrução. Texto: só o bloco de texto.
 
 **`input_schema` da ferramenta:**

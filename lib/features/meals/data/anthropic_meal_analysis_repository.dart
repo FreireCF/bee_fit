@@ -71,10 +71,10 @@ class AnthropicMealAnalysisRepository implements MealAnalysisRepository {
   static Map<String, Object> requestBody(List<Map<String, Object>> content) => {
     'model': MealAnalysisPrompt.model,
     'max_tokens': MealAnalysisPrompt.maxTokens,
-    'temperature': 0,
+    'output_config': {'effort': MealAnalysisPrompt.effort},
     'system': MealAnalysisPrompt.system,
     'tools': [MealAnalysisPrompt.tool],
-    'tool_choice': {'type': 'tool', 'name': MealAnalysisPrompt.toolName},
+    'tool_choice': {'type': 'auto'},
     'messages': [
       {'role': 'user', 'content': content},
     ],

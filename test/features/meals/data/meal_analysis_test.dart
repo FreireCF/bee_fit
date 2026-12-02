@@ -169,14 +169,14 @@ void main() {
       });
       final body = jsonDecode(call.captured[2] as String) as Map;
       expect(body['model'], 'claude-sonnet-5-5');
-      expect(body['max_tokens'], 1024);
-      expect(body['temperature'], 0);
+      expect(body['max_tokens'], 4096);
+      expect(body.containsKey('temperature'), isFalse);
+      expect(body['output_config'], {'effort': 'low'});
       expect(body['system'], MealAnalysisPrompt.system);
-      expect(body['tool_choice'], {
-        'type': 'tool',
-        'name': 'registrar_estimativa',
-      });
-      expect((body['tools'] as List).single['name'], 'registrar_estimativa');
+      expect(body['tool_choice'], {'type': 'auto'});
+      final tool = (body['tools'] as List).single as Map;
+      expect(tool['name'], 'registrar_estimativa');
+      expect(tool['strict'], isTrue);
       final content = (body['messages'] as List).single['content'] as List;
       expect(content.single, {
         'type': 'text',

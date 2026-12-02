@@ -1,7 +1,11 @@
 /// Prompt e contrato da análise de refeição (spec §10.4).
 abstract final class MealAnalysisPrompt {
   static const String model = 'claude-sonnet-5-5';
-  static const int maxTokens = 1024;
+  static const int maxTokens = 4096;
+
+  /// Esforço de raciocínio: estimar calorias é tarefa simples, e `low`
+  /// mantém a resposta rápida (bem abaixo do timeout de 30 s).
+  static const String effort = 'low';
   static const String toolName = 'registrar_estimativa';
 
   static const String system = '''
@@ -25,6 +29,9 @@ Regras:
   static const Map<String, Object> tool = {
     'name': toolName,
     'description': 'Registra a estimativa nutricional da refeição.',
+    // O modelo não aceita forçar a ferramenta (`tool_choice` "tool"); o
+    // prompt manda chamá-la e `strict` garante que o input siga o schema.
+    'strict': true,
     'input_schema': {
       'type': 'object',
       'properties': {
@@ -49,11 +56,13 @@ Regras:
               'carbo',
               'gordura',
             ],
+            'additionalProperties': false,
           },
         },
         'observacao': {'type': 'string'},
       },
       'required': ['eh_comida', 'itens'],
+      'additionalProperties': false,
     },
   };
 }
