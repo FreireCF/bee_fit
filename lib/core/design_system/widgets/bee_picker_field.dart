@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/design_system/tokens/tokens.dart';
+import '../tokens/tokens.dart';
 
-/// Campo de data ou hora que abre o seletor ao tocar (T17).
-class PickerField extends StatelessWidget {
-  const PickerField({
+/// Campo de data ou hora que abre o seletor ao tocar (cardio, refeição).
+class BeePickerField extends StatelessWidget {
+  const BeePickerField({
     super.key,
     required this.label,
     required this.value,
@@ -51,10 +51,16 @@ class PickerField extends StatelessWidget {
                   color: AppColors.textSecondary,
                 ),
               ),
-              child: Text(
-                value,
-                style: AppTypography.fieldInput.copyWith(
-                  color: AppColors.textPrimary,
+              // Uma linha só: em telas estreitas o valor encolhe.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  value,
+                  maxLines: 1,
+                  style: AppTypography.fieldInput.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
                 ),
               ),
             ),

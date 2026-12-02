@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/errors/firebase_error_mapper.dart';
 import '../domain/cardio_entry.dart';
 import '../domain/workout_repositories.dart';
 import 'dtos/cardio_dto.dart';
@@ -34,5 +35,28 @@ class FirestoreCardioRepository implements CardioRepository {
       debugPrint('Falha ao gravar o cardio: $e\n$st');
     });
     return entry.copyWith(id: doc.id);
+  }
+
+  @override
+  Stream<List<CardioEntry>> watchCardioBetween(
+    String uid,
+    DateTime start,
+    DateTime end,
+  ) {
+    return _cardio(uid)
+        .where('dataHora', isGreaterThanOrEqualTo: Timestamp.fromDate(start))
+        .where('dataHora', isLessThan: Timestamp.fromDate(end))
+        .orderBy('dataHora')
+        .snapshots()
+        .map(
+          (snapshot) => [
+            for (final doc in snapshot.docs)
+              CardioDto.fromJson(doc.data()).toEntity(doc.id),
+          ],
+        )
+        .handleError(
+          (Object e, StackTrace st) =>
+              throw FirebaseErrorMapper.fromError(e, st),
+        );
   }
 }

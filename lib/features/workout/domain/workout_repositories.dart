@@ -37,4 +37,11 @@ abstract interface class WorkoutRepository {
 abstract interface class CardioRepository {
   /// Grava o registro e devolve-o com o id gerado.
   Future<CardioEntry> addCardio(String uid, CardioEntry entry);
+
+  /// Registros com `dataHora` em [start, end), em ordem de horário.
+  Stream<List<CardioEntry>> watchCardioBetween(
+    String uid,
+    DateTime start,
+    DateTime end,
+  );
 }

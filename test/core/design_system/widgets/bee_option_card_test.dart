@@ -42,4 +42,29 @@ void main() {
     );
     expect(find.byIcon(Icons.radio_button_unchecked_rounded), findsOneWidget);
   });
+
+  testWidgets('vertical: ícone e título, sem rádio; seleção no BeeCard', (
+    tester,
+  ) async {
+    var taps = 0;
+    await pumpBee(
+      tester,
+      SizedBox(
+        width: 96,
+        child: BeeOptionCard(
+          title: 'Café da manhã',
+          icon: Icons.free_breakfast_rounded,
+          selected: true,
+          direction: Axis.vertical,
+          onTap: () => taps++,
+        ),
+      ),
+    );
+    expect(find.byIcon(Icons.free_breakfast_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.radio_button_checked_rounded), findsNothing);
+    expect(tester.widget<BeeCard>(find.byType(BeeCard)).selected, isTrue);
+    await tester.tap(find.text('Café da manhã'));
+    expect(taps, 1);
+    expect(tester.takeException(), isNull);
+  });
 }

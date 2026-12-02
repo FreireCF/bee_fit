@@ -52,14 +52,17 @@ class BeeButton extends StatelessWidget {
                 Icon(icon, size: AppSizes.iconSm, color: colors.foreground),
                 const SizedBox(width: AppSpacing.sm),
               ],
+              // Em telas estreitas o rótulo encolhe em vez de ser cortado.
               Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: AppTypography.button.copyWith(
-                    color: colors.foreground,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    style: AppTypography.button.copyWith(
+                      color: colors.foreground,
+                    ),
                   ),
                 ),
               ),

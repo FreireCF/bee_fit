@@ -15,7 +15,6 @@ import '../../domain/catalog.dart';
 import '../providers/cardio_form_controller.dart';
 import '../providers/workout_providers.dart';
 import '../widgets/kcal_estimate_card.dart';
-import '../widgets/picker_field.dart';
 
 /// T17: registrar cardio (spec §4.4). Salvar volta para a T12; sair com
 /// algum campo preenchido pede confirmação (spec §6).
@@ -347,7 +346,7 @@ class _CardioFormState extends ConsumerState<_CardioForm> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: PickerField(
+                        child: BeePickerField(
                           label: 'Data',
                           value: Formatters.date(_dateTime),
                           icon: Icons.calendar_today_outlined,
@@ -357,7 +356,7 @@ class _CardioFormState extends ConsumerState<_CardioForm> {
                       ),
                       const SizedBox(width: AppSpacing.md),
                       Expanded(
-                        child: PickerField(
+                        child: BeePickerField(
                           label: 'Hora',
                           value: Formatters.time(_dateTime),
                           icon: Icons.schedule_rounded,

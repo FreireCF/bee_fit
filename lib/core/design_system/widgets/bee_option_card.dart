@@ -13,6 +13,7 @@ class BeeOptionCard extends StatelessWidget {
     required this.onTap,
     this.subtitle,
     this.icon,
+    this.direction = Axis.horizontal,
   });
 
   final String title;
@@ -21,8 +22,14 @@ class BeeOptionCard extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// [Axis.vertical]: cartão compacto (ícone em cima, título embaixo, sem o
+  /// rádio), para linhas com rolagem horizontal (tipo de refeição). O pai
+  /// define a largura.
+  final Axis direction;
+
   @override
   Widget build(BuildContext context) {
+    if (direction == Axis.vertical) return _buildVertical();
     return Semantics(
       inMutuallyExclusiveGroup: true,
       child: BeeCard(
@@ -79,6 +86,56 @@ class BeeOptionCard extends StatelessWidget {
                   : Icons.radio_button_unchecked_rounded,
               size: AppSizes.iconMd,
               color: selected ? AppColors.primary : AppColors.textTertiary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVertical() {
+    return Semantics(
+      inMutuallyExclusiveGroup: true,
+      selected: selected,
+      button: true,
+      child: BeeCard(
+        selected: selected,
+        onTap: onTap,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.lg,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[
+              Container(
+                width: AppSizes.optionIconBox,
+                height: AppSizes.optionIconBox,
+                decoration: BoxDecoration(
+                  color: selected ? AppColors.surface : AppColors.primarySoft,
+                  borderRadius: AppRadius.mdAll,
+                ),
+                child: Icon(
+                  icon,
+                  size: AppSizes.iconSm,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+            ],
+            Text(
+              title,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.chip.copyWith(
+                color: selected ? AppColors.primary : AppColors.textPrimary,
+                fontWeight: selected
+                    ? AppTypography.badge.fontWeight
+                    : AppTypography.chip.fontWeight,
+              ),
             ),
           ],
         ),

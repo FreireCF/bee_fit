@@ -12,6 +12,7 @@ export 'bee_icon_button.dart';
 export 'bee_loading.dart';
 export 'bee_logo.dart';
 export 'bee_option_card.dart';
+export 'bee_picker_field.dart';
 export 'bee_screen_title.dart';
 export 'bee_section_header.dart';
 export 'bee_segmented_control.dart';

@@ -68,6 +68,30 @@ final class ValidationException extends AppException {
   const ValidationException(super.message);
 }
 
+/// Motivos de falha da análise de refeição por IA (spec §10.4, §10.5).
+enum AiErrorCode { noFood, invalidResponse, timeout, missingKey, invalidKey }
+
+/// Falha da análise de refeição por IA.
+final class AiException extends AppException {
+  const AiException(this.code, String message) : super(message);
+
+  factory AiException.fromCode(AiErrorCode code) =>
+      AiException(code, messageFor(code));
+
+  final AiErrorCode code;
+
+  static String messageFor(AiErrorCode code) => switch (code) {
+    AiErrorCode.noFood =>
+      'Não identificamos alimentos. Tente outra foto ou descreva a refeição.',
+    AiErrorCode.invalidResponse =>
+      'Não conseguimos entender a análise. Tente novamente.',
+    AiErrorCode.timeout => 'A análise demorou demais. Tente novamente.',
+    AiErrorCode.missingKey =>
+      'Análise indisponível: chave da API não configurada',
+    AiErrorCode.invalidKey => 'Análise indisponível: chave da API inválida.',
+  };
+}
+
 /// Qualquer outro erro.
 final class UnknownException extends AppException {
   const UnknownException([super.message = 'Algo deu errado. Tente novamente.']);

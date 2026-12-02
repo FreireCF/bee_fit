@@ -7,6 +7,7 @@ import 'package:bee_fit/core/design_system/widgets/bee_bottom_nav.dart';
 import 'package:bee_fit/features/auth/domain/auth_user.dart';
 import 'package:bee_fit/features/auth/presentation/screens/login_screen.dart';
 import 'package:bee_fit/features/auth/presentation/screens/splash_screen.dart';
+import 'package:bee_fit/features/meals/presentation/screens/meal_form_screen.dart';
 import 'package:bee_fit/features/profile/presentation/screens/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -337,7 +338,7 @@ void main() {
         final app = TestApp.signedIn();
         await app.pump(tester, start: path);
         expect(app.location, path);
-        expect(find.byType(PlaceholderScreen), findsWidgets);
+        expect(find.byType(MealFormScreen), findsOneWidget);
         expect(find.byType(BeeBottomNav), findsNothing);
       });
     }

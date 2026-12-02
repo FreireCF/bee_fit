@@ -60,4 +60,13 @@ abstract final class AppSizes {
 
   /// Coluna da data nas linhas do histórico do exercício.
   static const double historyDateWidth = 56;
+
+  /// Círculo do dia na faixa da semana (T07).
+  static const double weekDayCircle = 34;
+
+  /// Largura do cartão de tipo de refeição (T08).
+  static const double mealTypeCard = 96;
+
+  /// Campo de gramas na lista de itens da refeição (T10).
+  static const double gramsField = 88;
 }

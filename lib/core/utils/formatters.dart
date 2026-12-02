@@ -19,6 +19,9 @@ abstract final class Formatters {
   /// 62.5 → "62,5 kg"
   static String kg(num value) => '${decimal(value)} kg';
 
+  /// 150 → "150 g" · 12.5 → "12,5 g"
+  static String grams(num value) => '${decimal(value)} g';
+
   /// 1850 → "1.850 kcal"
   static String kcal(num value) => '${integer(value)} kcal';
 

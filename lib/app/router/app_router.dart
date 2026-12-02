@@ -8,6 +8,8 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/signup_step1_screen.dart';
 import '../../features/auth/presentation/screens/signup_step2_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/meals/presentation/screens/meal_form_screen.dart';
+import '../../features/meals/presentation/screens/meal_history_screen.dart';
 import '../../features/profile/presentation/providers/profile_providers.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/workout/presentation/screens/cardio_form_screen.dart';
@@ -108,20 +110,7 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.meals,
-                builder: (context, state) => PlaceholderScreen(
-                  title: 'Histórico de refeições',
-                  isTabRoot: true,
-                  actions: [
-                    PlaceholderAction(
-                      'Registrar refeição',
-                      (c) => c.push(AppRoutes.newMeal),
-                    ),
-                    PlaceholderAction(
-                      'Editar refeição (exemplo)',
-                      (c) => c.push(AppRoutes.editMeal('exemplo')),
-                    ),
-                  ],
-                ),
+                builder: (context, state) => const MealHistoryScreen(),
               ),
             ],
           ),
@@ -201,21 +190,17 @@ GoRouter appRouter(Ref ref) {
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) {
           final q = state.uri.queryParameters;
-          return PlaceholderScreen(
-            title: 'Adicionar refeição',
-            details:
-                'tipo: ${q[AppRoutes.mealTypeQuery] ?? '-'} · '
-                'data: ${q[AppRoutes.dateQuery] ?? '-'}',
+          return MealFormScreen(
+            date: q[AppRoutes.dateQuery],
+            type: q[AppRoutes.mealTypeQuery],
           );
         },
       ),
       GoRoute(
         path: AppRoutes.editMealPattern,
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => PlaceholderScreen(
-          title: 'Editar refeição',
-          details: 'id: ${state.pathParameters[AppRoutes.idParam]}',
-        ),
+        builder: (context, state) =>
+            MealFormScreen(mealId: state.pathParameters[AppRoutes.idParam]),
       ),
     ],
   );
