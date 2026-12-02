@@ -33,4 +33,17 @@ abstract final class AppSizes {
 
   /// Diâmetro do avatar com iniciais (Perfil).
   static const double avatar = 64;
+
+  /// Miniatura do exercício na lista (T13) e no card do exercício (T14).
+  static const double thumbnailSm = 56;
+  static const double thumbnailLg = 76;
+
+  /// Altura mínima do cartão de grupo muscular (T12).
+  static const double groupCardHeight = 132;
+
+  /// Altura das linhas da tabela de séries (T14).
+  static const double setRowHeight = 60;
+
+  /// Ícones pequenos de badges e chips.
+  static const double iconXs = 14;
 }

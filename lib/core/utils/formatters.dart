@@ -37,4 +37,22 @@ abstract final class Formatters {
 
   /// "08:40"
   static String time(DateTime d) => DateFormat('HH:mm', _locale).format(d);
+
+  /// 65 min → "1h 05min" · 45 min → "45min"
+  static String duration(Duration d) {
+    final hours = d.inHours;
+    final minutes = d.inMinutes.remainder(60);
+    if (hours == 0) return '${minutes}min';
+    return '${hours}h ${minutes.toString().padLeft(2, '0')}min';
+  }
+
+  /// Cronômetro: 72 s → "01:12" · 1 h 2 min 3 s → "1:02:03"
+  static String stopwatch(Duration d) {
+    final safe = d.isNegative ? Duration.zero : d;
+    String two(int n) => n.toString().padLeft(2, '0');
+    final mm = two(safe.inMinutes.remainder(60));
+    final ss = two(safe.inSeconds.remainder(60));
+    if (safe.inHours > 0) return '${safe.inHours}:$mm:$ss';
+    return '$mm:$ss';
+  }
 }

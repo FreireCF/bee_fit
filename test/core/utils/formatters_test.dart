@@ -26,4 +26,16 @@ void main() {
     expect(Formatters.longDate(DateTime(2026, 3, 2)), '2 de março de 2026');
     expect(Formatters.time(d), '08:40');
   });
+
+  test('durações', () {
+    expect(Formatters.duration(const Duration(minutes: 65)), '1h 05min');
+    expect(Formatters.duration(const Duration(minutes: 45)), '45min');
+    expect(Formatters.stopwatch(const Duration(seconds: 72)), '01:12');
+    expect(Formatters.stopwatch(Duration.zero), '00:00');
+    expect(
+      Formatters.stopwatch(const Duration(hours: 1, minutes: 2, seconds: 3)),
+      '1:02:03',
+    );
+    expect(Formatters.stopwatch(const Duration(seconds: -5)), '00:00');
+  });
 }

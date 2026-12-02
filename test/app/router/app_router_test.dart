@@ -8,18 +8,31 @@ import 'package:bee_fit/features/auth/domain/auth_user.dart';
 import 'package:bee_fit/features/auth/presentation/screens/login_screen.dart';
 import 'package:bee_fit/features/auth/presentation/screens/splash_screen.dart';
 import 'package:bee_fit/features/profile/presentation/screens/profile_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_auth_repository.dart';
 import '../../fakes/fake_profile_repository.dart';
+import '../../fakes/fake_workout_repository.dart';
+import '../../fakes/test_catalog.dart';
 import '../../helpers/test_app.dart';
 
 /// Sessão que nunca termina de carregar.
 class _LoadingAuthRepository extends FakeAuthRepository {
   @override
   Stream<AuthUser?> authStateChanges() => StreamController<AuthUser?>().stream;
+}
+
+/// Logado, com uma sessão de Peito em andamento.
+TestApp _withSession({bool doneSet = false}) => TestApp.signedIn(
+  workouts: FakeWorkoutRepository(active: samplePeitoSession(doneSet: doneSet)),
+);
+
+/// Na T12, abre a sessão em andamento e entra no supino.
+Future<void> _openExercise(WidgetTester tester) async {
+  await _tapText(tester, 'Continuar treino');
+  await _tapText(tester, 'Exercício supino');
 }
 
 Future<void> _tapTab(WidgetTester tester, String label) async {
@@ -130,9 +143,9 @@ void main() {
     });
 
     testWidgets('trocar de aba preserva a pilha de cada aba', (tester) async {
-      final app = TestApp.signedIn();
+      final app = _withSession();
       await app.pump(tester, start: AppRoutes.workouts);
-      await _tapText(tester, 'Iniciar treino');
+      await _tapText(tester, 'Continuar treino');
       expect(app.location, AppRoutes.session);
 
       await _tapTab(tester, 'Refeições');
@@ -143,11 +156,10 @@ void main() {
     });
 
     testWidgets('tocar na aba ativa volta para a raiz dela', (tester) async {
-      final app = TestApp.signedIn();
+      final app = _withSession();
       await app.pump(tester, start: AppRoutes.workouts);
-      await _tapText(tester, 'Iniciar treino');
-      await _tapText(tester, 'Exercício (exemplo)');
-      expect(app.location, AppRoutes.exercise('supino_reto'));
+      await _openExercise(tester);
+      expect(app.location, AppRoutes.exercise('supino'));
 
       await _tapTab(tester, 'Treinos');
       expect(app.location, AppRoutes.workouts);
@@ -197,10 +209,9 @@ void main() {
     testWidgets('voltar numa tela empilhada volta dentro da aba', (
       tester,
     ) async {
-      final app = TestApp.signedIn();
+      final app = _withSession();
       await app.pump(tester, start: AppRoutes.workouts);
-      await _tapText(tester, 'Iniciar treino');
-      await _tapText(tester, 'Exercício (exemplo)');
+      await _openExercise(tester);
 
       await _systemBack(tester);
       expect(app.location, AppRoutes.session);
@@ -211,10 +222,12 @@ void main() {
 
   group('regras de retorno (spec §6)', () {
     testWidgets('Finalizar → Resumo tira a Sessão da pilha', (tester) async {
-      final app = TestApp.signedIn();
+      final app = _withSession(doneSet: true);
       await app.pump(tester, start: AppRoutes.workouts);
-      await _tapText(tester, 'Iniciar treino');
-      await _tapText(tester, 'Finalizar treino');
+      await _tapText(tester, 'Continuar treino');
+      await _tapText(tester, 'Finalizar');
+      // Exercícios sem série: confirmação.
+      await _tapText(tester, 'Finalizar');
       expect(app.location, AppRoutes.sessionSummary);
 
       await _systemBack(tester);
@@ -224,21 +237,21 @@ void main() {
     testWidgets('Progresso aberto pelo Exercício volta ao Exercício', (
       tester,
     ) async {
-      final app = TestApp.signedIn();
+      final app = _withSession();
       await app.pump(tester, start: AppRoutes.workouts);
-      await _tapText(tester, 'Iniciar treino');
-      await _tapText(tester, 'Exercício (exemplo)');
+      await _openExercise(tester);
       await _tapText(tester, 'Progresso');
-      expect(app.location, AppRoutes.progressOf('supino_reto'));
+      expect(app.location, AppRoutes.progressOf('supino'));
 
       await _systemBack(tester);
-      expect(app.location, AppRoutes.exercise('supino_reto'));
+      expect(app.location, AppRoutes.exercise('supino'));
     });
 
     testWidgets('Progresso aberto por Treinos volta a Treinos', (tester) async {
       final app = TestApp.signedIn();
       await app.pump(tester, start: AppRoutes.workouts);
-      await _tapText(tester, 'Progresso');
+      await tester.tap(find.bySemanticsLabel('Progresso'));
+      await tester.pumpAndSettle();
       expect(app.location, AppRoutes.progress);
 
       await _systemBack(tester);

@@ -10,6 +10,10 @@ import '../../features/auth/presentation/screens/signup_step2_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/profile/presentation/providers/profile_providers.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/workout/presentation/screens/exercise_log_screen.dart';
+import '../../features/workout/presentation/screens/session_screen.dart';
+import '../../features/workout/presentation/screens/session_summary_screen.dart';
+import '../../features/workout/presentation/screens/workout_select_screen.dart';
 import 'app_routes.dart';
 import 'auth_redirect.dart';
 import 'placeholder_screen.dart';
@@ -122,70 +126,23 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.workouts,
-                builder: (context, state) => PlaceholderScreen(
-                  title: 'Treinos',
-                  isTabRoot: true,
-                  actions: [
-                    PlaceholderAction(
-                      'Iniciar treino',
-                      (c) => c.push(AppRoutes.session),
-                    ),
-                    PlaceholderAction(
-                      'Cardio',
-                      (c) => c.push(AppRoutes.cardio),
-                    ),
-                    PlaceholderAction(
-                      'Progresso',
-                      (c) => c.push(AppRoutes.progressOf()),
-                    ),
-                  ],
-                ),
+                builder: (context, state) => const WorkoutSelectScreen(),
                 routes: [
                   // Declarada antes de `sessao` para que o Resumo fique
                   // direto sobre Treinos: `go` tira a Sessão da pilha.
                   GoRoute(
                     path: AppRoutes.sessionSummarySegment,
-                    builder: (context, state) => PlaceholderScreen(
-                      title: 'Resumo do treino',
-                      actions: [
-                        PlaceholderAction(
-                          'Concluir',
-                          (c) => c.go(AppRoutes.workouts),
-                        ),
-                      ],
-                    ),
+                    builder: (context, state) => const SessionSummaryScreen(),
                   ),
                   GoRoute(
                     path: AppRoutes.sessionSegment,
-                    builder: (context, state) => PlaceholderScreen(
-                      title: 'Sessão de treino',
-                      actions: [
-                        PlaceholderAction(
-                          'Exercício (exemplo)',
-                          (c) => c.push(AppRoutes.exercise('supino_reto')),
-                        ),
-                        PlaceholderAction(
-                          'Finalizar treino',
-                          (c) => c.go(AppRoutes.sessionSummary),
-                        ),
-                      ],
-                    ),
+                    builder: (context, state) => const SessionScreen(),
                     routes: [
                       GoRoute(
                         path: AppRoutes.exerciseSegment,
-                        builder: (context, state) {
-                          final id = state.pathParameters[AppRoutes.idParam]!;
-                          return PlaceholderScreen(
-                            title: 'Exercício',
-                            details: 'id: $id',
-                            actions: [
-                              PlaceholderAction(
-                                'Progresso',
-                                (c) => c.push(AppRoutes.progressOf(id)),
-                              ),
-                            ],
-                          );
-                        },
+                        builder: (context, state) => ExerciseLogScreen(
+                          exerciseId: state.pathParameters[AppRoutes.idParam]!,
+                        ),
                       ),
                     ],
                   ),
