@@ -25,6 +25,10 @@ void main() {
     expect(Formatters.date(d), '28/09/2026');
     expect(Formatters.longDate(DateTime(2026, 3, 2)), '2 de março de 2026');
     expect(Formatters.time(d), '08:40');
+    expect(Formatters.shortDate(d), '28 set');
+    expect(Formatters.shortDate(DateTime(2026, 5, 1)), '1 mai');
+    expect(Formatters.shortMonth(d), 'Set');
+    expect(Formatters.shortMonth(DateTime(2026, 3, 2)), 'Mar');
   });
 
   test('durações', () {

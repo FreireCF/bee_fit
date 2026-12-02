@@ -1,6 +1,7 @@
 import '../domain/active_session.dart';
 import '../domain/catalog.dart';
 import '../domain/exercise_history.dart';
+import '../domain/exercise_progress_calculator.dart';
 import '../domain/session_status_resolver.dart';
 import '../../../core/utils/formatters.dart';
 
@@ -44,4 +45,45 @@ abstract final class WorkoutLabels {
   /// "9 modalidades".
   static String modalityCount(int n) =>
       n == 1 ? '1 modalidade' : '$n modalidades';
+
+  /// Controle segmentado do Progresso (T18).
+  static const Map<ProgressMetric, String> metrics = {
+    ProgressMetric.weight: 'Carga',
+    ProgressMetric.reps: 'Repetições',
+    ProgressMetric.volume: 'Volume',
+  };
+
+  static const Map<ProgressPeriod, String> periods = {
+    ProgressPeriod.oneMonth: '1M',
+    ProgressPeriod.threeMonths: '3M',
+    ProgressPeriod.sixMonths: '6M',
+  };
+
+  /// Número sem unidade: carga com decimal, reps e volume inteiros.
+  static String metricNumber(ProgressMetric metric, double value) =>
+      switch (metric) {
+        ProgressMetric.weight => Formatters.decimal(value),
+        ProgressMetric.reps ||
+        ProgressMetric.volume => Formatters.integer(value),
+      };
+
+  static String metricUnit(ProgressMetric metric) =>
+      metric == ProgressMetric.reps ? 'reps' : 'kg';
+
+  /// "+7,5 kg em 3 meses" · "-2 reps em 1 mês".
+  static String delta(
+    ProgressMetric metric,
+    double delta,
+    ProgressPeriod period,
+  ) {
+    final sign = delta >= 0 ? '+' : '';
+    final months = period.months == 1 ? '1 mês' : '${period.months} meses';
+    return '$sign${metricNumber(metric, delta)} ${metricUnit(metric)} '
+        'em $months';
+  }
+
+  /// "3×8 repetições" (séries × reps da melhor série).
+  static String historySets(ExerciseSessionPoint point) =>
+      '${point.sets}×${point.bestSetReps} '
+      '${point.bestSetReps == 1 ? 'repetição' : 'repetições'}';
 }

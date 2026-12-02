@@ -15,6 +15,7 @@ class FakeWorkoutRepository implements WorkoutRepository {
   ActiveSession? _active;
   final List<WorkoutSession> sessions;
   final _changes = StreamController<ActiveSession?>.broadcast();
+  final _sessionChanges = StreamController<void>.broadcast();
   int saves = 0;
   var _nextId = 1;
 
@@ -52,8 +53,23 @@ class FakeWorkoutRepository implements WorkoutRepository {
   ) async {
     final saved = session.copyWith(id: 's${_nextId++}');
     sessions.add(saved);
+    _sessionChanges.add(null);
     _emit(null);
     return saved;
+  }
+
+  /// Se definido, `watchSessions` emite este erro.
+  AppException? sessionsError;
+
+  List<WorkoutSession> get _newestFirst =>
+      [...sessions]..sort((a, b) => b.startedAt.compareTo(a.startedAt));
+
+  @override
+  Stream<List<WorkoutSession>> watchSessions(String uid) async* {
+    final error = sessionsError;
+    if (error != null) throw error;
+    yield _newestFirst;
+    yield* _sessionChanges.stream.map((_) => _newestFirst);
   }
 
   @override

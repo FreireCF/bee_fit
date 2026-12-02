@@ -1,4 +1,5 @@
 import 'active_session.dart';
+import 'cardio_entry.dart';
 import 'catalog.dart';
 import 'workout_session.dart';
 
@@ -21,9 +22,19 @@ abstract interface class WorkoutRepository {
   /// sessão com o id gerado.
   Future<WorkoutSession> finishSession(String uid, WorkoutSession session);
 
+  /// Todas as sessões finalizadas, mais recente primeiro (Progresso).
+  Stream<List<WorkoutSession>> watchSessions(String uid);
+
   /// Sessões finalizadas que contêm o exercício, mais recente primeiro.
   Future<List<WorkoutSession>> sessionsWithExercise(
     String uid,
     String exerciseId,
   );
+}
+
+/// Registros de cardio do usuário (spec §10.1). Erros chegam como
+/// `AppException`.
+abstract interface class CardioRepository {
+  /// Grava o registro e devolve-o com o id gerado.
+  Future<CardioEntry> addCardio(String uid, CardioEntry entry);
 }

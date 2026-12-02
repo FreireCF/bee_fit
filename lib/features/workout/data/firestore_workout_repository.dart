@@ -74,6 +74,24 @@ class FirestoreWorkoutRepository implements WorkoutRepository {
   }
 
   @override
+  Stream<List<WorkoutSession>> watchSessions(String uid) {
+    // `orderBy` num único campo não precisa de índice composto.
+    return _sessions(uid)
+        .orderBy('inicio', descending: true)
+        .snapshots()
+        .map(
+          (snapshot) => [
+            for (final doc in snapshot.docs)
+              WorkoutSessionDto.fromJson(doc.data()).toEntity(doc.id),
+          ],
+        )
+        .handleError(
+          (Object e, StackTrace st) =>
+              throw FirebaseErrorMapper.fromError(e, st),
+        );
+  }
+
+  @override
   Future<List<WorkoutSession>> sessionsWithExercise(
     String uid,
     String exerciseId,

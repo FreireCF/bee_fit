@@ -17,6 +17,12 @@ abstract final class AppColors {
   static const Color surfaceMuted = Color(0xFFF9F9F9);
   static const Color error = Color(0xFFB3261E);
 
+  /// Área sob a linha do gráfico de progresso (primary com 10%).
+  static const Color chartArea = Color(0x1A0A84FF);
+
+  /// Halo do ponto destacado do gráfico (highlight com 35%).
+  static const Color chartHalo = Color(0x59FFD60A);
+
   /// Fundo de botões só de texto.
   static const Color transparent = Color(0x00000000);
 }

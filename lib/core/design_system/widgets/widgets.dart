@@ -3,6 +3,7 @@ export 'bee_bottom_nav.dart';
 export 'bee_button.dart';
 export 'bee_card.dart';
 export 'bee_chip.dart';
+export 'bee_choice_field.dart';
 export 'bee_confirm_dialog.dart';
 export 'bee_empty_state.dart';
 export 'bee_error_state.dart';

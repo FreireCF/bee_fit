@@ -10,7 +10,10 @@ import '../../features/auth/presentation/screens/signup_step2_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/profile/presentation/providers/profile_providers.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/workout/presentation/screens/cardio_form_screen.dart';
+import '../../features/workout/presentation/screens/exercise_history_screen.dart';
 import '../../features/workout/presentation/screens/exercise_log_screen.dart';
+import '../../features/workout/presentation/screens/progress_screen.dart';
 import '../../features/workout/presentation/screens/session_screen.dart';
 import '../../features/workout/presentation/screens/session_summary_screen.dart';
 import '../../features/workout/presentation/screens/workout_select_screen.dart';
@@ -148,35 +151,21 @@ GoRouter appRouter(Ref ref) {
                   ),
                   GoRoute(
                     path: AppRoutes.cardioSegment,
-                    builder: (context, state) =>
-                        const PlaceholderScreen(title: 'Registrar cardio'),
+                    builder: (context, state) => const CardioFormScreen(),
                   ),
                   GoRoute(
                     path: AppRoutes.progressSegment,
-                    builder: (context, state) {
-                      final id =
-                          state.uri.queryParameters[AppRoutes.exerciseQuery];
-                      return PlaceholderScreen(
-                        title: 'Progresso',
-                        details: 'exercício: ${id ?? '(mais recente)'}',
-                        actions: [
-                          PlaceholderAction(
-                            'Ver tudo',
-                            (c) => c.push(
-                              AppRoutes.progressHistoryOf(id ?? 'supino_reto'),
-                            ),
-                          ),
-                        ],
-                      );
-                    },
+                    builder: (context, state) => ProgressScreen(
+                      exerciseId:
+                          state.uri.queryParameters[AppRoutes.exerciseQuery],
+                    ),
                     routes: [
                       GoRoute(
                         path: AppRoutes.progressHistorySegment,
-                        builder: (context, state) => PlaceholderScreen(
-                          title: 'Histórico do exercício',
-                          details:
-                              'exercício: '
-                              '${state.uri.queryParameters[AppRoutes.exerciseQuery]}',
+                        builder: (context, state) => ExerciseHistoryScreen(
+                          exerciseId: state
+                              .uri
+                              .queryParameters[AppRoutes.exerciseQuery],
                         ),
                       ),
                     ],

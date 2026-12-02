@@ -4,6 +4,7 @@ import 'package:bee_fit/core/services/clock.dart';
 import 'package:bee_fit/features/auth/data/firebase_auth_repository.dart';
 import 'package:bee_fit/features/profile/data/firestore_profile_repository.dart';
 import 'package:bee_fit/features/workout/data/asset_catalog_repository.dart';
+import 'package:bee_fit/features/workout/data/firestore_cardio_repository.dart';
 import 'package:bee_fit/features/workout/data/firestore_workout_repository.dart';
 import 'package:bee_fit/features/workout/domain/workout_repositories.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import '../fakes/fake_auth_repository.dart';
+import '../fakes/fake_cardio_repository.dart';
 import '../fakes/fake_profile_repository.dart';
 import '../fakes/fake_workout_repository.dart';
 import '../fakes/test_catalog.dart';
@@ -27,7 +29,9 @@ class TestApp {
     FakeProfileRepository? profiles,
     FakeWorkoutRepository? workouts,
     CatalogRepository? catalog,
+    FakeCardioRepository? cardio,
   }) : auth = auth ?? FakeAuthRepository(),
+       cardio = cardio ?? FakeCardioRepository(),
        profiles = profiles ?? FakeProfileRepository(),
        workouts = workouts ?? FakeWorkoutRepository(),
        catalog = catalog ?? FakeCatalogRepository();
@@ -49,6 +53,7 @@ class TestApp {
   final FakeProfileRepository profiles;
   final FakeWorkoutRepository workouts;
   final CatalogRepository catalog;
+  final FakeCardioRepository cardio;
   late ProviderContainer container;
 
   GoRouter get router => container.read(appRouterProvider);
@@ -60,6 +65,7 @@ class TestApp {
     profileRepositoryProvider.overrideWithValue(profiles),
     workoutRepositoryProvider.overrideWithValue(workouts),
     catalogRepositoryProvider.overrideWithValue(catalog),
+    cardioRepositoryProvider.overrideWithValue(cardio),
     clockProvider.overrideWithValue(() => testNow),
   ];
 

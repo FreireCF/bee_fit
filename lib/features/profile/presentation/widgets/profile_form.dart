@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/design_system/tokens/tokens.dart';
+import '../../../../core/design_system/widgets/bee_choice_field.dart';
 import '../../../../core/design_system/widgets/bee_segmented_control.dart';
 import '../../../../core/design_system/widgets/bee_text_field.dart';
 import '../../../../core/utils/validators.dart';
 import '../../domain/profile_enums.dart';
 import '../profile_labels.dart';
 import 'activity_level_selector.dart';
-import 'choice_form_field.dart';
 import 'goal_selector.dart';
 import 'profile_form_controller.dart';
 
@@ -100,7 +100,7 @@ class ProfileForm extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.xxl),
-        ChoiceFormField<Sex>(
+        BeeChoiceField<Sex>(
           label: 'Sexo',
           value: controller.sex,
           requiredMessage: 'Selecione o sexo.',
@@ -112,7 +112,7 @@ class ProfileForm extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.xxl),
-        ChoiceFormField<ActivityLevel>(
+        BeeChoiceField<ActivityLevel>(
           label: 'Nível de atividade',
           value: controller.activityLevel,
           requiredMessage: 'Selecione o nível de atividade.',
@@ -121,7 +121,7 @@ class ProfileForm extends StatelessWidget {
               ActivityLevelSelector(selected: value, onChanged: onSelect),
         ),
         const SizedBox(height: AppSpacing.xxl),
-        ChoiceFormField<Goal>(
+        BeeChoiceField<Goal>(
           label: 'Objetivo',
           value: controller.goal,
           requiredMessage: 'Selecione o objetivo.',

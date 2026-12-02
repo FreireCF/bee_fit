@@ -35,6 +35,18 @@ abstract final class Formatters {
   static String longDate(DateTime d) =>
       DateFormat("d 'de' MMMM 'de' y", _locale).format(d);
 
+  /// "28 set"
+  static String shortDate(DateTime d) => '${d.day} ${_monthAbbr(d)}';
+
+  /// "Set"
+  static String shortMonth(DateTime d) {
+    final m = _monthAbbr(d);
+    return m.isEmpty ? m : '${m[0].toUpperCase()}${m.substring(1)}';
+  }
+
+  static String _monthAbbr(DateTime d) =>
+      DateFormat('MMM', _locale).format(d).replaceAll('.', '').toLowerCase();
+
   /// "08:40"
   static String time(DateTime d) => DateFormat('HH:mm', _locale).format(d);
 

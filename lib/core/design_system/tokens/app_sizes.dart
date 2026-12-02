@@ -46,4 +46,18 @@ abstract final class AppSizes {
 
   /// Ícones pequenos de badges e chips.
   static const double iconXs = 14;
+
+  /// Gráfico do Progresso (T18): altura, linha e pontos.
+  static const double chartHeight = 150;
+  static const double chartLine = 2.5;
+  static const double chartDot = 4;
+  static const double chartDotHighlight = 5;
+  static const double chartHalo = 9;
+  static const double chartAxisReserved = 36;
+
+  /// Seletor de período (1M/3M/6M) do card de estatística.
+  static const double periodSelectorWidth = 120;
+
+  /// Coluna da data nas linhas do histórico do exercício.
+  static const double historyDateWidth = 56;
 }
