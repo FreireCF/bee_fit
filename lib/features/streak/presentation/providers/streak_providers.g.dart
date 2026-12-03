@@ -55,23 +55,67 @@ final class StreakCalculatorProvider
 
 String _$streakCalculatorHash() => r'1b44fe0a1e7827cb2f16ac508b101d31b98554e9';
 
-/// Sequência atual (spec §4.6), recalculada a cada refeição, sessão
-/// finalizada ou cardio registrado. Lê só os últimos
+/// Sequência atual e "hoje cumprido" (spec §4.6), recalculados a cada
+/// refeição, sessão finalizada ou cardio registrado. Lê só os últimos
 /// [StreakCalculator.windowDays] dias.
+
+@ProviderFor(streakStatus)
+final streakStatusProvider = StreakStatusProvider._();
+
+/// Sequência atual e "hoje cumprido" (spec §4.6), recalculados a cada
+/// refeição, sessão finalizada ou cardio registrado. Lê só os últimos
+/// [StreakCalculator.windowDays] dias.
+
+final class StreakStatusProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<StreakStatus>,
+          StreakStatus,
+          FutureOr<StreakStatus>
+        >
+    with $FutureModifier<StreakStatus>, $FutureProvider<StreakStatus> {
+  /// Sequência atual e "hoje cumprido" (spec §4.6), recalculados a cada
+  /// refeição, sessão finalizada ou cardio registrado. Lê só os últimos
+  /// [StreakCalculator.windowDays] dias.
+  StreakStatusProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'streakStatusProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$streakStatusHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<StreakStatus> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<StreakStatus> create(Ref ref) {
+    return streakStatus(ref);
+  }
+}
+
+String _$streakStatusHash() => r'8c37811724abaa57dccde8427684f844cce97002';
+
+/// Sequência atual, em dias.
 
 @ProviderFor(currentStreak)
 final currentStreakProvider = CurrentStreakProvider._();
 
-/// Sequência atual (spec §4.6), recalculada a cada refeição, sessão
-/// finalizada ou cardio registrado. Lê só os últimos
-/// [StreakCalculator.windowDays] dias.
+/// Sequência atual, em dias.
 
 final class CurrentStreakProvider
     extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
     with $FutureModifier<int>, $FutureProvider<int> {
-  /// Sequência atual (spec §4.6), recalculada a cada refeição, sessão
-  /// finalizada ou cardio registrado. Lê só os últimos
-  /// [StreakCalculator.windowDays] dias.
+  /// Sequência atual, em dias.
   CurrentStreakProvider._()
     : super(
         from: null,
@@ -97,4 +141,4 @@ final class CurrentStreakProvider
   }
 }
 
-String _$currentStreakHash() => r'8edb724e0b26257dfb32bc4b8bdda92657727358';
+String _$currentStreakHash() => r'094fbb08bae65e74e1e8ca8c7098b9c013816c79';

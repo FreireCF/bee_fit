@@ -77,6 +77,16 @@ void main() {
     });
   });
 
+  group('meta manual (800 a 6000 kcal, inteiro)', () {
+    test('limites', () {
+      expect(Validators.manualCalorieGoal('799'), 'Entre 800 e 6.000 kcal.');
+      expect(Validators.manualCalorieGoal('800'), isNull);
+      expect(Validators.manualCalorieGoal('6000'), isNull);
+      expect(Validators.manualCalorieGoal('6001'), isNotNull);
+      expect(Validators.manualCalorieGoal(''), isNotNull);
+    });
+  });
+
   test('escolha obrigatória', () {
     expect(Validators.requiredChoice(null, 'Selecione.'), 'Selecione.');
     expect(Validators.requiredChoice(1, 'Selecione.'), isNull);

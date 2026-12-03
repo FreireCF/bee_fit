@@ -12,7 +12,9 @@ import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/meals/presentation/screens/meal_form_screen.dart';
 import '../../features/meals/presentation/screens/meal_history_screen.dart';
 import '../../features/profile/presentation/providers/profile_providers.dart';
+import '../../features/profile/presentation/screens/edit_profile_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/profile/presentation/screens/reminders_screen.dart';
 import '../../features/workout/presentation/screens/cardio_form_screen.dart';
 import '../../features/workout/presentation/screens/exercise_history_screen.dart';
 import '../../features/workout/presentation/screens/exercise_log_screen.dart';
@@ -22,7 +24,6 @@ import '../../features/workout/presentation/screens/session_summary_screen.dart'
 import '../../features/workout/presentation/screens/workout_select_screen.dart';
 import 'app_routes.dart';
 import 'auth_redirect.dart';
-import 'placeholder_screen.dart';
 import 'scaffold_with_nav_bar.dart';
 
 part 'app_router.g.dart';
@@ -159,13 +160,11 @@ GoRouter appRouter(Ref ref) {
                 routes: [
                   GoRoute(
                     path: AppRoutes.editProfileSegment,
-                    builder: (context, state) =>
-                        const PlaceholderScreen(title: 'Editar dados'),
+                    builder: (context, state) => const EditProfileScreen(),
                   ),
                   GoRoute(
                     path: AppRoutes.remindersSegment,
-                    builder: (context, state) =>
-                        const PlaceholderScreen(title: 'Lembretes'),
+                    builder: (context, state) => const RemindersScreen(),
                   ),
                 ],
               ),

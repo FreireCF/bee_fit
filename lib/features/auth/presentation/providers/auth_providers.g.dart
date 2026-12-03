@@ -78,7 +78,7 @@ final class SignOutControllerProvider
   SignOutController create() => SignOutController();
 }
 
-String _$signOutControllerHash() => r'71700a9f4273dbb1fefb35431d18a841e7617a23';
+String _$signOutControllerHash() => r'6030f619b448ad02bc0192ae66d7f9ab3e0f003f';
 
 /// Encerra a sessão. O redirect leva ao Login (spec §4.10).
 

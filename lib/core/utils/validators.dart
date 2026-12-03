@@ -8,6 +8,8 @@ abstract final class Validators {
   static const double maxWeightKg = 300;
   static const int minHeightCm = 120;
   static const int maxHeightCm = 230;
+  static const int minManualKcal = 800;
+  static const int maxManualKcal = 6000;
 
   static final RegExp _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
   static final RegExp _decimal = RegExp(r'^\d+([,.]\d)?$');
@@ -62,6 +64,15 @@ abstract final class Validators {
     final v = int.tryParse((value ?? '').trim());
     if (v == null || v < minHeightCm || v > maxHeightCm) {
       return 'Entre $minHeightCm e $maxHeightCm cm.';
+    }
+    return null;
+  }
+
+  /// Meta calórica manual (T21): inteiro de 800 a 6000 kcal.
+  static String? manualCalorieGoal(String? value) {
+    final v = int.tryParse((value ?? '').trim());
+    if (v == null || v < minManualKcal || v > maxManualKcal) {
+      return 'Entre 800 e 6.000 kcal.';
     }
     return null;
   }

@@ -2,6 +2,7 @@ import 'package:bee_fit/app/app.dart';
 import 'package:bee_fit/app/router/app_router.dart';
 import 'package:bee_fit/core/services/clock.dart';
 import 'package:bee_fit/core/services/image_picker_service.dart';
+import 'package:bee_fit/core/services/notification_service.dart';
 import 'package:bee_fit/features/auth/data/firebase_auth_repository.dart';
 import 'package:bee_fit/features/meals/data/anthropic_meal_analysis_repository.dart';
 import 'package:bee_fit/features/meals/data/firestore_meal_repository.dart';
@@ -20,6 +21,7 @@ import '../fakes/fake_auth_repository.dart';
 import '../fakes/fake_cardio_repository.dart';
 import '../fakes/fake_image_picker_service.dart';
 import '../fakes/fake_meal_repositories.dart';
+import '../fakes/fake_notification_service.dart';
 import '../fakes/fake_profile_repository.dart';
 import '../fakes/fake_workout_repository.dart';
 import '../fakes/test_catalog.dart';
@@ -37,7 +39,9 @@ class TestApp {
     FakeCardioRepository? cardio,
     FakeMealRepository? meals,
     FakeMealAnalysisRepository? analysis,
+    FakeNotificationService? notifications,
   }) : auth = auth ?? FakeAuthRepository(),
+       notifications = notifications ?? FakeNotificationService(),
        meals = meals ?? FakeMealRepository(),
        analysis = analysis ?? FakeMealAnalysisRepository(),
        picker = FakeImagePickerService(),
@@ -53,6 +57,7 @@ class TestApp {
     FakeCardioRepository? cardio,
     FakeMealRepository? meals,
     FakeMealAnalysisRepository? analysis,
+    FakeNotificationService? notifications,
   }) => TestApp(
     auth: FakeAuthRepository(signedInAs: FakeAuthRepository.defaultUser),
     profiles: FakeProfileRepository({
@@ -63,6 +68,7 @@ class TestApp {
     cardio: cardio,
     meals: meals,
     analysis: analysis,
+    notifications: notifications,
   );
 
   final FakeAuthRepository auth;
@@ -73,6 +79,7 @@ class TestApp {
   final FakeMealRepository meals;
   final FakeMealAnalysisRepository analysis;
   final FakeImagePickerService picker;
+  final FakeNotificationService notifications;
   late ProviderContainer container;
 
   GoRouter get router => container.read(appRouterProvider);
@@ -88,6 +95,7 @@ class TestApp {
     mealRepositoryProvider.overrideWithValue(meals),
     mealAnalysisRepositoryProvider.overrideWithValue(analysis),
     imagePickerServiceProvider.overrideWithValue(picker),
+    notificationServiceProvider.overrideWithValue(notifications),
     clockProvider.overrideWithValue(() => testNow),
   ];
 

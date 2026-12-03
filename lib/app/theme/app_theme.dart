@@ -172,6 +172,15 @@ abstract final class AppTheme {
         linearTrackColor: AppColors.divider,
         circularTrackColor: AppColors.divider,
       ),
+      switchTheme: SwitchThemeData(
+        thumbColor: const WidgetStatePropertyAll(AppColors.surface),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.primary
+              : AppColors.divider,
+        ),
+        trackOutlineColor: const WidgetStatePropertyAll(AppColors.transparent),
+      ),
     );
   }
 }

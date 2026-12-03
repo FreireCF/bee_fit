@@ -69,6 +69,17 @@ void main() {
       expect(calc.current(times, DateTime(2026, 9, 28, 0, 1)), 2);
     });
 
+    test('status: hoje cumprido ou não', () {
+      expect(
+        calc.status([DateTime(2026, 9, 28, 8)], now),
+        const StreakStatus(days: 1, todayDone: true),
+      );
+      expect(
+        calc.status([DateTime(2026, 9, 27, 8)], now),
+        const StreakStatus(days: 1, todayDone: false),
+      );
+    });
+
     test('fuso: horários em UTC contam no dia local do aparelho', () {
       final local = DateTime(2026, 9, 27, 23, 30);
       final utc = local.toUtc();

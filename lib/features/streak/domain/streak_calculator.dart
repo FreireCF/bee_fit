@@ -1,3 +1,20 @@
+/// Sequência atual e se hoje já foi cumprido.
+class StreakStatus {
+  const StreakStatus({required this.days, required this.todayDone});
+
+  final int days;
+  final bool todayDone;
+
+  @override
+  bool operator ==(Object other) =>
+      other is StreakStatus &&
+      other.days == days &&
+      other.todayDone == todayDone;
+
+  @override
+  int get hashCode => Object.hash(days, todayDone);
+}
+
 /// Sequência de dias cumpridos (spec §4.6).
 ///
 /// Dia cumprido = dia (fuso do aparelho) com ≥ 1 refeição, sessão
@@ -18,16 +35,21 @@ class StreakCalculator {
   ///
   /// Se hoje foi cumprido, conta a partir de hoje; senão, a partir de ontem.
   /// Hoje sem registro não quebra a sequência.
-  int current(Iterable<DateTime> activityTimes, DateTime now) {
+  int current(Iterable<DateTime> activityTimes, DateTime now) =>
+      status(activityTimes, now).days;
+
+  /// Sequência atual e se hoje já tem registro.
+  StreakStatus status(Iterable<DateTime> activityTimes, DateTime now) {
     final days = activeDays(activityTimes);
     final today = _localDay(now);
-    var cursor = days.contains(today) ? today : _previousDay(today);
+    final todayDone = days.contains(today);
+    var cursor = todayDone ? today : _previousDay(today);
     var count = 0;
     while (days.contains(cursor)) {
       count++;
       cursor = _previousDay(cursor);
     }
-    return count;
+    return StreakStatus(days: count, todayDone: todayDone);
   }
 
   static DateTime _localDay(DateTime t) {

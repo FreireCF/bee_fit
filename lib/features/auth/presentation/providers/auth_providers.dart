@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../../../core/services/notification_service.dart';
 
 import '../../data/firebase_auth_repository.dart';
 import '../../domain/auth_user.dart';
@@ -19,7 +22,13 @@ class SignOutController extends _$SignOutController {
 
   Future<void> signOut() async {
     state = const AsyncLoading();
-    // TODO(bee-fit): cancelar os lembretes ao sair (spec §4.9, Fase 6).
+    // Cancela os lembretes antes (spec §4.9). Uma falha aqui não impede
+    // a saída: sem perfil, o `reminderSyncProvider` cancela de novo.
+    try {
+      await ref.read(notificationServiceProvider).cancelAll();
+    } catch (e) {
+      debugPrint('Falha ao cancelar os lembretes: $e');
+    }
     final result = await AsyncValue.guard(
       () => ref.read(authRepositoryProvider).signOut(),
     );
