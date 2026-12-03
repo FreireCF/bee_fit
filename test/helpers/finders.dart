@@ -16,8 +16,20 @@ Future<void> fillField(WidgetTester tester, String label, String text) async {
   await tester.pump();
 }
 
+/// Rola a lista até [finder] existir (itens fora da tela de um `ListView`
+/// ainda não foram construídos).
+Future<void> scrollTo(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isNotEmpty) return;
+  await tester.scrollUntilVisible(
+    finder,
+    200,
+    scrollable: find.byType(Scrollable).hitTestable().first,
+  );
+}
+
 /// Rola até o texto [label] e toca nele.
 Future<void> tapText(WidgetTester tester, String label) async {
+  await scrollTo(tester, find.text(label));
   final finder = find.text(label).last;
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();

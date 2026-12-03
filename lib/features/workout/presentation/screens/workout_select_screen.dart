@@ -6,6 +6,7 @@ import '../../../../app/router/app_routes.dart';
 import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/errors/app_exception.dart';
+import '../../../streak/presentation/providers/streak_providers.dart';
 import '../../domain/active_session.dart';
 import '../../domain/catalog.dart';
 import '../providers/active_session_controller.dart';
@@ -102,6 +103,7 @@ class _Content extends ConsumerWidget {
     final session = active;
     final starting = ref.watch(activeSessionControllerProvider).isLoading;
     final columns = MediaQuery.sizeOf(context).width >= 600 ? 3 : 2;
+    final streak = ref.watch(currentStreakProvider).value;
 
     return Column(
       children: [
@@ -120,10 +122,20 @@ class _Content extends ConsumerWidget {
                     BeeScreenTitle(
                       title: 'Treinos',
                       subtitle: 'Escolha os grupos musculares de hoje',
-                      trailing: BeeIconButton(
-                        icon: Icons.show_chart_rounded,
-                        semanticLabel: 'Progresso',
-                        onPressed: () => context.push(AppRoutes.progressOf()),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (streak != null) ...[
+                            BeeStreakBadge(days: streak),
+                            const SizedBox(width: AppSpacing.sm),
+                          ],
+                          BeeIconButton(
+                            icon: Icons.show_chart_rounded,
+                            semanticLabel: 'Progresso',
+                            onPressed: () =>
+                                context.push(AppRoutes.progressOf()),
+                          ),
+                        ],
                       ),
                     ),
                     if (session != null) ...[

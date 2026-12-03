@@ -8,6 +8,7 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/signup_step1_screen.dart';
 import '../../features/auth/presentation/screens/signup_step2_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/meals/presentation/screens/meal_form_screen.dart';
 import '../../features/meals/presentation/screens/meal_history_screen.dart';
 import '../../features/profile/presentation/providers/profile_providers.dart';
@@ -89,20 +90,7 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                builder: (context, state) => PlaceholderScreen(
-                  title: 'BeeFit',
-                  isTabRoot: true,
-                  actions: [
-                    PlaceholderAction(
-                      'Registrar refeição',
-                      (c) => c.push(AppRoutes.newMeal),
-                    ),
-                    PlaceholderAction(
-                      'Registrar treino',
-                      (c) => c.go(AppRoutes.workouts),
-                    ),
-                  ],
-                ),
+                builder: (context, state) => const HomeScreen(),
               ),
             ],
           ),

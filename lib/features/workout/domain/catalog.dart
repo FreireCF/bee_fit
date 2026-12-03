@@ -78,6 +78,13 @@ abstract class Catalog with _$Catalog {
     return null;
   }
 
+  CardioModality? cardioById(String id) {
+    for (final c in cardio) {
+      if (c.id == id) return c;
+    }
+    return null;
+  }
+
   /// Exercícios do grupo, na ordem do catálogo.
   List<Exercise> exercisesOf(String groupId) =>
       exercises.where((e) => e.groupId == groupId).toList();

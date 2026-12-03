@@ -22,6 +22,12 @@ abstract final class Formatters {
   /// 150 → "150 g" · 12.5 → "12,5 g"
   static String grams(num value) => '${decimal(value)} g';
 
+  /// 1.5 → "1,5 km"
+  static String km(num value) => '${decimal(value)} km';
+
+  /// 10 → "10 min" (duração do cardio)
+  static String minutes(int value) => '${integer(value)} min';
+
   /// 1850 → "1.850 kcal"
   static String kcal(num value) => '${integer(value)} kcal';
 

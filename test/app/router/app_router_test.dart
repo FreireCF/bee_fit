@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:bee_fit/app/app.dart';
 import 'package:bee_fit/app/router/app_routes.dart';
-import 'package:bee_fit/app/router/placeholder_screen.dart';
+import 'package:bee_fit/features/home/presentation/screens/home_screen.dart';
 import 'package:bee_fit/core/design_system/widgets/bee_bottom_nav.dart';
 import 'package:bee_fit/features/auth/domain/auth_user.dart';
 import 'package:bee_fit/features/auth/presentation/screens/login_screen.dart';
@@ -17,6 +17,7 @@ import '../../fakes/fake_auth_repository.dart';
 import '../../fakes/fake_profile_repository.dart';
 import '../../fakes/fake_workout_repository.dart';
 import '../../fakes/test_catalog.dart';
+import '../../helpers/finders.dart' show scrollTo;
 import '../../helpers/test_app.dart';
 
 /// Sessão que nunca termina de carregar.
@@ -44,8 +45,10 @@ Future<void> _tapTab(WidgetTester tester, String label) async {
 }
 
 Future<void> _tapText(WidgetTester tester, String label) async {
+  await scrollTo(tester, find.text(label));
   final finder = find.text(label).last;
   await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
   await tester.tap(finder);
   await tester.pumpAndSettle();
 }
@@ -356,7 +359,7 @@ void main() {
   testWidgets('localização pt-BR', (tester) async {
     final app = TestApp.signedIn();
     await app.pump(tester, start: AppRoutes.home);
-    final context = tester.element(find.byType(PlaceholderScreen).first);
+    final context = tester.element(find.byType(HomeScreen));
     expect(Localizations.localeOf(context), BeeFitApp.locale);
   });
 }

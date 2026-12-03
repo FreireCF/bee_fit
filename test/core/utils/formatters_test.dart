@@ -17,6 +17,9 @@ void main() {
     expect(Formatters.kcal(1850), '1.850 kcal');
     expect(Formatters.grams(150), '150 g');
     expect(Formatters.grams(12.5), '12,5 g');
+    expect(Formatters.km(1), '1 km');
+    expect(Formatters.km(2.5), '2,5 km');
+    expect(Formatters.minutes(10), '10 min');
     expect(Formatters.heightCm(174), '1,74 m');
     expect(Formatters.heightCm(180), '1,80 m');
     expect(Formatters.age(28), '28 anos');

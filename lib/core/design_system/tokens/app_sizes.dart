@@ -69,4 +69,14 @@ abstract final class AppSizes {
 
   /// Campo de gramas na lista de itens da refeição (T10).
   static const double gramsField = 88;
+
+  /// Círculo do marco no card "Sua sequência" (Perfil).
+  static const double milestoneCircle = 36;
+
+  /// Anel de macro da Home (T06): diâmetro e espessura.
+  static const double macroRing = 64;
+  static const double macroRingStroke = 6;
+
+  /// Barra "X de META kcal" da Home (T06).
+  static const double progressBar = 8;
 }

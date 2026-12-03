@@ -19,4 +19,5 @@ export 'bee_segmented_control.dart';
 export 'bee_segmented_progress.dart';
 export 'bee_snack_bar.dart';
 export 'bee_step_indicator.dart';
+export 'bee_streak_badge.dart';
 export 'bee_text_field.dart';
