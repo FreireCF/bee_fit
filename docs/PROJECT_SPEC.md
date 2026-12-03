@@ -795,10 +795,11 @@ Regras:
 
 | Token | Hex | Uso |
 |---|---|---|
-| `primary` | `#0A84FF` | botões principais, seleção, links, ícones ativos, gráfico |
+| `primary` | `#0066CC` | botões principais, seleção, links, ícones ativos, gráfico (escurecido do `#0A84FF` do Figma para contraste AA, P18) |
 | `onPrimary` | `#FFFFFF` | texto e ícones sobre a primária |
 | `primarySoft` | `#E7F3FF` | fundo de ícone, campo da série atual, chip selecionado |
-| `success` | `#30D158` | série concluída, botão "+ Exercício"/"Adicionar exercício", delta positivo |
+| `success` | `#30D158` | série concluída, botão "+ Exercício"/"Adicionar exercício", ícones e barras |
+| `successText` | `#1E7B34` | texto verde sobre fundo claro: delta positivo (contraste AA, P18) |
 | `highlight` | `#FFD60A` | streak, recorde, timer de descanso, último ponto do gráfico |
 | `onHighlight` | `#000000` | texto sobre o amarelo |
 | `textPrimary` | `#000000` | títulos e valores |

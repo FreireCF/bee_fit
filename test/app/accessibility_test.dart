@@ -9,11 +9,8 @@ import '../fakes/test_catalog.dart';
 import '../helpers/finders.dart';
 import '../helpers/test_app.dart';
 
-/// Fase 7 (spec RNF07, §14.12): alvos de toque ≥ 44 px e todo alvo de
-/// toque com rótulo, em todas as telas.
-///
-/// O contraste fica fora: a cor primária da paleta aprovada (§11.1) dá
-/// 3,65:1 com texto branco, abaixo dos 4,5:1 do guia (ver P18).
+/// Fase 7 (spec RNF07, §14.12): alvos de toque ≥ 44 px, todo alvo de toque
+/// com rótulo e contraste dos textos, em todas as telas.
 
 /// Mínimo da spec (44 px), em vez dos 48 do guia do Android.
 const _tapTarget44 = MinimumTapTargetGuideline(
@@ -26,6 +23,7 @@ Future<List<String>> _audit(WidgetTester tester, String route) async {
   for (final (name, guideline) in [
     ('toque ≥ 44 px', _tapTarget44),
     ('rótulo', labeledTapTargetGuideline),
+    ('contraste', textContrastGuideline),
   ]) {
     final result = await guideline.evaluate(tester);
     if (!result.passed) problems.add('$route [$name]: ${result.reason}');

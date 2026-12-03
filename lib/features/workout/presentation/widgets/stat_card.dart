@@ -87,7 +87,7 @@ class _Value extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final positive = stats.delta >= 0;
-    final color = positive ? AppColors.success : AppColors.textSecondary;
+    final color = positive ? AppColors.successText : AppColors.textSecondary;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
