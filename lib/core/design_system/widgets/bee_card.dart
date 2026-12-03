@@ -23,6 +23,15 @@ class BeeCard extends StatelessWidget {
   /// Fundo alternativo. Use somente tokens de [AppColors].
   final Color? color;
 
+  /// Fundo, borda, raio e sombra do card, para listas longas em slivers
+  /// (`DecoratedSliver`), que constroem as linhas sob demanda.
+  static const BoxDecoration decoration = BoxDecoration(
+    color: AppColors.surface,
+    borderRadius: AppRadius.lgAll,
+    border: Border.fromBorderSide(BorderSide(color: AppColors.border)),
+    boxShadow: AppShadows.card,
+  );
+
   @override
   Widget build(BuildContext context) {
     final background = selected

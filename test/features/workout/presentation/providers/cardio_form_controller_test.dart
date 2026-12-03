@@ -2,7 +2,6 @@ import 'package:bee_fit/core/errors/app_exception.dart';
 import 'package:bee_fit/core/services/clock.dart';
 import 'package:bee_fit/features/auth/data/firebase_auth_repository.dart';
 import 'package:bee_fit/features/auth/presentation/providers/auth_providers.dart';
-import 'package:bee_fit/features/profile/data/firestore_profile_repository.dart';
 import 'package:bee_fit/features/profile/presentation/providers/profile_providers.dart';
 import 'package:bee_fit/features/workout/data/asset_catalog_repository.dart';
 import 'package:bee_fit/features/workout/data/firestore_cardio_repository.dart';

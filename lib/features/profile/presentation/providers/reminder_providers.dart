@@ -6,7 +6,6 @@ import '../../../../core/services/clock.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../streak/presentation/providers/streak_providers.dart';
-import '../../data/firestore_profile_repository.dart';
 import '../../domain/reminder_planner.dart';
 import '../../domain/user_profile.dart';
 import 'profile_providers.dart';

@@ -7,6 +7,11 @@ import '../../domain/calorie_goal_calculator.dart';
 import '../../domain/macro_goal_calculator.dart';
 import '../../domain/user_profile.dart';
 
+// Provider público do repositório: outras features (ex.: o cadastro, que
+// grava o perfil novo) usam este arquivo, nunca o `data/` do perfil.
+export '../../data/firestore_profile_repository.dart'
+    show profileRepositoryProvider;
+
 part 'profile_providers.g.dart';
 
 @Riverpod(keepAlive: true)

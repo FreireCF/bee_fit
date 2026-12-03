@@ -4,7 +4,6 @@ import '../../../../core/errors/app_exception.dart';
 import '../../../../core/services/clock.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
-import '../../data/firestore_profile_repository.dart';
 import '../widgets/profile_form_controller.dart';
 import 'profile_providers.dart';
 

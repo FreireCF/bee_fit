@@ -219,49 +219,57 @@ class _NumberField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      label: semanticLabel,
-      textField: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-        decoration: BoxDecoration(
-          color: highlight ? AppColors.primarySoft : AppColors.surfaceMuted,
-          borderRadius: AppRadius.mdAll,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextField(
-              controller: controller,
-              focusNode: focusNode,
-              keyboardType: keyboardType,
-              inputFormatters: formatters,
-              onChanged: onChanged,
-              textAlign: TextAlign.center,
-              onTapOutside: (_) => focusNode.unfocus(),
-              style: AppTypography.tableNumber.copyWith(
-                color: AppColors.textPrimary,
-              ),
-              decoration: const InputDecoration(
-                isDense: true,
-                filled: false,
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
-                hintText: '–',
-              ),
+    // A célula inteira é a área de toque (RNF07): tocar fora do texto
+    // também foca o campo.
+    return MergeSemantics(
+      child: Semantics(
+        label: semanticLabel,
+        textField: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: focusNode.requestFocus,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: highlight ? AppColors.primarySoft : AppColors.surfaceMuted,
+              borderRadius: AppRadius.mdAll,
             ),
-            if (hint != null)
-              Text(
-                hint!,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.caption.copyWith(
-                  color: AppColors.textSecondary,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                TextField(
+                  controller: controller,
+                  focusNode: focusNode,
+                  keyboardType: keyboardType,
+                  inputFormatters: formatters,
+                  onChanged: onChanged,
+                  textAlign: TextAlign.center,
+                  onTapOutside: (_) => focusNode.unfocus(),
+                  style: AppTypography.tableNumber.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
+                  decoration: const InputDecoration(
+                    isDense: true,
+                    filled: false,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    contentPadding: EdgeInsets.zero,
+                    hintText: '–',
+                  ),
                 ),
-              ),
-          ],
+                if (hint != null)
+                  Text(
+                    hint!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.caption.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );

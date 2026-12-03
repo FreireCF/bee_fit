@@ -77,10 +77,6 @@ abstract final class Validators {
     return null;
   }
 
-  /// Escolha obrigatória (sexo, nível de atividade, objetivo).
-  static String? requiredChoice(Object? value, String message) =>
-      value == null ? message : null;
-
   /// Lê "72,5" (ou "72.5") com no máximo uma casa decimal.
   static double? parseDecimal(String? value) {
     final v = (value ?? '').trim();

@@ -76,10 +76,12 @@ class CalorieGoalCard extends StatelessWidget {
                           color: AppColors.textSecondary,
                         ),
                         const SizedBox(width: AppSpacing.xxs),
-                        Text(
-                          'Definida manualmente',
-                          style: AppTypography.caption.copyWith(
-                            color: AppColors.textSecondary,
+                        Flexible(
+                          child: Text(
+                            'Definida manualmente',
+                            style: AppTypography.caption.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ),
                       ],

@@ -86,9 +86,4 @@ void main() {
       expect(Validators.manualCalorieGoal(''), isNotNull);
     });
   });
-
-  test('escolha obrigatória', () {
-    expect(Validators.requiredChoice(null, 'Selecione.'), 'Selecione.');
-    expect(Validators.requiredChoice(1, 'Selecione.'), isNull);
-  });
 }

@@ -55,8 +55,9 @@ abstract final class AppSizes {
   static const double chartHalo = 9;
   static const double chartAxisReserved = 36;
 
-  /// Seletor de período (1M/3M/6M) do card de estatística.
-  static const double periodSelectorWidth = 120;
+  /// Seletor de período (1M/3M/6M) do card de estatística: ≥ 44 px por
+  /// opção (RNF07).
+  static const double periodSelectorWidth = 144;
 
   /// Coluna da data nas linhas do histórico do exercício.
   static const double historyDateWidth = 56;

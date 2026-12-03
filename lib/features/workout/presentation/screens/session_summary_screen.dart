@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
+import '../../../../core/errors/app_exception.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/catalog.dart';
 import '../../domain/workout_session.dart';
@@ -19,18 +20,27 @@ class SessionSummaryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(lastFinishedSessionProvider);
-    final catalog = ref.watch(catalogProvider).value;
+    final catalog = ref.watch(catalogProvider);
 
     return Scaffold(
       body: SafeArea(
-        child: session == null || catalog == null
-            ? BeeEmptyState(
-                icon: Icons.fitness_center_rounded,
-                title: 'Nenhum treino finalizado agora',
-                actionLabel: 'Ir para Treinos',
-                onAction: () => context.go(AppRoutes.workouts),
-              )
-            : _SummaryContent(session: session, catalog: catalog),
+        child: switch ((session, catalog)) {
+          (null, _) => BeeEmptyState(
+            icon: Icons.fitness_center_rounded,
+            title: 'Nenhum treino finalizado agora',
+            actionLabel: 'Ir para Treinos',
+            onAction: () => context.go(AppRoutes.workouts),
+          ),
+          (final s?, AsyncValue(value: final c?)) => _SummaryContent(
+            session: s,
+            catalog: c,
+          ),
+          (_, AsyncValue(:final error?)) => BeeErrorState(
+            message: errorMessageOf(error),
+            onRetry: () => ref.invalidate(catalogProvider),
+          ),
+          _ => const BeeLoading(),
+        },
       ),
     );
   }

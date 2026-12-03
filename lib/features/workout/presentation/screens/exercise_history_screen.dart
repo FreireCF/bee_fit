@@ -50,12 +50,16 @@ class ExerciseHistoryScreen extends ConsumerWidget {
                         icon: Icons.history_rounded,
                         title: 'Finalize um treino para ver seu progresso',
                       )
-                    : ListView(
-                        padding: const EdgeInsets.all(AppSpacing.screenPadding),
-                        children: [
-                          HistoryList(
-                            points: data.points,
-                            recordSessionId: data.recordSessionId,
+                    : CustomScrollView(
+                        slivers: [
+                          SliverPadding(
+                            padding: const EdgeInsets.all(
+                              AppSpacing.screenPadding,
+                            ),
+                            sliver: SliverHistoryList(
+                              points: data.points,
+                              recordSessionId: data.recordSessionId,
+                            ),
                           ),
                         ],
                       ),

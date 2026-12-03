@@ -1,6 +1,5 @@
 import 'package:bee_fit/features/auth/data/firebase_auth_repository.dart';
 import 'package:bee_fit/features/auth/presentation/providers/auth_providers.dart';
-import 'package:bee_fit/features/profile/data/firestore_profile_repository.dart';
 import 'package:bee_fit/features/profile/presentation/providers/profile_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

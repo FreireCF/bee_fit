@@ -6,11 +6,13 @@ import 'package:bee_fit/core/errors/app_exception.dart';
 import 'package:bee_fit/features/workout/domain/catalog.dart';
 import 'package:bee_fit/features/workout/domain/workout_repositories.dart';
 import 'package:bee_fit/features/workout/domain/workout_session.dart';
+import 'package:bee_fit/features/workout/presentation/providers/workout_providers.dart';
 import 'package:bee_fit/features/workout/presentation/widgets/set_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../fakes/fake_workout_repository.dart';
+import '../../../../fakes/sample_sessions.dart';
 import '../../../../fakes/test_catalog.dart';
 import '../../../../helpers/finders.dart';
 import '../../../../helpers/test_app.dart';
@@ -19,6 +21,13 @@ import '../../../../helpers/test_app.dart';
 class _PendingCatalog implements CatalogRepository {
   @override
   Future<Catalog> load() => Completer<Catalog>().future;
+}
+
+/// Catálogo que falha ao carregar.
+class _BrokenCatalog implements CatalogRepository {
+  @override
+  Future<Catalog> load() async =>
+      throw const UnknownException('Não foi possível carregar os exercícios.');
 }
 
 TestApp _loadingApp() => TestApp.signedIn(catalog: _PendingCatalog());
@@ -400,6 +409,30 @@ void main() {
         SegmentState.current,
         SegmentState.pending,
       ]);
+    });
+  });
+
+  group('T16 Resumo', () {
+    testWidgets('catálogo com erro: BeeErrorState, não o estado vazio', (
+      tester,
+    ) async {
+      final app = TestApp.signedIn(catalog: _BrokenCatalog());
+      await app.pump(tester, start: AppRoutes.workouts);
+      app.container
+          .read(lastFinishedSessionProvider.notifier)
+          .set(
+            sampleSession('s1', DateTime(2026, 9, 28, 7), {
+              'supino': [(10, 60)],
+            }),
+          );
+      app.router.go(AppRoutes.sessionSummary);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Não foi possível carregar os exercícios.'),
+        findsWidgets,
+      );
+      expect(find.text('Nenhum treino finalizado agora'), findsNothing);
     });
   });
 }
