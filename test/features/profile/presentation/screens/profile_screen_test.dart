@@ -105,7 +105,6 @@ void main() {
 
   group('card Sua sequência (spec §4.6)', () {
     Future<void> openWithStreak(WidgetTester tester, int days) async {
-      // testNow = 28/09/2026: uma refeição por dia, de hoje para trás.
       final app = TestApp.signedIn(
         meals: FakeMealRepository([
           for (var d = 0; d < days; d++)

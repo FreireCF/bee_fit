@@ -5,7 +5,6 @@ import 'package:bee_fit/features/profile/domain/profile_enums.dart';
 import 'package:bee_fit/features/profile/domain/profile_repository.dart';
 import 'package:bee_fit/features/profile/domain/user_profile.dart';
 
-/// Perfil de exemplo para testes.
 UserProfile sampleProfile({
   String name = 'Luis Fernando',
   int? manualCalorieGoal,
@@ -24,7 +23,6 @@ UserProfile sampleProfile({
   updatedAt: DateTime(2026, 3, 2),
 );
 
-/// [ProfileRepository] em memória para testes.
 class FakeProfileRepository implements ProfileRepository {
   FakeProfileRepository([Map<String, UserProfile>? initial])
     : profiles = {...?initial};
@@ -32,10 +30,8 @@ class FakeProfileRepository implements ProfileRepository {
   final Map<String, UserProfile> profiles;
   final _changes = StreamController<String>.broadcast();
 
-  /// Se definido, o próximo `saveProfile` lança este erro.
   AppException? nextSaveError;
 
-  /// Se definido, `watchProfile` emite este erro.
   AppException? watchError;
 
   @override

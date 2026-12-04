@@ -25,15 +25,12 @@ TestApp _withHistory({bool active = false}) => TestApp.signedIn(
   ),
 );
 
-/// Abre a T18 pelo ícone da T12.
 Future<void> _openFromWorkouts(WidgetTester tester, TestApp app) async {
   await app.pump(tester, start: AppRoutes.workouts);
   await tester.tap(find.bySemanticsLabel('Progresso'));
   await tester.pumpAndSettle();
 }
 
-/// Valor em destaque do card de estatística (os rótulos do eixo do gráfico
-/// podem ter o mesmo texto).
 Finder _bigNumber(String text) => find.byWidgetPredicate(
   (w) =>
       w is Text &&
@@ -64,7 +61,6 @@ void main() {
       expect(find.text('—'), findsOneWidget);
       await tapText(tester, 'Corrida');
       await fillField(tester, 'Duração', '30');
-      // 9,8 × 69 kg × 30 / 60 = 338
       expect(find.text('338'), findsOneWidget);
       expect(
         find.text('Pelo MET da modalidade e o seu peso (69 kg).'),
@@ -148,12 +144,10 @@ void main() {
       await _openFromWorkouts(tester, app);
 
       expect(find.text('Exercício supino'), findsOneWidget);
-      // Última sessão do período (3M): 62,5 kg; primeira: 55 kg.
       expect(_bigNumber('62,5'), findsOneWidget);
       expect(find.text('+7,5 kg em 3 meses'), findsOneWidget);
       expect(find.byType(ProgressChart), findsOneWidget);
 
-      // Últimos treinos: 3 linhas, sem chevron; recorde na s2 (20 ago).
       expect(find.byType(HistoryRow), findsNWidgets(3));
       expect(find.text('25 set'), findsOneWidget);
       expect(find.text('20 ago'), findsOneWidget);
@@ -166,7 +160,6 @@ void main() {
     });
 
     testWidgets('troca de métrica e de período', (tester) async {
-      // Tela alta: tudo cabe sem rolar (a lista é preguiçosa).
       tester.view.physicalSize = const Size(1290, 2796);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
@@ -177,7 +170,6 @@ void main() {
       expect(find.text('+2,5 kg em 1 mês'), findsOneWidget);
 
       await tapText(tester, 'Repetições');
-      // 1M: s3 (12 reps) → s4 (10 reps).
       expect(_bigNumber('10'), findsOneWidget);
       expect(find.text('-2 reps em 1 mês'), findsOneWidget);
 
@@ -204,7 +196,6 @@ void main() {
       expect(_bigNumber('20'), findsOneWidget);
       expect(find.text('+0 kg em 3 meses'), findsOneWidget);
       expect(find.byType(HistoryRow), findsOneWidget);
-      // 20 kg é a maior carga do crucifixo: recorde na única sessão.
       expect(_recordSession(tester), 's3');
     });
 

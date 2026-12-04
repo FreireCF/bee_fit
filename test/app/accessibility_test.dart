@@ -9,10 +9,6 @@ import '../fakes/test_catalog.dart';
 import '../helpers/finders.dart';
 import '../helpers/test_app.dart';
 
-/// Fase 7 (spec RNF07, §14.12): alvos de toque ≥ 44 px, todo alvo de toque
-/// com rótulo e contraste dos textos, em todas as telas.
-
-/// Mínimo da spec (44 px), em vez dos 48 do guia do Android.
 const _tapTarget44 = MinimumTapTargetGuideline(
   size: Size(44, 44),
   link: 'spec RNF07',

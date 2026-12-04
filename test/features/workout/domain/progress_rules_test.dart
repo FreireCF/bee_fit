@@ -9,11 +9,8 @@ void main() {
     const calc = CardioCalorieCalculator();
 
     test('MET × peso × minutos / 60, arredondado', () {
-      // 9,8 × 69 × 30 / 60 = 338,1
       expect(calc.estimate(met: 9.8, weightKg: 69, durationMin: 30), 338);
-      // 7,5 × 70 × 1 / 60 = 8,75
       expect(calc.estimate(met: 7.5, weightKg: 70, durationMin: 1), 9);
-      // 3,5 × 60 × 45 / 60 = 157,5 → 158
       expect(calc.estimate(met: 3.5, weightKg: 60, durationMin: 45), 158);
     });
 
@@ -47,7 +44,6 @@ void main() {
       final s3 = points.firstWhere((p) => p.sessionId == 's3');
       expect(s3.maxWeightKg, 60);
       expect(s3.maxReps, 12);
-      // Empate de carga: a melhor série é a de mais reps.
       expect(s3.bestSetReps, 12);
       expect(s3.valueOf(ProgressMetric.volume), 1320);
       expect(s3.valueOf(ProgressMetric.reps), 12);
@@ -128,7 +124,6 @@ void main() {
         ProgressPeriod.sixMonths.startFrom(DateTime(2026, 1, 15)),
         DateTime(2025, 7, 15),
       );
-      // Sessão às 00:00 do primeiro dia entra no período.
       final edge = calc.pointsOf([
         sampleSession('e', DateTime(2026, 8, 28), {
           'supino': [(5, 10)],

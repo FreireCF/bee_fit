@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:bee_fit/features/workout/domain/cardio_entry.dart';
 import 'package:bee_fit/features/workout/domain/workout_repositories.dart';
 
-/// [CardioRepository] em memória para testes.
 class FakeCardioRepository implements CardioRepository {
   FakeCardioRepository([List<CardioEntry>? initial]) : entries = [...?initial];
 

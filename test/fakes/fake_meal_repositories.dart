@@ -7,7 +7,6 @@ import 'package:bee_fit/features/meals/domain/meal_item.dart';
 import 'package:bee_fit/features/meals/domain/meal_repositories.dart';
 import 'package:bee_fit/features/meals/domain/meal_type.dart';
 
-/// Item de exemplo (IA por padrão).
 MealItem sampleItem(
   String name, {
   double grams = 100,
@@ -26,7 +25,6 @@ MealItem sampleItem(
   source: source,
 );
 
-/// Refeição de exemplo gravada.
 Meal sampleMeal(
   String id,
   DateTime at, {
@@ -43,7 +41,6 @@ Meal sampleMeal(
   updatedAt: at,
 );
 
-/// [MealRepository] em memória para testes.
 class FakeMealRepository implements MealRepository {
   FakeMealRepository([List<Meal>? initial]) : meals = [...?initial];
 
@@ -51,7 +48,6 @@ class FakeMealRepository implements MealRepository {
   final _changes = StreamController<void>.broadcast();
   var _nextId = 1;
 
-  /// Se definido, as leituras emitem este erro.
   AppException? watchError;
 
   void _emit() => _changes.add(null);
@@ -110,9 +106,7 @@ class FakeMealRepository implements MealRepository {
   }
 }
 
-/// [MealAnalysisRepository] controlável nos testes.
 class FakeMealAnalysisRepository implements MealAnalysisRepository {
-  /// Resultado das próximas análises.
   MealAnalysis result = MealAnalysis(
     items: [
       sampleItem('Ovos mexidos', kcal: 180, protein: 12, carbs: 1, fat: 14),
@@ -120,10 +114,8 @@ class FakeMealAnalysisRepository implements MealAnalysisRepository {
     ],
   );
 
-  /// Se definido, as análises lançam este erro.
   AppException? error;
 
-  /// Se definido, a análise espera por ele (para ver o loading).
   Completer<void>? gate;
 
   final List<String> texts = [];

@@ -111,7 +111,6 @@ void main() {
       await tapText(tester, 'Salvar alterações');
 
       expect(app.profiles.profiles[_uid]!.manualCalorieGoal, isNull);
-      // Salvar recalcula: 69 kg, 174 cm, 28 anos, moderado, emagrecer.
       expect(find.text('2.050'), findsOneWidget);
       expect(find.text('Definida manualmente'), findsNothing);
     });
@@ -133,7 +132,6 @@ void main() {
       await tapText(tester, 'Continuar editando');
       expect(app.location, AppRoutes.editProfile);
 
-      // Desfazer a alteração libera a saída de novo.
       await fillField(tester, 'Idade', '28');
       await _back(tester);
       expect(app.location, AppRoutes.profile);

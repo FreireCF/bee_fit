@@ -1,13 +1,10 @@
 import 'package:bee_fit/core/services/notification_service.dart';
 
-/// [NotificationService] em memória para testes.
 class FakeNotificationService implements NotificationService {
   FakeNotificationService({this.grantPermission = true});
 
-  /// Resposta do pedido de permissão.
   bool grantPermission;
 
-  /// Notificações agendadas agora.
   List<LocalNotification> scheduled = [];
 
   int permissionRequests = 0;

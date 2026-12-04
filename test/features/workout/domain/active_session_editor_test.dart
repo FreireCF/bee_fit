@@ -13,7 +13,6 @@ void main() {
 
   group('montagem', () {
     test('Peito + Costas: exercícios na ordem do catálogo, por grupo', () {
-      // Costas foi escolhido primeiro, mas Peito vem antes no catálogo.
       final session = create({'costas', 'peito'});
 
       expect(session.groupIds, ['peito', 'costas']);

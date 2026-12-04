@@ -17,13 +17,11 @@ import '../../../../fakes/test_catalog.dart';
 import '../../../../helpers/finders.dart';
 import '../../../../helpers/test_app.dart';
 
-/// Catálogo que nunca termina de carregar.
 class _PendingCatalog implements CatalogRepository {
   @override
   Future<Catalog> load() => Completer<Catalog>().future;
 }
 
-/// Catálogo que falha ao carregar.
 class _BrokenCatalog implements CatalogRepository {
   @override
   Future<Catalog> load() async =>
@@ -90,7 +88,6 @@ void main() {
       expect(find.text('Continuar treino'), findsOneWidget);
       expect(find.text('Iniciar treino'), findsNothing);
 
-      // Os cartões ficam desabilitados.
       await tester.tap(find.text('Costas'));
       await tester.pumpAndSettle();
       expect(app.location, AppRoutes.workouts);
@@ -238,7 +235,6 @@ void main() {
       await tapText(tester, 'Exercício crucifixo');
       expect(app.workouts.active!.contains('crucifixo'), isTrue);
       expect(find.text('Exercício crucifixo adicionado'), findsOneWidget);
-      // Espera o SnackBar sumir de cima dos botões.
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
 
@@ -378,7 +374,6 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Marcar série 1 como feita'));
       await tester.pumpAndSettle();
 
-      // "Fecha" o app e abre de novo com o mesmo armazenamento.
       await tester.pumpWidget(const SizedBox());
       final reopened = TestApp.signedIn(workouts: workouts);
       await reopened.pump(tester, start: AppRoutes.exercise('supino'));

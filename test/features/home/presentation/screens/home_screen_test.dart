@@ -15,9 +15,6 @@ import '../../../../fakes/test_catalog.dart';
 import '../../../../helpers/finders.dart';
 import '../../../../helpers/test_app.dart';
 
-// testNow = 28/09/2026 10:00. Perfil de exemplo: meta 1.850 kcal, 69 kg,
-// emagrecer → proteína 138 g, gorduras 51 g, carboidratos 209 g.
-
 CardioEntry _run(DateTime at) => CardioEntry(
   id: 'c1',
   modalityId: 'corrida',
@@ -64,7 +61,6 @@ void main() {
       );
       await app.pump(tester, start: AppRoutes.home);
 
-      // Itens de exemplo: 130 + 76 kcal; 2,5 + 2,5 g P; 28 + 28 g C; 0,3 + 0,3 g G.
       expect(find.text('206 de 1.850 kcal'), findsOneWidget);
       expect(find.text('5g / 138g'), findsOneWidget);
       expect(find.text('56g / 209g'), findsOneWidget);
@@ -191,7 +187,6 @@ void main() {
       await tapText(tester, 'Continuar treino');
       expect(app.location, AppRoutes.session);
 
-      // A sessão fica sobre a T12, na aba Treinos.
       await _back(tester);
       expect(app.location, AppRoutes.workouts);
     });

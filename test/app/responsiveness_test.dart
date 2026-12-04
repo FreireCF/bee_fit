@@ -23,11 +23,6 @@ import '../fakes/test_catalog.dart';
 import '../helpers/finders.dart';
 import '../helpers/test_app.dart';
 
-/// Fase 7 (spec §11.6, §16): nenhuma tela pode estourar o layout nas
-/// 3 resoluções de teste, com texto normal e com escala 1,3×.
-///
-/// Usa o catálogo real (nomes longos) e um perfil com nome longo.
-
 const _sizes = <String, Size>{
   '360×640': Size(360, 640),
   '393×852': Size(393, 852),
@@ -40,7 +35,6 @@ final Catalog _catalog = CatalogDto.fromJson(
       as Map<String, dynamic>,
 ).toEntity();
 
-// testNow = 28/09/2026 10:00.
 DateTime _at(int day, int hour) => DateTime(2026, 9, day, hour);
 
 List<MealItem> _items() => [
@@ -121,7 +115,6 @@ void _useScreen(WidgetTester tester, Size size, double scale) {
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }
 
-/// Abre cada rota e devolve as que lançaram erro (overflow incluído).
 Future<List<String>> _visit(
   WidgetTester tester,
   TestApp app,
@@ -190,7 +183,6 @@ void main() {
           AppRoutes.reminders,
         ]);
 
-        // Resumo com dados (a sessão recém-finalizada fica em memória).
         app.container
             .read(lastFinishedSessionProvider.notifier)
             .set(app.workouts.sessions.last);
@@ -214,8 +206,6 @@ void main() {
     }
   }
 
-  // Estados que só aparecem depois de uma interação, nas telas menor e
-  // maior com texto 1,3×.
   for (final size in [_sizes.values.first, _sizes.values.last]) {
     final variant = '${size.width.toInt()}×${size.height.toInt()}, texto 1,3x';
 

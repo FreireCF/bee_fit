@@ -4,7 +4,6 @@ import 'package:bee_fit/core/errors/app_exception.dart';
 import 'package:bee_fit/features/auth/domain/auth_repository.dart';
 import 'package:bee_fit/features/auth/domain/auth_user.dart';
 
-/// [AuthRepository] em memória para testes.
 class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository({AuthUser? signedInAs}) : _user = signedInAs;
 
@@ -17,10 +16,8 @@ class FakeAuthRepository implements AuthRepository {
   final _changes = StreamController<AuthUser?>.broadcast();
   AuthUser? _user;
 
-  /// Contas existentes: e-mail → senha.
   final Map<String, String> accounts = {};
 
-  /// Se definido, a próxima chamada lança este erro.
   AppException? nextError;
 
   int createAccountCalls = 0;

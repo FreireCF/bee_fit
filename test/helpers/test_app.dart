@@ -26,10 +26,8 @@ import '../fakes/fake_profile_repository.dart';
 import '../fakes/fake_workout_repository.dart';
 import '../fakes/test_catalog.dart';
 
-/// "Agora" fixo dos testes.
 final DateTime testNow = DateTime(2026, 9, 28, 10);
 
-/// App completo com repositórios falsos.
 class TestApp {
   TestApp({
     FakeAuthRepository? auth,
@@ -50,7 +48,6 @@ class TestApp {
        workouts = workouts ?? FakeWorkoutRepository(),
        catalog = catalog ?? FakeCatalogRepository();
 
-  /// Logado com [FakeAuthRepository.defaultUser] e com perfil.
   factory TestApp.signedIn({
     FakeWorkoutRepository? workouts,
     CatalogRepository? catalog,
@@ -99,10 +96,6 @@ class TestApp {
     clockProvider.overrideWithValue(() => testNow),
   ];
 
-  /// Sobe o app e, se [start] for dado, navega para lá.
-  ///
-  /// Use [settle] `false` quando a tela final tem animação infinita
-  /// (ex.: Splash com indicador de carregamento).
   Future<void> pump(
     WidgetTester tester, {
     String? start,
@@ -111,7 +104,6 @@ class TestApp {
     await initializeDateFormatting('pt_BR');
     container = ProviderContainer(
       overrides: overrides(),
-      // Sem nova tentativa automática: o erro aparece na hora.
       retry: (_, _) => null,
     );
     addTearDown(container.dispose);

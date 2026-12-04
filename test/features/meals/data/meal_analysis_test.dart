@@ -14,7 +14,6 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockClient extends Mock implements http.Client {}
 
-/// Resposta da API com um bloco `tool_use`.
 String _response(Map<String, Object?> input) => jsonEncode({
   'content': [
     {'type': 'text', 'text': 'Segue a estimativa.'},

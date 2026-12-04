@@ -17,14 +17,11 @@ import '../../../../fakes/sample_sessions.dart';
 import '../../../../helpers/finders.dart';
 import '../../../../helpers/test_app.dart';
 
-// "Agora" dos testes: segunda, 28/09/2026, 10:00.
-
 Future<void> _back(WidgetTester tester) async {
   await tester.binding.handlePopRoute();
   await tester.pumpAndSettle();
 }
 
-/// Tela alta: o formulário inteiro cabe sem rolar.
 void _tallPhone(WidgetTester tester) {
   tester.view.physicalSize = const Size(1290, 2796);
   tester.view.devicePixelRatio = 3;
@@ -40,7 +37,6 @@ Future<void> _describe(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
-/// Abre a T08 a partir do Histórico (a origem fica na pilha).
 Future<TestApp> _openNewFromHistory(WidgetTester tester, {TestApp? app}) async {
   final a = app ?? TestApp.signedIn();
   await a.pump(tester, start: AppRoutes.meals);
@@ -119,7 +115,6 @@ void main() {
       );
       await app.pump(tester, start: AppRoutes.meals);
 
-      // Semana atual: a seta › fica desabilitada; terça (29) é futuro.
       final next = tester.widget<IconButton>(
         find.ancestor(
           of: find.bySemanticsLabel('Próxima semana'),
@@ -133,7 +128,6 @@ void main() {
 
       await tester.tap(find.bySemanticsLabel('Semana anterior'));
       await tester.pumpAndSettle();
-      // Mantém o dia da semana: segunda 21.
       expect(find.text('Refeições de 21/09/2026'), findsOneWidget);
       expect(find.text('21 set – 27 set'), findsOneWidget);
       expect(
@@ -157,7 +151,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Almoço · 12:00'), findsOneWidget);
 
-      // Registrar pelo Histórico leva o dia escolhido.
       await tapText(tester, 'Registrar refeição');
       expect(app.location, AppRoutes.newMealWith(date: DateTime(2026, 9, 26)));
       expect(find.text('26/09/2026'), findsOneWidget);
@@ -331,7 +324,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('180 kcal'), findsOneWidget);
 
-      // Ovos mexidos: 100 g (o pão tem 50 g).
       await tester.enterText(find.widgetWithText(TextField, '100'), '200');
       await tester.pump();
       expect(find.text('360 kcal'), findsOneWidget);

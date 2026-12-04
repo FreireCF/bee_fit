@@ -49,7 +49,6 @@ void main() {
   }
 
   test('soma refeições, sessões finalizadas e cardio', () async {
-    // testNow = 28/09/2026 10:00.
     meals.meals.add(sampleMeal('m1', DateTime(2026, 9, 28, 8)));
     workouts.sessions.add(
       sampleSession('s1', DateTime(2026, 9, 27, 19), {
@@ -69,7 +68,6 @@ void main() {
   });
 
   test('a sessão conta no dia em que começou', () async {
-    // Começou ontem às 23:30 e terminou hoje às 00:30.
     workouts.sessions.add(
       sampleSession('s1', DateTime(2026, 9, 27, 23, 30), {
         'supino': [(10, 60)],

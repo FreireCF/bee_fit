@@ -46,9 +46,9 @@ void main() {
       final scaled = scaler.scale(rice, 150);
       expect(scaled.grams, 150);
       expect(scaled.kcal, 195);
-      expect(scaled.protein, 3.8); // 3,75 → 1 casa
+      expect(scaled.protein, 3.8);
       expect(scaled.carbs, 42);
-      expect(scaled.fat, 0.5); // 0,45 → 0,5
+      expect(scaled.fat, 0.5);
       expect(scaled.name, 'Arroz');
       expect(scaled.source, MealItemSource.ai);
     });

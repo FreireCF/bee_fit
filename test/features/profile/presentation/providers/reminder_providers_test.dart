@@ -15,14 +15,12 @@ import '../../../../helpers/test_app.dart';
 
 final _uid = FakeAuthRepository.defaultUser.uid;
 
-/// Container com os fakes do [TestApp] (testNow = 28/09/2026 10:00).
 ProviderContainer _container(TestApp app) {
   final container = ProviderContainer(
     overrides: app.overrides(),
     retry: (_, _) => null,
   );
   addTearDown(container.dispose);
-  // Os controllers são autoDispose: como numa tela, alguém os observa.
   container
     ..listen(reminderSettingsControllerProvider, (_, _) {})
     ..listen(editProfileControllerProvider, (_, _) {});
@@ -46,7 +44,6 @@ TestApp _app({
   notifications: FakeNotificationService(grantPermission: grant),
 );
 
-/// Mantém o sync vivo e espera ele terminar.
 Future<void> _sync(ProviderContainer c) async {
   c.listen(reminderSyncProvider, (_, _) {});
   await c.read(reminderSyncProvider.future);
@@ -99,7 +96,6 @@ void main() {
       await c.read(reminderSettingsControllerProvider.notifier).setTime(7, 30);
       await _sync(c);
 
-      // 07:30 de hoje já passou (agora são 10:00): começa amanhã.
       expect(app.notifications.scheduled, hasLength(6));
       expect(
         app.notifications.scheduled.first.at,
@@ -183,14 +179,13 @@ void main() {
     test('editar o peso recalcula a meta automática', () async {
       final app = _app();
       final c = _container(app);
-      await _sync(c); // carrega a sessão e o perfil
+      await _sync(c);
       final ok = await c
           .read(editProfileControllerProvider.notifier)
           .save(data(weightKg: 80, name: 'Luis F.'));
 
       expect(ok, isTrue);
       final saved = app.profiles.profiles[_uid]!;
-      // TMB = 10×80 + 6,25×174 − 5×28 + 5 = 1752,5; ×1,55 − 500 → 2216,4.
       expect(saved.calculatedCalorieGoal, 2220);
       expect(saved.effectiveCalorieGoal, 2220);
       expect(saved.weightKg, 80);
@@ -203,7 +198,7 @@ void main() {
       () async {
         final app = _app();
         final c = _container(app);
-        await _sync(c); // carrega a sessão e o perfil
+        await _sync(c);
         await c
             .read(editProfileControllerProvider.notifier)
             .save(data(weightKg: 80), manualCalorieGoal: 2000);
@@ -218,7 +213,7 @@ void main() {
     test('voltar ao cálculo automático apaga a manual', () async {
       final app = _app(manualCalorieGoal: 2100);
       final c = _container(app);
-      await _sync(c); // carrega a sessão e o perfil
+      await _sync(c);
       await c.read(editProfileControllerProvider.notifier).save(data());
 
       final saved = app.profiles.profiles[_uid]!;
@@ -229,7 +224,7 @@ void main() {
     test('meta manual fora de 800–6000: erro, nada salvo', () async {
       final app = _app();
       final c = _container(app);
-      await _sync(c); // carrega a sessão e o perfil
+      await _sync(c);
       final ok = await c
           .read(editProfileControllerProvider.notifier)
           .save(data(), manualCalorieGoal: 500);

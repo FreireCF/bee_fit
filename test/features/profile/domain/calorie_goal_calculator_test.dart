@@ -22,13 +22,12 @@ void main() {
   );
 
   group('fatores de atividade (masculino, manter)', () {
-    // TMB = 10×72,5 + 6,25×175 − 5×28 + 5 = 1683,75
     const expected = {
-      ActivityLevel.sedentary: 2020, // 2020,5
-      ActivityLevel.light: 2320, // 2315,16
-      ActivityLevel.moderate: 2610, // 2609,81
-      ActivityLevel.high: 2900, // 2904,47
-      ActivityLevel.veryHigh: 3200, // 3199,13
+      ActivityLevel.sedentary: 2020,
+      ActivityLevel.light: 2320,
+      ActivityLevel.moderate: 2610,
+      ActivityLevel.high: 2900,
+      ActivityLevel.veryHigh: 3200,
     };
     expected.forEach((level, kcal) {
       test('${level.name} (×${level.factor}) → $kcal', () {
@@ -45,7 +44,6 @@ void main() {
     });
 
     test('feminino usa −161 na TMB', () {
-      // TMB = 1517,75 → GET 1821,3
       expect(calc(sex: Sex.female, goal: Goal.loseWeight), 1320);
       expect(calc(sex: Sex.female, goal: Goal.maintain), 1820);
       expect(calc(sex: Sex.female, goal: Goal.gainMass), 2120);
@@ -54,7 +52,6 @@ void main() {
 
   group('piso', () {
     test('feminino nunca fica abaixo de 1200', () {
-      // GET + ajuste = 746,8
       expect(
         calc(
           sex: Sex.female,
@@ -68,7 +65,6 @@ void main() {
     });
 
     test('masculino nunca fica abaixo de 1500', () {
-      // GET + ajuste = 946
       expect(
         calc(age: 60, weightKg: 50, heightCm: 160, goal: Goal.loseWeight),
         CalorieGoalCalculator.maleFloorKcal,

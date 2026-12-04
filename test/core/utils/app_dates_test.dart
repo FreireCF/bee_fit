@@ -7,7 +7,6 @@ void main() {
       AppDates.startOfDay(DateTime(2026, 9, 28, 18, 5)),
       DateTime(2026, 9, 28),
     );
-    // 28/09/2026 é segunda; 04/10 é domingo.
     expect(
       AppDates.startOfWeek(DateTime(2026, 9, 28, 10)),
       DateTime(2026, 9, 28),

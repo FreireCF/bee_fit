@@ -109,7 +109,6 @@ void main() {
     expect(workouts.active!.exercise('crucifixo')!.sets, hasLength(4));
 
     expect(editor.availableToAdd(catalog, workouts.active!), isEmpty);
-    // Exercício de grupo fora da sessão é ignorado.
     controller().addExercise(catalog, catalog.exerciseById('puxada')!);
     expect(workouts.active!.contains('puxada'), isFalse);
   });

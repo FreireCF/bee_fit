@@ -43,7 +43,6 @@ void main() {
         clockProvider.overrideWithValue(() => now),
       ],
     );
-    // Mantém o notifier vivo durante o teste (ele é autoDispose).
     container.listen(signupControllerProvider, (_, _) {});
   });
 

@@ -20,18 +20,15 @@ import '../../fakes/test_catalog.dart';
 import '../../helpers/finders.dart' show scrollTo;
 import '../../helpers/test_app.dart';
 
-/// Sessão que nunca termina de carregar.
 class _LoadingAuthRepository extends FakeAuthRepository {
   @override
   Stream<AuthUser?> authStateChanges() => StreamController<AuthUser?>().stream;
 }
 
-/// Logado, com uma sessão de Peito em andamento.
 TestApp _withSession({bool doneSet = false}) => TestApp.signedIn(
   workouts: FakeWorkoutRepository(active: samplePeitoSession(doneSet: doneSet)),
 );
 
-/// Na T12, abre a sessão em andamento e entra no supino.
 Future<void> _openExercise(WidgetTester tester) async {
   await _tapText(tester, 'Continuar treino');
   await _tapText(tester, 'Exercício supino');
@@ -230,7 +227,6 @@ void main() {
       await app.pump(tester, start: AppRoutes.workouts);
       await _tapText(tester, 'Continuar treino');
       await _tapText(tester, 'Finalizar');
-      // Exercícios sem série: confirmação.
       await _tapText(tester, 'Finalizar');
       expect(app.location, AppRoutes.sessionSummary);
 

@@ -94,7 +94,6 @@ void main() {
       expect(app.location, AppRoutes.signup);
       expect(find.text('Luis'), findsOneWidget);
 
-      // A seta do cabeçalho segue a mesma regra.
       await tester.tap(find.bySemanticsLabel('Voltar'));
       await tester.pumpAndSettle();
       await tapText(tester, 'Descartar');
@@ -186,7 +185,6 @@ void main() {
       expect(find.text('Luis Fernando'), findsOneWidget);
       expect(app.profiles.profiles, isEmpty);
 
-      // Ao corrigir o e-mail, o erro some.
       await fillField(tester, 'E-mail', 'luis2@email.com');
       await tester.pump();
       expect(find.text('Este e-mail já está em uso.'), findsNothing);

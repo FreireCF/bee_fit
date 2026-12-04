@@ -72,7 +72,6 @@ void main() {
     test('dia vindo do Histórico: esse dia com a hora atual', () async {
       final (_, p) = await open(date: '2026-09-25');
       expect(stateOf(p).dateTime, DateTime(2026, 9, 25, 12, 30));
-      // Hoje (ou data inválida) usa agora.
       final (_, today) = await open(date: '2026-09-28');
       expect(stateOf(today).dateTime, DateTime(2026, 9, 28, 12, 30));
     });

@@ -14,7 +14,6 @@ Exercise _ex(String id, String group, {int sets = 3, int? reps = 10}) =>
       instructions: const ['Passo 1', 'Passo 2'],
     );
 
-/// Catálogo pequeno: Peito (3), Costas (2) e Abdômen (1, sem ícone).
 final Catalog testCatalog = Catalog(
   groups: const [
     MuscleGroup(id: 'costas', name: 'Costas', order: 2),
@@ -41,7 +40,6 @@ class FakeCatalogRepository implements CatalogRepository {
   Future<Catalog> load() async => catalog;
 }
 
-/// Sessão de Peito em andamento; com [doneSet], a 1ª série do supino feita.
 ActiveSession samplePeitoSession({bool doneSet = false, DateTime? at}) {
   final start = at ?? DateTime(2026, 9, 28, 9);
   return ActiveSession(

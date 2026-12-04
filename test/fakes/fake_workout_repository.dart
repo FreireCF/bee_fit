@@ -5,7 +5,6 @@ import 'package:bee_fit/features/workout/domain/active_session.dart';
 import 'package:bee_fit/features/workout/domain/workout_repositories.dart';
 import 'package:bee_fit/features/workout/domain/workout_session.dart';
 
-/// [WorkoutRepository] em memória para testes.
 class FakeWorkoutRepository implements WorkoutRepository {
   FakeWorkoutRepository({ActiveSession? active, List<WorkoutSession>? sessions})
     : sessions = [...?sessions] {
@@ -19,7 +18,6 @@ class FakeWorkoutRepository implements WorkoutRepository {
   int saves = 0;
   var _nextId = 1;
 
-  /// Se definido, `watchActiveSession` emite este erro.
   AppException? watchError;
 
   ActiveSession? get active => _active;
@@ -58,7 +56,6 @@ class FakeWorkoutRepository implements WorkoutRepository {
     return saved;
   }
 
-  /// Se definido, `watchSessions` emite este erro.
   AppException? sessionsError;
 
   List<WorkoutSession> get _newestFirst =>
