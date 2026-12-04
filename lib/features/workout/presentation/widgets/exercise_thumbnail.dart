@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/design_system/tokens/tokens.dart';
 import 'group_icon.dart';
 
-/// Miniatura do exercício: placeholder com o ícone do grupo sobre
-/// `primarySoft` (no MVP não há imagens, spec §10.3).
 class ExerciseThumbnail extends StatelessWidget {
   const ExerciseThumbnail({
     super.key,

@@ -15,7 +15,6 @@ import '../widgets/calorie_goal_card.dart';
 import '../widgets/profile_action_tile.dart';
 import '../widgets/profile_header_card.dart';
 
-/// T20: Perfil (spec §4.8). Raiz da aba Perfil.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -114,7 +113,6 @@ class _ProfileContent extends ConsumerWidget {
   }
 }
 
-/// Card "Sua sequência" com os estados de carregamento e erro.
 class _StreakSection extends ConsumerWidget {
   const _StreakSection();
 

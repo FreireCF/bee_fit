@@ -10,12 +10,10 @@ import '../providers/forgot_password_controller.dart';
 import '../widgets/auth_form_layout.dart';
 import '../widgets/auth_titles.dart';
 
-/// Mensagem neutra, igual para qualquer e-mail (spec §4.10).
 const String kPasswordResetSentMessage =
     'Se o e-mail estiver cadastrado, você receberá um link para redefinir a '
     'senha.';
 
-/// T03: envio do link de redefinição de senha. Volta para o Login.
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const ForgotPasswordScreen({super.key});
 

@@ -28,7 +28,6 @@ import 'scaffold_with_nav_bar.dart';
 
 part 'app_router.g.dart';
 
-/// Situação atual de sessão e perfil, lida dos providers.
 AuthStatus readAuthStatus(Ref ref) {
   final auth = ref.read(authStateProvider);
   if (!auth.hasValue && !auth.hasError) return AuthStatus.loading;
@@ -36,20 +35,15 @@ AuthStatus readAuthStatus(Ref ref) {
 
   final profile = ref.read(userProfileProvider);
   if (profile.value != null) return AuthStatus.ready;
-  // Erro ao ler o perfil: segue para o app, onde a tela mostra o
-  // BeeErrorState com "Tentar novamente".
   if (profile.hasError) return AuthStatus.ready;
   if (profile.isLoading || !profile.hasValue) return AuthStatus.profileLoading;
   return AuthStatus.needsProfile;
 }
 
-/// Router do app (spec §5): redirect central de auth, shell de 4 abas com
-/// uma pilha por aba e as rotas de refeição no navigator raiz.
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
   final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
-  // Reavalia o redirect sempre que a sessão ou o perfil mudam.
   final refresh = ValueNotifier<int>(0);
   ref.listen(authStateProvider, (_, _) => refresh.value++);
   ref.listen(userProfileProvider, (_, _) => refresh.value++);
@@ -109,8 +103,6 @@ GoRouter appRouter(Ref ref) {
                 path: AppRoutes.workouts,
                 builder: (context, state) => const WorkoutSelectScreen(),
                 routes: [
-                  // Declarada antes de `sessao` para que o Resumo fique
-                  // direto sobre Treinos: `go` tira a Sessão da pilha.
                   GoRoute(
                     path: AppRoutes.sessionSummarySegment,
                     builder: (context, state) => const SessionSummaryScreen(),

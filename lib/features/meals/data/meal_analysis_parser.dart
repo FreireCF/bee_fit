@@ -5,8 +5,6 @@ import '../domain/meal_item.dart';
 import '../domain/meal_repositories.dart';
 import 'meal_analysis_prompt.dart';
 
-/// Lê a resposta da API de mensagens e valida o `input` da ferramenta
-/// (spec §10.4).
 class MealAnalysisParser {
   const MealAnalysisParser();
 
@@ -30,7 +28,6 @@ class MealAnalysisParser {
     return parseInput(input);
   }
 
-  /// Valida o `input` da ferramenta `registrar_estimativa`.
   MealAnalysis parseInput(Map<String, dynamic> input) {
     final isFood = input['eh_comida'];
     final rawItems = input['itens'];

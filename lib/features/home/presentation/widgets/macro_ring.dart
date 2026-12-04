@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/utils/formatters.dart';
 
-/// Anel de um macronutriente na Home: "consumido / meta g" (spec §4.7).
 class MacroRing extends StatelessWidget {
   const MacroRing({
     super.key,
@@ -17,7 +16,6 @@ class MacroRing extends StatelessWidget {
   final double consumedG;
   final int goalG;
 
-  /// Cor do anel. Use somente tokens de [AppColors].
   final Color color;
 
   @override

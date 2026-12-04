@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/design_system/tokens/tokens.dart';
 
-/// Linha com título, descrição e interruptor (T21 e T22).
 class SettingSwitchTile extends StatelessWidget {
   const SettingSwitchTile({
     super.key,
@@ -16,7 +15,6 @@ class SettingSwitchTile extends StatelessWidget {
   final String? subtitle;
   final bool value;
 
-  /// `null` desabilita o interruptor (ex.: salvando).
   final ValueChanged<bool>? onChanged;
 
   @override

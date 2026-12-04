@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Botão circular de ícone, como o "voltar" dos cabeçalhos (spec §12.1).
-///
-/// A área de toque tem no mínimo 44 px, mesmo quando o círculo é menor.
 class BeeIconButton extends StatelessWidget {
   const BeeIconButton({
     super.key,
@@ -17,10 +14,8 @@ class BeeIconButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback? onPressed;
 
-  /// Descrição lida pelo leitor de tela (ex.: "Voltar").
   final String semanticLabel;
 
-  /// Diâmetro do círculo.
   final double size;
 
   @override

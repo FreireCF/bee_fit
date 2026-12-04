@@ -4,8 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../tokens/tokens.dart';
 import 'bee_icon_button.dart';
 
-/// Cabeçalho das telas empilhadas: voltar, título, subtítulo e ação à direita
-/// (spec §12.1).
 class BeeHeader extends StatelessWidget {
   const BeeHeader({
     super.key,
@@ -20,7 +18,6 @@ class BeeHeader extends StatelessWidget {
   final String? subtitle;
   final bool showBack;
 
-  /// Substitui o padrão (`context.pop()`).
   final VoidCallback? onBack;
   final Widget? trailing;
 

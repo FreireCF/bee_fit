@@ -14,8 +14,6 @@ import '../providers/meal_providers.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/week_strip.dart';
 
-/// T07: histórico de refeições por dia, com a faixa da semana (spec §4.2).
-/// Raiz da aba Refeições.
 class MealHistoryScreen extends ConsumerStatefulWidget {
   const MealHistoryScreen({super.key});
 
@@ -28,7 +26,6 @@ class _MealHistoryScreenState extends ConsumerState<MealHistoryScreen> {
 
   DateTime get _today => AppDates.startOfDay(ref.read(clockProvider)());
 
-  /// Troca de semana mantendo o dia da semana (sem passar de hoje).
   void _shiftWeek(int weeks) {
     final today = _today;
     var day = AppDates.addDays(_selected ?? today, 7 * weeks);

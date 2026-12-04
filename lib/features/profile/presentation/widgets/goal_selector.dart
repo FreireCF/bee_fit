@@ -5,7 +5,6 @@ import '../../../../core/design_system/widgets/bee_option_card.dart';
 import '../../domain/profile_enums.dart';
 import '../profile_labels.dart';
 
-/// Os 3 cartões de objetivo (spec §4.1).
 class GoalSelector extends StatelessWidget {
   const GoalSelector({
     super.key,

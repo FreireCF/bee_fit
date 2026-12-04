@@ -2,12 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Tipos de mensagem do [showBeeSnackBar].
 enum BeeSnackBarType { info, success, error }
 
-/// Mostra um SnackBar flutuante com ícone por tipo (spec §11.6, §12.1).
-///
-/// O ícone diferencia o tipo além da cor (acessibilidade).
 void showBeeSnackBar(
   BuildContext context,
   String message, {

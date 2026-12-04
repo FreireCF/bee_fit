@@ -7,7 +7,6 @@ import 'package:timezone/timezone.dart' as tz;
 
 part 'notification_service.g.dart';
 
-/// Notificação local agendada.
 class LocalNotification {
   const LocalNotification({
     required this.id,
@@ -18,23 +17,16 @@ class LocalNotification {
 
   final int id;
 
-  /// Horário local (fuso do aparelho).
   final DateTime at;
   final String title;
   final String body;
 }
 
-/// Notificações locais do lembrete diário (spec §4.9). Sobrescrito nos
-/// testes.
 abstract interface class NotificationService {
-  /// Pede a permissão de notificação (Android 13+ e iOS). `true` se o app
-  /// pode mostrar notificações.
   Future<bool> requestPermission();
 
-  /// Cancela as notificações agendadas e agenda [notifications].
   Future<void> replaceAll(List<LocalNotification> notifications);
 
-  /// Cancela todas as notificações agendadas.
   Future<void> cancelAll();
 }
 
@@ -42,7 +34,6 @@ abstract interface class NotificationService {
 NotificationService notificationService(Ref ref) =>
     LocalNotificationService(FlutterLocalNotificationsPlugin());
 
-/// [NotificationService] com o `flutter_local_notifications`.
 class LocalNotificationService implements NotificationService {
   LocalNotificationService(this._plugin);
 
@@ -62,7 +53,6 @@ class LocalNotificationService implements NotificationService {
     iOS: DarwinNotificationDetails(),
   );
 
-  /// Inicializa o plugin e o fuso uma única vez.
   Future<void> _ensureReady() => _ready ??= _init();
 
   Future<void> _init() async {
@@ -71,13 +61,11 @@ class LocalNotificationService implements NotificationService {
       final zone = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(zone.identifier));
     } catch (e) {
-      // Fuso desconhecido: segue em UTC, que só desloca o horário.
       debugPrint('Fuso do aparelho indisponível: $e');
     }
     await _plugin.initialize(
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        // A permissão é pedida só ao ligar o lembrete (T22).
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestBadgePermission: false,
@@ -121,7 +109,6 @@ class LocalNotificationService implements NotificationService {
         id: n.id,
         scheduledDate: tz.TZDateTime.from(n.at, tz.local),
         notificationDetails: _details,
-        // Lembrete não precisa de horário exato (sem permissão extra).
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         title: n.title,
         body: n.body,

@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../tokens/tokens.dart';
 import 'bee_card.dart';
 
-/// Cartão de escolha única: objetivo, nível de atividade, tipo de refeição
-/// (spec §12.1). A seleção aparece na borda e no ícone de rádio.
 class BeeOptionCard extends StatelessWidget {
   const BeeOptionCard({
     super.key,
@@ -22,9 +20,6 @@ class BeeOptionCard extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  /// [Axis.vertical]: cartão compacto (ícone em cima, título embaixo, sem o
-  /// rádio), para linhas com rolagem horizontal (tipo de refeição). O pai
-  /// define a largura.
   final Axis direction;
 
   @override

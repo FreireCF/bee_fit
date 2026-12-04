@@ -12,8 +12,6 @@ import '../../domain/workout_session.dart';
 import '../providers/workout_providers.dart';
 import '../widgets/summary_stats.dart';
 
-/// T16: resumo da sessão finalizada (spec §4.3). "Concluir" e voltar levam
-/// à T12; a sessão não está mais na pilha.
 class SessionSummaryScreen extends ConsumerWidget {
   const SessionSummaryScreen({super.key});
 

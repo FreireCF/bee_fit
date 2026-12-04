@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Cabeçalho de seção com ação opcional ("Ver tudo") (spec §12.1).
 class BeeSectionHeader extends StatelessWidget {
   const BeeSectionHeader({
     super.key,

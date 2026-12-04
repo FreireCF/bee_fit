@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Chip de tag (músculos, modalidade) (spec §12.1).
 class BeeChip extends StatelessWidget {
   const BeeChip({super.key, required this.label, this.selected, this.onTap});
 
   final String label;
 
-  /// `null` = tag só de leitura.
   final bool? selected;
   final VoidCallback? onTap;
 

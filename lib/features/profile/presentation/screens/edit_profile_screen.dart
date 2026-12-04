@@ -15,8 +15,6 @@ import '../widgets/profile_form.dart';
 import '../widgets/profile_form_controller.dart';
 import '../widgets/setting_switch_tile.dart';
 
-/// T21: Editar dados (spec §4.8). Formulário do passo 2 com o nome e a
-/// seção "Meta calórica". Salvar recalcula a meta automática.
 class EditProfileScreen extends ConsumerWidget {
   const EditProfileScreen({super.key});
 
@@ -94,7 +92,6 @@ class _EditProfileFormState extends ConsumerState<_EditProfileForm> {
     super.dispose();
   }
 
-  /// Tudo o que o usuário pode alterar, para saber se houve mudança.
   Object _snapshot() => (
     _form.name.text.trim(),
     _form.age.text.trim(),
@@ -117,7 +114,6 @@ class _EditProfileFormState extends ConsumerState<_EditProfileForm> {
     _updateDirty();
   }
 
-  /// `pop` direto não consulta o `PopScope`.
   void _leave() => context.pop();
 
   Future<void> _confirmDiscard() async {
@@ -227,8 +223,6 @@ class _EditProfileFormState extends ConsumerState<_EditProfileForm> {
   }
 }
 
-/// Interruptor "Definir meta manualmente", campo de kcal e "Voltar ao
-/// cálculo automático".
 class _CalorieGoalSection extends StatelessWidget {
   const _CalorieGoalSection({
     required this.calculatedKcal,

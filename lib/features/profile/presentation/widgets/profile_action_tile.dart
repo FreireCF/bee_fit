@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/design_system/tokens/tokens.dart';
 
-/// Linha de ação da lista do Perfil (Editar dados, Lembretes, Sair).
 class ProfileActionTile extends StatelessWidget {
   const ProfileActionTile({
     super.key,

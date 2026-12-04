@@ -6,8 +6,6 @@ import '../../domain/exercise_progress_calculator.dart';
 import '../workout_labels.dart';
 import 'progress_chart.dart';
 
-/// Card de estatística do Progresso (T18): valor da última sessão do
-/// período, delta, seletor de período e gráfico.
 class StatCard extends StatelessWidget {
   const StatCard({
     super.key,
@@ -22,7 +20,6 @@ class StatCard extends StatelessWidget {
   final ProgressPeriod period;
   final ValueChanged<ProgressPeriod> onPeriodChanged;
 
-  /// `null` quando o período não tem sessões.
   final ProgressStats? stats;
   final DateTime now;
 

@@ -1,4 +1,3 @@
-/// Escala de espaçamento do BeeFit (spec §11.3).
 abstract final class AppSpacing {
   static const double xxs = 4;
   static const double xs = 6;
@@ -9,6 +8,5 @@ abstract final class AppSpacing {
   static const double xxl = 20;
   static const double xxxl = 24;
 
-  /// Margem lateral padrão das telas.
   static const double screenPadding = xxl;
 }

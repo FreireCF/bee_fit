@@ -58,12 +58,8 @@ final class ExerciseProgressCalculatorProvider
 String _$exerciseProgressCalculatorHash() =>
     r'bfeefa696ff16a9f53f787e71420cef0d6c743df';
 
-/// Sessões finalizadas do usuário logado, mais recente primeiro.
-
 @ProviderFor(finishedSessions)
 final finishedSessionsProvider = FinishedSessionsProvider._();
-
-/// Sessões finalizadas do usuário logado, mais recente primeiro.
 
 final class FinishedSessionsProvider
     extends
@@ -75,7 +71,6 @@ final class FinishedSessionsProvider
     with
         $FutureModifier<List<WorkoutSession>>,
         $StreamProvider<List<WorkoutSession>> {
-  /// Sessões finalizadas do usuário logado, mais recente primeiro.
   FinishedSessionsProvider._()
     : super(
         from: null,
@@ -104,14 +99,8 @@ final class FinishedSessionsProvider
 
 String _$finishedSessionsHash() => r'7ad6440c6ba8345182dea45221e4d42fca88cbb1';
 
-/// Exercícios com ≥ 1 sessão finalizada; o primeiro é o treinado mais
-/// recentemente (seletor da T18).
-
 @ProviderFor(trainedExercises)
 final trainedExercisesProvider = TrainedExercisesProvider._();
-
-/// Exercícios com ≥ 1 sessão finalizada; o primeiro é o treinado mais
-/// recentemente (seletor da T18).
 
 final class TrainedExercisesProvider
     extends
@@ -121,8 +110,6 @@ final class TrainedExercisesProvider
           FutureOr<List<String>>
         >
     with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
-  /// Exercícios com ≥ 1 sessão finalizada; o primeiro é o treinado mais
-  /// recentemente (seletor da T18).
   TrainedExercisesProvider._()
     : super(
         from: null,

@@ -8,12 +8,9 @@ part of 'cardio_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Cardio do usuário logado com `dataHora` em [start, end).
 
 @ProviderFor(cardioBetween)
 final cardioBetweenProvider = CardioBetweenFamily._();
-
-/// Cardio do usuário logado com `dataHora` em [start, end).
 
 final class CardioBetweenProvider
     extends
@@ -25,7 +22,6 @@ final class CardioBetweenProvider
     with
         $FutureModifier<List<CardioEntry>>,
         $StreamProvider<List<CardioEntry>> {
-  /// Cardio do usuário logado com `dataHora` em [start, end).
   CardioBetweenProvider._({
     required CardioBetweenFamily super.from,
     required (DateTime, DateTime) super.argument,
@@ -72,8 +68,6 @@ final class CardioBetweenProvider
 
 String _$cardioBetweenHash() => r'c4867d1a683170bfa5176fffd9f4bb5580670721';
 
-/// Cardio do usuário logado com `dataHora` em [start, end).
-
 final class CardioBetweenFamily extends $Family
     with
         $FunctionalFamilyOverride<
@@ -88,8 +82,6 @@ final class CardioBetweenFamily extends $Family
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
-
-  /// Cardio do usuário logado com `dataHora` em [start, end).
 
   CardioBetweenProvider call(DateTime start, DateTime end) =>
       CardioBetweenProvider._(argument: (start, end), from: this);

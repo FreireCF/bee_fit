@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/bee_card.dart';
 
-/// Um número do Resumo (T16): rótulo, valor e ícone.
 class SummaryStat {
   const SummaryStat({
     required this.icon,
@@ -16,7 +15,6 @@ class SummaryStat {
   final String value;
 }
 
-/// Grade 2×N com os números do Resumo do treino.
 class SummaryStats extends StatelessWidget {
   const SummaryStats({super.key, required this.stats});
 

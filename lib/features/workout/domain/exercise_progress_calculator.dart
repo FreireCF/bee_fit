@@ -4,10 +4,8 @@ import 'workout_session.dart';
 
 part 'exercise_progress_calculator.freezed.dart';
 
-/// Métrica do gráfico de progresso (spec §4.5).
 enum ProgressMetric { weight, reps, volume }
 
-/// Período do gráfico, contado a partir de hoje.
 enum ProgressPeriod {
   oneMonth(1),
   threeMonths(3),
@@ -17,8 +15,6 @@ enum ProgressPeriod {
 
   final int months;
 
-  /// Primeiro dia (00:00) do período que termina em [now]. Em meses mais
-  /// curtos, o dia é limitado ao último do mês (31/03 − 1M = 28/02).
   DateTime startFrom(DateTime now) {
     final lastDay = DateTime(now.year, now.month - months + 1, 0).day;
     final day = now.day > lastDay ? lastDay : now.day;
@@ -26,7 +22,6 @@ enum ProgressPeriod {
   }
 }
 
-/// Números de um exercício numa sessão finalizada.
 @freezed
 abstract class ExerciseSessionPoint with _$ExerciseSessionPoint {
   const ExerciseSessionPoint._();
@@ -35,17 +30,13 @@ abstract class ExerciseSessionPoint with _$ExerciseSessionPoint {
     required String sessionId,
     required DateTime date,
 
-    /// Maior carga entre as séries.
     required double maxWeightKg,
 
-    /// Maior número de reps numa série.
     required int maxReps,
 
-    /// Σ reps × kg.
     required double volume,
     required int sets,
 
-    /// Reps da melhor série (maior carga; no empate, mais reps).
     required int bestSetReps,
   }) = _ExerciseSessionPoint;
 
@@ -56,26 +47,20 @@ abstract class ExerciseSessionPoint with _$ExerciseSessionPoint {
   };
 }
 
-/// Resumo de uma métrica no período: valor da última sessão e delta.
 @freezed
 abstract class ProgressStats with _$ProgressStats {
   const factory ProgressStats({
-    /// Pontos do período, do mais antigo ao mais recente.
     required List<ExerciseSessionPoint> points,
 
-    /// Valor da última sessão do período.
     required double last,
 
-    /// Último − primeiro do período.
     required double delta,
   }) = _ProgressStats;
 }
 
-/// Regras do Progresso por exercício (spec §4.5).
 class ExerciseProgressCalculator {
   const ExerciseProgressCalculator();
 
-  /// Um ponto por sessão com o exercício, mais recente primeiro.
   List<ExerciseSessionPoint> pointsOf(
     Iterable<WorkoutSession> sessions,
     String exerciseId,
@@ -88,8 +73,6 @@ class ExerciseProgressCalculator {
     return points;
   }
 
-  /// Valor da última sessão do período e o delta, ou `null` se o período
-  /// não tem sessões.
   ProgressStats? stats(
     List<ExerciseSessionPoint> points,
     ProgressMetric metric,
@@ -105,8 +88,6 @@ class ExerciseProgressCalculator {
     return ProgressStats(points: inPeriod, last: last, delta: last - first);
   }
 
-  /// Sessão com a maior carga de todas (a primeira, no empate). Sem
-  /// recorde quando a maior carga é 0 (peso corporal), como no T14.
   String? recordSessionId(List<ExerciseSessionPoint> points) {
     ExerciseSessionPoint? best;
     final oldestFirst = [...points]..sort((a, b) => a.date.compareTo(b.date));
@@ -117,8 +98,6 @@ class ExerciseProgressCalculator {
     return best.sessionId;
   }
 
-  /// Exercícios com ≥ 1 sessão finalizada, do treinado mais recentemente
-  /// ao mais antigo. Dentro da mesma sessão, na ordem do treino.
   List<String> trainedExerciseIds(Iterable<WorkoutSession> sessions) {
     final newestFirst = [...sessions]
       ..sort((a, b) => b.startedAt.compareTo(a.startedAt));

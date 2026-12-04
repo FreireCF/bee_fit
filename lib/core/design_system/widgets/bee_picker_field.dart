@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Campo de data ou hora que abre o seletor ao tocar (cardio, refeição).
 class BeePickerField extends StatelessWidget {
   const BeePickerField({
     super.key,
@@ -15,7 +14,6 @@ class BeePickerField extends StatelessWidget {
 
   final String label;
 
-  /// Texto já formatado (ex.: "28/09/2026", "08:40").
   final String value;
   final IconData icon;
   final VoidCallback onTap;
@@ -51,7 +49,6 @@ class BeePickerField extends StatelessWidget {
                   color: AppColors.textSecondary,
                 ),
               ),
-              // Uma linha só: em telas estreitas o valor encolhe.
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,

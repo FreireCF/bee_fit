@@ -6,7 +6,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../domain/meal.dart';
 import '../meal_labels.dart';
 
-/// Refeição na lista do Histórico (T07): tipo, hora, itens, total e lápis.
 class MealCard extends StatelessWidget {
   const MealCard({super.key, required this.meal, required this.onEdit});
 

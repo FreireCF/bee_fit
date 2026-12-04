@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/design_system/tokens/tokens.dart';
 
-/// Abre o bottom sheet "Ver instruções" com os passos do catálogo.
 Future<void> showInstructionsSheet(
   BuildContext context, {
   required String exerciseName,
@@ -16,7 +15,6 @@ Future<void> showInstructionsSheet(
   );
 }
 
-/// Passos numerados de execução do exercício (spec §4.3).
 class InstructionsSheet extends StatelessWidget {
   const InstructionsSheet({
     super.key,

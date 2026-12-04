@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Badge de destaque, como o de recorde (spec §12.1).
 class BeeBadge extends StatelessWidget {
   const BeeBadge({
     super.key,
@@ -15,10 +14,8 @@ class BeeBadge extends StatelessWidget {
   final String label;
   final IconData? icon;
 
-  /// Fundo. Use somente tokens de [AppColors].
   final Color color;
 
-  /// Texto completo para leitor de tela (ex.: "Recorde: 62,5 kg").
   final String? semanticLabel;
 
   Color get _foreground => color == AppColors.highlight

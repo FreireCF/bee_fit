@@ -1,20 +1,14 @@
 import 'package:flutter/painting.dart';
 
-/// Raios de borda do BeeFit (spec §11.3).
 abstract final class AppRadius {
-  /// Chips.
   static const double sm = 8;
 
-  /// Campos, ícones e botões de ação.
   static const double md = 12;
 
-  /// Cards.
   static const double lg = 16;
 
-  /// Cards de grupo e topo de bottom sheets.
   static const double xl = 20;
 
-  /// Badges, botões circulares e controle segmentado.
   static const double pill = 999;
 
   static const BorderRadius smAll = BorderRadius.all(Radius.circular(sm));

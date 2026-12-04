@@ -5,7 +5,6 @@ import '../../../../core/design_system/widgets/bee_button.dart';
 import '../../../../core/design_system/widgets/bee_card.dart';
 import '../../../../core/design_system/widgets/bee_empty_state.dart';
 
-/// Um número do treino de hoje (ex.: "10 min", "37 kcal").
 class WorkoutStat {
   const WorkoutStat(this.icon, this.label);
 
@@ -13,10 +12,7 @@ class WorkoutStat {
   final String label;
 }
 
-/// Card "Exercícios" da Home (spec §4.7): treino mais recente de hoje,
-/// treino em andamento ou estado vazio.
 class TodayWorkoutCard extends StatelessWidget {
-  /// Treino de hoje: título, tipo e números.
   const TodayWorkoutCard({
     super.key,
     required String this.title,
@@ -27,7 +23,6 @@ class TodayWorkoutCard extends StatelessWidget {
   }) : inProgress = false,
        onContinue = null;
 
-  /// Sessão de musculação em andamento.
   const TodayWorkoutCard.inProgress({
     super.key,
     required String this.title,
@@ -38,7 +33,6 @@ class TodayWorkoutCard extends StatelessWidget {
        stats = const [],
        onRegister = null;
 
-  /// Nenhum treino hoje.
   const TodayWorkoutCard.empty({
     super.key,
     required VoidCallback this.onRegister,
@@ -52,7 +46,6 @@ class TodayWorkoutCard extends StatelessWidget {
   final bool inProgress;
   final String? title;
 
-  /// "Musculação" ou "Cardio".
   final String? kind;
   final IconData? icon;
   final List<WorkoutStat> stats;

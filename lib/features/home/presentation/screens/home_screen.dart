@@ -20,7 +20,6 @@ import '../providers/home_providers.dart';
 import '../widgets/calories_card.dart';
 import '../widgets/today_workout_card.dart';
 
-/// T06: Início (spec §4.7). Raiz da aba Início.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -122,8 +121,6 @@ class _WorkoutSection extends ConsumerWidget {
     Catalog catalog,
   ) {
     final editor = ref.read(activeSessionEditorProvider);
-    // Troca para a aba Treinos (ou para a sessão ativa), sem empilhar na
-    // Home (spec §5.4).
     void goToWorkouts() =>
         context.go(active == null ? AppRoutes.workouts : AppRoutes.session);
 

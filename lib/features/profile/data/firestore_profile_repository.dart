@@ -12,7 +12,6 @@ part 'firestore_profile_repository.g.dart';
 ProfileRepository profileRepository(Ref ref) =>
     FirestoreProfileRepository(FirebaseFirestore.instance);
 
-/// Perfil em `users/{uid}` no Cloud Firestore (spec §10.1).
 class FirestoreProfileRepository implements ProfileRepository {
   FirestoreProfileRepository(this._firestore);
 

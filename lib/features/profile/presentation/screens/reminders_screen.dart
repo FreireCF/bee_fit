@@ -10,7 +10,6 @@ import '../providers/profile_providers.dart';
 import '../providers/reminder_providers.dart';
 import '../widgets/setting_switch_tile.dart';
 
-/// T22: Lembretes (spec §4.8, §4.9). As alterações são salvas na hora.
 class RemindersScreen extends ConsumerWidget {
   const RemindersScreen({super.key});
 

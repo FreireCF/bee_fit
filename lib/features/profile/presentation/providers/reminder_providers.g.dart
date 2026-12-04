@@ -51,29 +51,12 @@ final class ReminderPlannerProvider
 
 String _$reminderPlannerHash() => r'c18042d8e672d7211927683c48a79c32114ccb85';
 
-/// Mantém o lembrete diário em dia (spec §4.9). Reagenda na abertura do
-/// app, depois de qualquer registro (o streak muda) e ao mudar as
-/// configurações; com o lembrete desligado ou sem login, cancela tudo.
-///
-/// Fica ativo enquanto o app estiver aberto (o `BeeFitApp` o observa).
-
 @ProviderFor(reminderSync)
 final reminderSyncProvider = ReminderSyncProvider._();
-
-/// Mantém o lembrete diário em dia (spec §4.9). Reagenda na abertura do
-/// app, depois de qualquer registro (o streak muda) e ao mudar as
-/// configurações; com o lembrete desligado ou sem login, cancela tudo.
-///
-/// Fica ativo enquanto o app estiver aberto (o `BeeFitApp` o observa).
 
 final class ReminderSyncProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  /// Mantém o lembrete diário em dia (spec §4.9). Reagenda na abertura do
-  /// app, depois de qualquer registro (o streak muda) e ao mudar as
-  /// configurações; com o lembrete desligado ou sem login, cancela tudo.
-  ///
-  /// Fica ativo enquanto o app estiver aberto (o `BeeFitApp` o observa).
   ReminderSyncProvider._()
     : super(
         from: null,
@@ -101,16 +84,12 @@ final class ReminderSyncProvider
 
 String _$reminderSyncHash() => r'98c3c70fe5b4d6148a1c5c20c34ef43caec6505e';
 
-/// Configurações da T22, salvas na hora no perfil (spec §4.8).
-
 @ProviderFor(ReminderSettingsController)
 final reminderSettingsControllerProvider =
     ReminderSettingsControllerProvider._();
 
-/// Configurações da T22, salvas na hora no perfil (spec §4.8).
 final class ReminderSettingsControllerProvider
     extends $AsyncNotifierProvider<ReminderSettingsController, void> {
-  /// Configurações da T22, salvas na hora no perfil (spec §4.8).
   ReminderSettingsControllerProvider._()
     : super(
         from: null,
@@ -132,8 +111,6 @@ final class ReminderSettingsControllerProvider
 
 String _$reminderSettingsControllerHash() =>
     r'67bf5184a7276545c37db56af5395db1f21822ad';
-
-/// Configurações da T22, salvas na hora no perfil (spec §4.8).
 
 abstract class _$ReminderSettingsController extends $AsyncNotifier<void> {
   FutureOr<void> build();

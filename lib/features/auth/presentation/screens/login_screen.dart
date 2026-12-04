@@ -10,8 +10,6 @@ import '../../../../core/utils/validators.dart';
 import '../providers/login_controller.dart';
 import '../widgets/auth_form_layout.dart';
 
-/// T02: login por e-mail e senha (spec §4.10). Sem seta de voltar; o voltar
-/// do Android fecha o app.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 

@@ -13,13 +13,6 @@ import '../providers/signup_controller.dart';
 import '../widgets/auth_form_layout.dart';
 import '../widgets/auth_titles.dart';
 
-/// T05: Cadastro passo 2, com os dados corporais (spec §4.1, §4.10).
-///
-/// "Criar conta" cria a conta e grava o perfil; o redirect leva à Home.
-/// E-mail já em uso volta ao passo 1 com o erro no campo.
-///
-/// Modo só-perfil: logado sem documento de perfil (spec §5.2). Mostra o
-/// campo de nome, só grava o perfil e o voltar encerra a sessão.
 class SignupStep2Screen extends ConsumerStatefulWidget {
   const SignupStep2Screen({super.key});
 
@@ -31,8 +24,6 @@ class _SignupStep2ScreenState extends ConsumerState<SignupStep2Screen> {
   final _formKey = GlobalKey<FormState>();
   late final ProfileFormController _form;
 
-  /// Decidido uma única vez: durante o cadastro normal o usuário passa a
-  /// estar logado antes de o perfil ser gravado.
   late final bool _profileOnly;
 
   @override

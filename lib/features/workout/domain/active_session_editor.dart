@@ -1,17 +1,11 @@
 import 'active_session.dart';
 import 'catalog.dart';
 
-/// Regras de montagem e edição da sessão em andamento (spec §4.3).
-///
-/// Todas as operações são puras: recebem a sessão e devolvem uma nova.
 class ActiveSessionEditor {
   const ActiveSessionEditor();
 
-  /// Mínimo de linhas na tabela de séries de um exercício.
   static const int minSets = 1;
 
-  /// Cria a sessão com todos os exercícios dos grupos escolhidos, na ordem
-  /// do catálogo, agrupados por grupo (na ordem dos grupos do catálogo).
   ActiveSession create({
     required Catalog catalog,
     required Set<String> groupIds,
@@ -35,19 +29,15 @@ class ActiveSessionEditor {
     );
   }
 
-  /// "Peito + Costas".
   String title(Catalog catalog, List<String> groupIds) =>
       groupIds.map((id) => catalog.groupById(id)?.name ?? id).join(' + ');
 
-  /// Exercícios dos grupos da sessão que ainda não estão nela (T15).
   List<Exercise> availableToAdd(Catalog catalog, ActiveSession session) => [
     for (final groupId in session.groupIds)
       for (final exercise in catalog.exercisesOf(groupId))
         if (!session.contains(exercise.id)) exercise,
   ];
 
-  /// Acrescenta o exercício no fim da seção do grupo dele. Exercícios de
-  /// grupos fora da sessão são ignorados.
   ActiveSession addExercise(
     Catalog catalog,
     ActiveSession session,
@@ -62,7 +52,6 @@ class ActiveSessionEditor {
       (e) => catalog.exerciseById(e.exerciseId)?.groupId == exercise.groupId,
     );
     if (insertAt < 0) {
-      // Seção vazia: entra depois dos exercícios dos grupos anteriores.
       final order = session.groupIds;
       final groupPos = order.indexOf(exercise.groupId);
       insertAt = list.lastIndexWhere((e) {
@@ -74,7 +63,6 @@ class ActiveSessionEditor {
     return session.copyWith(exercises: list);
   }
 
-  /// Altera reps e/ou carga de uma série (não marca como feita).
   ActiveSession updateSet(
     ActiveSession session,
     String exerciseId,
@@ -93,8 +81,6 @@ class ActiveSessionEditor {
     });
   }
 
-  /// Marca ou desmarca a série. Marcar exige reps e carga preenchidas e
-  /// reinicia o timer de descanso ([now]).
   ActiveSession toggleSet(
     ActiveSession session,
     String exerciseId,
@@ -116,7 +102,6 @@ class ActiveSessionEditor {
   ActiveSession addSet(ActiveSession session, String exerciseId) =>
       _editSets(session, exerciseId, (sets) => sets.add(const ActiveSet()));
 
-  /// Remove uma série ainda não feita, mantendo pelo menos [minSets].
   bool canRemoveSet(ActiveSession session, String exerciseId, int index) {
     final exercise = session.exercise(exerciseId);
     if (exercise == null) return false;

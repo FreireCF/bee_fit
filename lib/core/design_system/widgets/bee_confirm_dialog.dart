@@ -2,13 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Mensagem padrão dos diálogos de descarte (spec §6).
 const String kBeeDiscardMessage = 'As informações preenchidas serão perdidas.';
 
-/// Mostra um diálogo de confirmação (spec §12.1).
-///
-/// Retorna `true` só quando o usuário confirma. Fechar pelo voltar do
-/// Android ou tocando fora conta como cancelar.
 Future<bool> showBeeConfirmDialog(
   BuildContext context, {
   required String title,
@@ -30,7 +25,6 @@ Future<bool> showBeeConfirmDialog(
   return result ?? false;
 }
 
-/// Diálogo padrão de descarte: "Continuar editando" e "Descartar" (spec §6).
 Future<bool> showBeeDiscardDialog(
   BuildContext context, {
   required String title,
@@ -45,7 +39,6 @@ Future<bool> showBeeDiscardDialog(
   );
 }
 
-/// Conteúdo do diálogo de [showBeeConfirmDialog].
 class BeeConfirmDialog extends StatelessWidget {
   const BeeConfirmDialog({
     super.key,

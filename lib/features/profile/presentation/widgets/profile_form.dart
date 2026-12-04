@@ -12,8 +12,6 @@ import 'activity_level_selector.dart';
 import 'goal_selector.dart';
 import 'profile_form_controller.dart';
 
-/// Campos de dados corporais, usados no Cadastro passo 2 (T05) e em
-/// Editar dados (T21). Deve ficar dentro de um `Form`.
 class ProfileForm extends StatelessWidget {
   const ProfileForm({
     super.key,
@@ -23,12 +21,10 @@ class ProfileForm extends StatelessWidget {
 
   final ProfileFormController controller;
 
-  /// Mostra o campo "Nome completo" (T21 e o modo só-perfil da T05).
   final bool showName;
 
   static final RegExp _weightPattern = RegExp(r'^\d{0,3}([,.]\d?)?$');
 
-  /// Até 3 dígitos e uma casa decimal ("72,5").
   static final TextInputFormatter _weightFormatter =
       TextInputFormatter.withFunction(
         (oldValue, newValue) =>

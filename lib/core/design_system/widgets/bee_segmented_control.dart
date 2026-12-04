@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Tamanhos do [BeeSegmentedControl].
 enum BeeSegmentedSize { normal, compact }
 
-/// Controle segmentado de opções exclusivas (spec §12.1).
 class BeeSegmentedControl<T> extends StatelessWidget {
   const BeeSegmentedControl({
     super.key,
@@ -15,10 +13,8 @@ class BeeSegmentedControl<T> extends StatelessWidget {
     this.size = BeeSegmentedSize.normal,
   });
 
-  /// Valor → rótulo, na ordem de exibição.
   final Map<T, String> options;
 
-  /// `null` quando nada foi escolhido ainda.
   final T? selected;
   final ValueChanged<T> onChanged;
   final BeeSegmentedSize size;
@@ -29,8 +25,6 @@ class BeeSegmentedControl<T> extends StatelessWidget {
         ? AppSizes.segmentedHeight
         : AppSizes.segmentedCompactHeight;
 
-    // A faixa tem a altura do Figma; a área de toque de cada opção ocupa
-    // pelo menos 44 px de altura (RNF07).
     final touchHeight = height < AppSizes.minTouchTarget
         ? AppSizes.minTouchTarget
         : height;
@@ -83,7 +77,6 @@ class _Segment extends StatelessWidget {
   final String label;
   final bool selected;
 
-  /// Altura da pílula visível (a área de toque é maior).
   final double pillHeight;
   final VoidCallback onTap;
 

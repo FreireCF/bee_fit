@@ -4,8 +4,6 @@ import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../domain/catalog.dart';
 
-/// Seletor de exercício do Progresso (T18): mostra o exercício atual e,
-/// ao tocar, abre a lista dos exercícios já treinados.
 class ExercisePicker extends StatelessWidget {
   const ExercisePicker({
     super.key,
@@ -18,7 +16,6 @@ class ExercisePicker extends StatelessWidget {
   final Catalog catalog;
   final String selectedId;
 
-  /// Exercícios com ≥ 1 sessão finalizada.
   final List<String> exerciseIds;
   final ValueChanged<String> onChanged;
 

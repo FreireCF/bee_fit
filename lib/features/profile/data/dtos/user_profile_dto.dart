@@ -7,7 +7,6 @@ import '../../domain/user_profile.dart';
 
 part 'user_profile_dto.g.dart';
 
-/// Documento `users/{uid}` do Firestore (spec §10.1).
 @JsonSerializable()
 class UserProfileDto {
   const UserProfileDto({
@@ -68,7 +67,6 @@ class UserProfileDto {
 
   Map<String, dynamic> toJson() => _$UserProfileDtoToJson(this);
 
-  /// Lança [FormatException] se algum valor de enum for desconhecido.
   UserProfile toEntity() => UserProfile(
     name: nome,
     email: email,

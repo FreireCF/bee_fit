@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../domain/profile_enums.dart';
 
-/// Textos e ícones de interface dos enums do perfil (spec §4.1).
 extension SexLabel on Sex {
   String get label => switch (this) {
     Sex.female => 'Feminino',

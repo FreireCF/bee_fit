@@ -6,7 +6,6 @@ import '../../../../core/design_system/widgets/bee_card.dart';
 import '../../../../core/utils/formatters.dart';
 import 'macro_ring.dart';
 
-/// Card "Calorias diárias" da Home (spec §4.7).
 class CaloriesCard extends StatelessWidget {
   const CaloriesCard({
     super.key,
@@ -21,7 +20,6 @@ class CaloriesCard extends StatelessWidget {
   final double consumedKcal;
   final int goalKcal;
 
-  /// Consumido e meta de cada macro, em gramas.
   final (double, int) protein;
   final (double, int) carbs;
   final (double, int) fat;

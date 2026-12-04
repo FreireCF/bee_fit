@@ -7,7 +7,6 @@ import '../../domain/cardio_entry.dart';
 
 part 'cardio_providers.g.dart';
 
-/// Cardio do usuário logado com `dataHora` em [start, end).
 @riverpod
 Stream<List<CardioEntry>> cardioBetween(Ref ref, DateTime start, DateTime end) {
   final uid = ref.watch(authStateProvider.select((auth) => auth.value?.uid));

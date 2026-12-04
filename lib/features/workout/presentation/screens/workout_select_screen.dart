@@ -16,10 +16,6 @@ import '../widgets/muscle_group_card.dart';
 import '../widgets/wide_group_card.dart';
 import '../workout_labels.dart';
 
-/// T12: seleção dos grupos musculares (spec §4.3). Raiz da aba Treinos.
-///
-/// Com treino em andamento, mostra o banner, o botão vira "Continuar
-/// treino" e não é possível escolher outros grupos.
 class WorkoutSelectScreen extends ConsumerStatefulWidget {
   const WorkoutSelectScreen({super.key});
 

@@ -6,7 +6,6 @@ import 'providers/active_session_controller.dart';
 import 'providers/workout_providers.dart';
 import 'widgets/add_exercise_sheet.dart';
 
-/// "+ Exercício" (T13 e T14): abre a T15 e adiciona o escolhido.
 Future<void> addExerciseToSession(BuildContext context, WidgetRef ref) async {
   final catalog = ref.read(catalogProvider).value;
   final controller = ref.read(activeSessionControllerProvider.notifier);

@@ -2,10 +2,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'meal_item.freezed.dart';
 
-/// De onde veio o item: estimativa da IA ou digitado pelo usuário.
 enum MealItemSource { ai, manual }
 
-/// Item de uma refeição, com os valores para as [grams] informadas.
 @freezed
 abstract class MealItem with _$MealItem {
   const factory MealItem({
@@ -19,7 +17,6 @@ abstract class MealItem with _$MealItem {
   }) = _MealItem;
 }
 
-/// Soma de kcal e macros.
 @freezed
 abstract class NutritionTotals with _$NutritionTotals {
   const NutritionTotals._();
@@ -31,7 +28,6 @@ abstract class NutritionTotals with _$NutritionTotals {
     @Default(0) double fat,
   }) = _NutritionTotals;
 
-  /// Totais = soma dos itens (spec §10.1).
   factory NutritionTotals.of(Iterable<MealItem> items) {
     var total = const NutritionTotals();
     for (final i in items) {

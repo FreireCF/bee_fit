@@ -2,14 +2,12 @@ import 'dart:math' as math;
 
 import 'profile_enums.dart';
 
-/// Meta calórica diária pela fórmula de Mifflin-St Jeor (spec §4.1).
 class CalorieGoalCalculator {
   const CalorieGoalCalculator();
 
   static const int femaleFloorKcal = 1200;
   static const int maleFloorKcal = 1500;
 
-  /// Retorna a meta em kcal, arredondada para o múltiplo de 10 mais próximo.
   int calculate({
     required Sex sex,
     required int age,

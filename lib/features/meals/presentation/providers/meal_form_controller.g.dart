@@ -8,24 +8,12 @@ part of 'meal_form_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Formulário de refeição (T08 nova, T09 edição; spec §4.2).
-///
-/// [mealId] abre a refeição gravada; [date] (aaaa-MM-dd) e [type] (id do
-/// Firestore) vêm da rota da T08.
 
 @ProviderFor(MealFormController)
 final mealFormControllerProvider = MealFormControllerFamily._();
 
-/// Formulário de refeição (T08 nova, T09 edição; spec §4.2).
-///
-/// [mealId] abre a refeição gravada; [date] (aaaa-MM-dd) e [type] (id do
-/// Firestore) vêm da rota da T08.
 final class MealFormControllerProvider
     extends $AsyncNotifierProvider<MealFormController, MealFormState> {
-  /// Formulário de refeição (T08 nova, T09 edição; spec §4.2).
-  ///
-  /// [mealId] abre a refeição gravada; [date] (aaaa-MM-dd) e [type] (id do
-  /// Firestore) vêm da rota da T08.
   MealFormControllerProvider._({
     required MealFormControllerFamily super.from,
     required ({String? mealId, String? date, String? type}) super.argument,
@@ -65,11 +53,6 @@ final class MealFormControllerProvider
 String _$mealFormControllerHash() =>
     r'8dcd4787ad2111fbab815418c3e4ca2b8ff9ccff';
 
-/// Formulário de refeição (T08 nova, T09 edição; spec §4.2).
-///
-/// [mealId] abre a refeição gravada; [date] (aaaa-MM-dd) e [type] (id do
-/// Firestore) vêm da rota da T08.
-
 final class MealFormControllerFamily extends $Family
     with
         $ClassFamilyOverride<
@@ -88,11 +71,6 @@ final class MealFormControllerFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Formulário de refeição (T08 nova, T09 edição; spec §4.2).
-  ///
-  /// [mealId] abre a refeição gravada; [date] (aaaa-MM-dd) e [type] (id do
-  /// Firestore) vêm da rota da T08.
-
   MealFormControllerProvider call({
     String? mealId,
     String? date,
@@ -105,11 +83,6 @@ final class MealFormControllerFamily extends $Family
   @override
   String toString() => r'mealFormControllerProvider';
 }
-
-/// Formulário de refeição (T08 nova, T09 edição; spec §4.2).
-///
-/// [mealId] abre a refeição gravada; [date] (aaaa-MM-dd) e [type] (id do
-/// Firestore) vêm da rota da T08.
 
 abstract class _$MealFormController extends $AsyncNotifier<MealFormState> {
   late final _$args =

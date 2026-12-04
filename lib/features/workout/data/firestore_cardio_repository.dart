@@ -13,10 +13,6 @@ part 'firestore_cardio_repository.g.dart';
 CardioRepository cardioRepository(Ref ref) =>
     FirestoreCardioRepository(FirebaseFirestore.instance);
 
-/// Cardio em `users/{uid}/cardio` (spec §10.1).
-///
-/// Como no treino, a gravação não espera a confirmação do servidor: offline
-/// a tela travaria até a conexão voltar. Falhas de gravação são logadas.
 class FirestoreCardioRepository implements CardioRepository {
   FirestoreCardioRepository(this._firestore);
 

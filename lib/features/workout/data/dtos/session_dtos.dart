@@ -7,7 +7,6 @@ import '../../domain/workout_session.dart';
 
 part 'session_dtos.g.dart';
 
-/// Série feita de `sessoes/{id}.exercicios[].series[]`.
 @JsonSerializable()
 class SetEntryDto {
   const SetEntryDto({required this.reps, required this.cargaKg});
@@ -50,7 +49,6 @@ class SessionExerciseDto {
   );
 }
 
-/// Documento `users/{uid}/sessoes/{id}` (spec §10.1).
 @JsonSerializable(explicitToJson: true)
 class WorkoutSessionDto {
   const WorkoutSessionDto({
@@ -85,7 +83,6 @@ class WorkoutSessionDto {
   final double volumeTotal;
   final List<String> recordes;
 
-  /// Redundante, para `array-contains` no Progresso.
   final List<String> exercicioIds;
 
   Map<String, dynamic> toJson() => _$WorkoutSessionDtoToJson(this);
@@ -101,7 +98,6 @@ class WorkoutSessionDto {
   );
 }
 
-/// Série de `estado/sessaoAtiva.exercicios[].series[]`, feita ou não.
 @JsonSerializable()
 class ActiveSetDto {
   const ActiveSetDto({this.reps, this.cargaKg, required this.feita});
@@ -144,7 +140,6 @@ class ActiveExerciseDto {
   );
 }
 
-/// Documento `users/{uid}/estado/sessaoAtiva` (spec §10.1).
 @JsonSerializable(explicitToJson: true)
 class ActiveSessionDto {
   const ActiveSessionDto({

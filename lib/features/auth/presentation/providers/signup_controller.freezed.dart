@@ -285,8 +285,7 @@ as String,
 /// @nodoc
 mixin _$SignupState {
 
- SignupCredentials? get credentials;/// Erro do Firebase para mostrar no campo de e-mail do passo 1.
- String? get emailError; AsyncValue<void> get submission;
+ SignupCredentials? get credentials; String? get emailError; AsyncValue<void> get submission;
 /// Create a copy of SignupState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -501,7 +500,6 @@ class _SignupState implements SignupState {
   
 
 @override final  SignupCredentials? credentials;
-/// Erro do Firebase para mostrar no campo de e-mail do passo 1.
 @override final  String? emailError;
 @override@JsonKey() final  AsyncValue<void> submission;
 

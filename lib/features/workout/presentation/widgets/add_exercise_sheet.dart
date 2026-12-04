@@ -6,7 +6,6 @@ import '../../domain/catalog.dart';
 import '../workout_labels.dart';
 import 'exercise_thumbnail.dart';
 
-/// Abre a T15 e devolve o exercício escolhido (ou `null`).
 Future<Exercise?> showAddExerciseSheet(
   BuildContext context, {
   required Catalog catalog,
@@ -21,7 +20,6 @@ Future<Exercise?> showAddExerciseSheet(
   );
 }
 
-/// T15: exercícios dos grupos da sessão que ainda não estão nela.
 class AddExerciseSheet extends StatelessWidget {
   const AddExerciseSheet({
     super.key,

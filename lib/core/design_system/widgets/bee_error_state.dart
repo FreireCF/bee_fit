@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../tokens/tokens.dart';
 import 'bee_button.dart';
 
-/// Erro de carregamento com "Tentar novamente" (spec §7.4, §11.6).
 class BeeErrorState extends StatelessWidget {
   const BeeErrorState({
     super.key,

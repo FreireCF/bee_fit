@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/bee_card.dart';
 
-/// Cartão largo da T12 (Cardio): ícone, nome, subtítulo e seta.
 class WideGroupCard extends StatelessWidget {
   const WideGroupCard({
     super.key,

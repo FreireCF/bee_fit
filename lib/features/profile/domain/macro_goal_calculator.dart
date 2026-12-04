@@ -6,7 +6,6 @@ import 'profile_enums.dart';
 
 part 'macro_goal_calculator.freezed.dart';
 
-/// Metas diárias de macronutrientes, em gramas inteiras.
 @freezed
 abstract class MacroGoals with _$MacroGoals {
   const factory MacroGoals({
@@ -16,7 +15,6 @@ abstract class MacroGoals with _$MacroGoals {
   }) = _MacroGoals;
 }
 
-/// Metas de macros a partir da meta calórica efetiva (spec §4.1).
 class MacroGoalCalculator {
   const MacroGoalCalculator();
 

@@ -15,7 +15,6 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Meal {
 
-/// Vazio antes de gravar; o repositório gera o id.
  String get id; MealType get type; DateTime get dateTime; List<MealItem> get items; MealSource get source; DateTime get createdAt; DateTime get updatedAt;
 /// Create a copy of Meal
 /// with the given fields replaced by the non-null parameter values.
@@ -222,7 +221,6 @@ class _Meal extends Meal {
   const _Meal({this.id = '', required this.type, required this.dateTime, required  List<MealItem> items, required this.source, required this.createdAt, required this.updatedAt}): _items = items,super._();
   
 
-/// Vazio antes de gravar; o repositório gera o id.
 @override@JsonKey() final  String id;
 @override final  MealType type;
 @override final  DateTime dateTime;

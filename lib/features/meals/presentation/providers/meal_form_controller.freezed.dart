@@ -318,14 +318,7 @@ $MealItemCopyWith<$Res> get current {
 /// @nodoc
 mixin _$MealFormState {
 
-/// Id da refeição em edição; `null` na T08.
- String? get mealId; MealType get type;/// O usuário escolheu o tipo: a hora não muda mais a pré-seleção.
- bool get typeChosen; DateTime get dateTime; List<EditableMealItem> get items;/// Origem da última análise (texto ou foto) nesta edição.
- MealSource? get lastAnalysis;/// Origem já gravada (edição).
- MealSource? get previousSource; DateTime? get createdAt; AnalysisStatus get analysis; String? get analysisError;/// A falha permite repetir a mesma análise (não vale para a chave).
- bool get canRetry;/// Tipo da análise que falhou (repetir texto ou abrir a foto de novo).
- MealSource? get failedAnalysis; String? get lastText; String? get note; bool get saving;/// Valores iniciais, para saber se houve alteração (T09).
- MealType get initialType; DateTime get initialDateTime; List<MealItem> get initialItems;
+ String? get mealId; MealType get type; bool get typeChosen; DateTime get dateTime; List<EditableMealItem> get items; MealSource? get lastAnalysis; MealSource? get previousSource; DateTime? get createdAt; AnalysisStatus get analysis; String? get analysisError; bool get canRetry; MealSource? get failedAnalysis; String? get lastText; String? get note; bool get saving; MealType get initialType; DateTime get initialDateTime; List<MealItem> get initialItems;
 /// Create a copy of MealFormState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -542,10 +535,8 @@ class _MealFormState extends MealFormState {
   const _MealFormState({this.mealId, required this.type, this.typeChosen = false, required this.dateTime,  List<EditableMealItem> items = const [], this.lastAnalysis, this.previousSource, this.createdAt, this.analysis = AnalysisStatus.idle, this.analysisError, this.canRetry = false, this.failedAnalysis, this.lastText, this.note, this.saving = false, required this.initialType, required this.initialDateTime,  List<MealItem> initialItems = const []}): _items = items,_initialItems = initialItems,super._();
   
 
-/// Id da refeição em edição; `null` na T08.
 @override final  String? mealId;
 @override final  MealType type;
-/// O usuário escolheu o tipo: a hora não muda mais a pré-seleção.
 @override@JsonKey() final  bool typeChosen;
 @override final  DateTime dateTime;
  final  List<EditableMealItem> _items;
@@ -555,21 +546,16 @@ class _MealFormState extends MealFormState {
   return EqualUnmodifiableListView(_items);
 }
 
-/// Origem da última análise (texto ou foto) nesta edição.
 @override final  MealSource? lastAnalysis;
-/// Origem já gravada (edição).
 @override final  MealSource? previousSource;
 @override final  DateTime? createdAt;
 @override@JsonKey() final  AnalysisStatus analysis;
 @override final  String? analysisError;
-/// A falha permite repetir a mesma análise (não vale para a chave).
 @override@JsonKey() final  bool canRetry;
-/// Tipo da análise que falhou (repetir texto ou abrir a foto de novo).
 @override final  MealSource? failedAnalysis;
 @override final  String? lastText;
 @override final  String? note;
 @override@JsonKey() final  bool saving;
-/// Valores iniciais, para saber se houve alteração (T09).
 @override final  MealType initialType;
 @override final  DateTime initialDateTime;
  final  List<MealItem> _initialItems;

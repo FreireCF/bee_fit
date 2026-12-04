@@ -4,7 +4,6 @@ import '../../domain/catalog.dart';
 
 part 'catalog_dto.g.dart';
 
-/// `assets/catalog/catalog.json` (spec §10.3, decisões P11/P12).
 @JsonSerializable(createToJson: false)
 class CatalogDto {
   const CatalogDto({

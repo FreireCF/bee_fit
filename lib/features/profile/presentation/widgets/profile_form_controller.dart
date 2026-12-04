@@ -4,7 +4,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/validators.dart';
 import '../../domain/profile_enums.dart';
 
-/// Dados validados do [ProfileFormController].
 class ProfileFormData {
   const ProfileFormData({
     required this.name,
@@ -25,8 +24,6 @@ class ProfileFormData {
   final Goal goal;
 }
 
-/// Estado do formulário de dados corporais (T05 e T21): textos digitados e
-/// escolhas de sexo, nível de atividade e objetivo.
 class ProfileFormController extends ChangeNotifier {
   ProfileFormController({ProfileFormData? initial})
     : name = TextEditingController(text: initial?.name),
@@ -62,8 +59,6 @@ class ProfileFormController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Monta os dados. Chame só depois de `FormState.validate()` retornar
-  /// `true`, quando todos os campos já foram validados.
   ProfileFormData toData() => ProfileFormData(
     name: name.text.trim(),
     sex: _sex!,

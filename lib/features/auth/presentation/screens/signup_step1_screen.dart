@@ -10,9 +10,6 @@ import '../providers/signup_controller.dart';
 import '../widgets/auth_form_layout.dart';
 import '../widgets/auth_titles.dart';
 
-/// T04: Cadastro passo 1. Só valida localmente (spec §4.10).
-///
-/// Voltar com algum campo preenchido pede confirmação (spec §6).
 class SignupStep1Screen extends ConsumerStatefulWidget {
   const SignupStep1Screen({super.key});
 

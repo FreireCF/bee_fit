@@ -4,7 +4,6 @@ import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/services/image_picker_service.dart';
 
-/// Abre a T11 e devolve a origem escolhida (ou `null`).
 Future<PhotoSource?> showPhotoSourceSheet(BuildContext context) {
   return showModalBottomSheet<PhotoSource>(
     context: context,
@@ -13,7 +12,6 @@ Future<PhotoSource?> showPhotoSourceSheet(BuildContext context) {
   );
 }
 
-/// T11: "Tirar foto" ou "Escolher da galeria".
 class PhotoSourceSheet extends StatelessWidget {
   const PhotoSourceSheet({super.key});
 

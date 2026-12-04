@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../core/design_system/tokens/tokens.dart';
 
-/// Tema único (claro) do BeeFit, montado a partir dos tokens (spec §11.4).
 abstract final class AppTheme {
   static const ColorScheme colorScheme = ColorScheme(
     brightness: Brightness.light,

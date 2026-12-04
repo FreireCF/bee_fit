@@ -147,17 +147,12 @@ final class SessionFinisherProvider
 
 String _$sessionFinisherHash() => r'cdf19453636f837ed8e93f71178d796cc70ab049';
 
-/// Catálogo empacotado, carregado uma vez.
-
 @ProviderFor(catalog)
 final catalogProvider = CatalogProvider._();
-
-/// Catálogo empacotado, carregado uma vez.
 
 final class CatalogProvider
     extends $FunctionalProvider<AsyncValue<Catalog>, Catalog, FutureOr<Catalog>>
     with $FutureModifier<Catalog>, $FutureProvider<Catalog> {
-  /// Catálogo empacotado, carregado uma vez.
   CatalogProvider._()
     : super(
         from: null,
@@ -185,12 +180,8 @@ final class CatalogProvider
 
 String _$catalogHash() => r'13df05ac98d6a751958905adbefb61eb327ebc22';
 
-/// Sessão em andamento do usuário logado, ou `null`.
-
 @ProviderFor(activeSession)
 final activeSessionProvider = ActiveSessionProvider._();
-
-/// Sessão em andamento do usuário logado, ou `null`.
 
 final class ActiveSessionProvider
     extends
@@ -200,7 +191,6 @@ final class ActiveSessionProvider
           Stream<ActiveSession?>
         >
     with $FutureModifier<ActiveSession?>, $StreamProvider<ActiveSession?> {
-  /// Sessão em andamento do usuário logado, ou `null`.
   ActiveSessionProvider._()
     : super(
         from: null,
@@ -229,12 +219,8 @@ final class ActiveSessionProvider
 
 String _$activeSessionHash() => r'444643eb9ddd72430836f5fbbea94971ccb7c94c';
 
-/// Histórico do exercício nas sessões finalizadas (T14).
-
 @ProviderFor(exerciseHistory)
 final exerciseHistoryProvider = ExerciseHistoryFamily._();
-
-/// Histórico do exercício nas sessões finalizadas (T14).
 
 final class ExerciseHistoryProvider
     extends
@@ -244,7 +230,6 @@ final class ExerciseHistoryProvider
           FutureOr<ExerciseHistory>
         >
     with $FutureModifier<ExerciseHistory>, $FutureProvider<ExerciseHistory> {
-  /// Histórico do exercício nas sessões finalizadas (T14).
   ExerciseHistoryProvider._({
     required ExerciseHistoryFamily super.from,
     required String super.argument,
@@ -291,8 +276,6 @@ final class ExerciseHistoryProvider
 
 String _$exerciseHistoryHash() => r'5e88bfdbdc0c252b5c966e927648719a0cc4bfd5';
 
-/// Histórico do exercício nas sessões finalizadas (T14).
-
 final class ExerciseHistoryFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<ExerciseHistory>, String> {
   ExerciseHistoryFamily._()
@@ -304,8 +287,6 @@ final class ExerciseHistoryFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Histórico do exercício nas sessões finalizadas (T14).
-
   ExerciseHistoryProvider call(String exerciseId) =>
       ExerciseHistoryProvider._(argument: exerciseId, from: this);
 
@@ -313,15 +294,11 @@ final class ExerciseHistoryFamily extends $Family
   String toString() => r'exerciseHistoryProvider';
 }
 
-/// Última sessão finalizada neste uso do app, mostrada no Resumo (T16).
-
 @ProviderFor(LastFinishedSession)
 final lastFinishedSessionProvider = LastFinishedSessionProvider._();
 
-/// Última sessão finalizada neste uso do app, mostrada no Resumo (T16).
 final class LastFinishedSessionProvider
     extends $NotifierProvider<LastFinishedSession, WorkoutSession?> {
-  /// Última sessão finalizada neste uso do app, mostrada no Resumo (T16).
   LastFinishedSessionProvider._()
     : super(
         from: null,
@@ -351,8 +328,6 @@ final class LastFinishedSessionProvider
 
 String _$lastFinishedSessionHash() =>
     r'dd4e156b9f583b532d7ede0162e4f1d26506d1b0';
-
-/// Última sessão finalizada neste uso do app, mostrada no Resumo (T16).
 
 abstract class _$LastFinishedSession extends $Notifier<WorkoutSession?> {
   WorkoutSession? build();

@@ -6,11 +6,9 @@ import '../../domain/streak_milestone.dart';
 import '../streak_labels.dart';
 import 'milestone_row.dart';
 
-/// Card "Sua sequência" do Perfil, com os marcos (spec §4.6, §11.5).
 class StreakCard extends StatelessWidget {
   const StreakCard({super.key, required this.days});
 
-  /// Sequência atual.
   final int days;
 
   @override

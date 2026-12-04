@@ -15,8 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MuscleGroup {
 
- String get id; String get name;/// Caminho do SVG; `null` usa um ícone provisório.
- String? get iconAsset; int get order;
+ String get id; String get name; String? get iconAsset; int get order;
 /// Create a copy of MuscleGroup
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -221,7 +220,6 @@ class _MuscleGroup implements MuscleGroup {
 
 @override final  String id;
 @override final  String name;
-/// Caminho do SVG; `null` usa um ícone provisório.
 @override final  String? iconAsset;
 @override final  int order;
 
@@ -290,10 +288,7 @@ as int,
 /// @nodoc
 mixin _$Exercise {
 
- String get id; String get name; String get groupId; List<String> get muscles;/// Séries iniciais da tabela (o usuário pode mudar).
- int get sets;/// Repetições-alvo; `null` quando [toFailure].
- int? get reps; bool get toFailure; List<String> get instructions;/// Imagem futura; no MVP é sempre `null` (placeholder).
- String? get image;
+ String get id; String get name; String get groupId; List<String> get muscles; int get sets; int? get reps; bool get toFailure; List<String> get instructions; String? get image;
 /// Create a copy of Exercise
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -511,9 +506,7 @@ class _Exercise extends Exercise {
   return EqualUnmodifiableListView(_muscles);
 }
 
-/// Séries iniciais da tabela (o usuário pode mudar).
 @override final  int sets;
-/// Repetições-alvo; `null` quando [toFailure].
 @override final  int? reps;
 @override final  bool toFailure;
  final  List<String> _instructions;
@@ -523,7 +516,6 @@ class _Exercise extends Exercise {
   return EqualUnmodifiableListView(_instructions);
 }
 
-/// Imagem futura; no MVP é sempre `null` (placeholder).
 @override final  String? image;
 
 /// Create a copy of Exercise

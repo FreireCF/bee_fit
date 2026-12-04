@@ -14,12 +14,6 @@ part 'firestore_workout_repository.g.dart';
 WorkoutRepository workoutRepository(Ref ref) =>
     FirestoreWorkoutRepository(FirebaseFirestore.instance);
 
-/// Sessões em `users/{uid}/sessoes` e `users/{uid}/estado/sessaoAtiva`
-/// (spec §10.1).
-///
-/// As gravações não esperam a confirmação do servidor: o Firestore aplica a
-/// mudança no cache local na hora, e offline o `Future` só terminaria quando
-/// a conexão voltasse, travando a tela. Falhas de gravação são logadas.
 class FirestoreWorkoutRepository implements WorkoutRepository {
   FirestoreWorkoutRepository(this._firestore);
 
@@ -75,7 +69,6 @@ class FirestoreWorkoutRepository implements WorkoutRepository {
 
   @override
   Stream<List<WorkoutSession>> watchSessions(String uid) {
-    // `orderBy` num único campo não precisa de índice composto.
     return _sessions(uid)
         .orderBy('inicio', descending: true)
         .snapshots()
@@ -97,8 +90,6 @@ class FirestoreWorkoutRepository implements WorkoutRepository {
     String exerciseId,
   ) async {
     try {
-      // Só `array-contains`, sem `orderBy`: dispensa índice composto.
-      // A ordenação é feita aqui.
       final snapshot = await _sessions(uid)
           .where('exercicioIds', arrayContains: exerciseId)
           .get();

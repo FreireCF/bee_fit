@@ -9,15 +9,11 @@ import 'profile_providers.dart';
 
 part 'edit_profile_controller.g.dart';
 
-/// Salva a T21 (spec §4.8): recalcula `metaKcalCalculada` e grava ou apaga
-/// a meta manual.
 @riverpod
 class EditProfileController extends _$EditProfileController {
   @override
   FutureOr<void> build() {}
 
-  /// [manualCalorieGoal] `null` volta ao cálculo automático. Devolve `true`
-  /// se salvou.
   Future<bool> save(ProfileFormData data, {int? manualCalorieGoal}) async {
     state = const AsyncLoading();
     final result = await AsyncValue.guard(() async {

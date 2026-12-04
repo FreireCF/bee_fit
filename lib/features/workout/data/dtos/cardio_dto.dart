@@ -6,7 +6,6 @@ import '../../domain/cardio_entry.dart';
 
 part 'cardio_dto.g.dart';
 
-/// Documento `users/{uid}/cardio/{id}` (spec §10.1).
 @JsonSerializable(includeIfNull: false)
 class CardioDto {
   const CardioDto({

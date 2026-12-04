@@ -555,9 +555,7 @@ as List<SetEntry>,
 /// @nodoc
 mixin _$WorkoutSession {
 
-/// Vazio antes de gravar; o repositório gera o id.
- String get id; DateTime get startedAt; DateTime get endedAt; List<String> get groupIds; List<SessionExercise> get exercises; double get totalVolume;/// Exercícios com recorde de carga nesta sessão.
- List<String> get records;
+ String get id; DateTime get startedAt; DateTime get endedAt; List<String> get groupIds; List<SessionExercise> get exercises; double get totalVolume; List<String> get records;
 /// Create a copy of WorkoutSession
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -763,7 +761,6 @@ class _WorkoutSession extends WorkoutSession {
   const _WorkoutSession({this.id = '', required this.startedAt, required this.endedAt, required  List<String> groupIds, required  List<SessionExercise> exercises, required this.totalVolume, required  List<String> records}): _groupIds = groupIds,_exercises = exercises,_records = records,super._();
   
 
-/// Vazio antes de gravar; o repositório gera o id.
 @override@JsonKey() final  String id;
 @override final  DateTime startedAt;
 @override final  DateTime endedAt;
@@ -782,9 +779,7 @@ class _WorkoutSession extends WorkoutSession {
 }
 
 @override final  double totalVolume;
-/// Exercícios com recorde de carga nesta sessão.
  final  List<String> _records;
-/// Exercícios com recorde de carga nesta sessão.
 @override List<String> get records {
   if (_records is EqualUnmodifiableListView) return _records;
   // ignore: implicit_dynamic_type

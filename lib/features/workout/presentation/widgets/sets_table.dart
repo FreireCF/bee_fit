@@ -6,9 +6,6 @@ import '../../domain/active_session.dart';
 import '../../domain/workout_session.dart';
 import 'set_row.dart';
 
-/// Tabela de séries da T14 (spec §4.3, decisão P12): cabeçalho, linhas e
-/// "Adicionar série". Séries não feitas podem ser removidas deslizando,
-/// desde que reste pelo menos uma.
 class SetsTable extends StatelessWidget {
   const SetsTable({
     super.key,
@@ -47,8 +44,6 @@ class SetsTable extends StatelessWidget {
           const _Header(),
           for (var i = 0; i < sets.length; i++)
             Dismissible(
-              // A chave muda quando o número de linhas muda, para a linha
-              // removida nunca continuar na árvore com a mesma chave.
               key: ValueKey('$exerciseId-$i-${sets.length}'),
               direction: canRemove(i)
                   ? DismissDirection.endToStart

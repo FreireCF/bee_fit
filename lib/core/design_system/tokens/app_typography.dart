@@ -1,9 +1,5 @@
 import 'package:flutter/painting.dart';
 
-/// Estilos de texto do BeeFit (spec §11.2), com os nomes dos estilos do Figma.
-///
-/// Os estilos não definem cor: herdam do tema ou recebem um token de
-/// [AppColors] via `copyWith(color: ...)`.
 abstract final class AppTypography {
   static const String fontFamily = 'Poppins';
 

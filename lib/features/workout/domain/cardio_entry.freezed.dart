@@ -15,7 +15,6 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CardioEntry {
 
-/// Vazio antes de gravar; o repositório gera o id.
  String get id; String get modalityId; DateTime get dateTime; int get durationMin; double? get distanceKm; int get estimatedKcal;
 /// Create a copy of CardioEntry
 /// with the given fields replaced by the non-null parameter values.
@@ -221,7 +220,6 @@ class _CardioEntry implements CardioEntry {
   const _CardioEntry({this.id = '', required this.modalityId, required this.dateTime, required this.durationMin, this.distanceKm, required this.estimatedKcal});
   
 
-/// Vazio antes de gravar; o repositório gera o id.
 @override@JsonKey() final  String id;
 @override final  String modalityId;
 @override final  DateTime dateTime;

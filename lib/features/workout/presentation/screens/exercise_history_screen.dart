@@ -8,8 +8,6 @@ import '../providers/progress_providers.dart';
 import '../providers/workout_providers.dart';
 import '../widgets/history_list.dart';
 
-/// T19: todas as sessões do exercício, mais recentes primeiro
-/// (spec §4.5, "Ver tudo"). Voltar leva à T18.
 class ExerciseHistoryScreen extends ConsumerWidget {
   const ExerciseHistoryScreen({super.key, required this.exerciseId});
 

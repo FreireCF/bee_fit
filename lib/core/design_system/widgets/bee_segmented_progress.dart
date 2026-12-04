@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Estado de cada segmento da [BeeSegmentedProgress].
 enum SegmentState { done, current, pending }
 
-/// Barra de progresso em segmentos, como a do treino (spec §12.1, T14).
-/// Verde = concluído, azul = atual, cinza = demais.
 class BeeSegmentedProgress extends StatelessWidget {
   const BeeSegmentedProgress({super.key, required this.segments});
 

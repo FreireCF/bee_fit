@@ -1,5 +1,3 @@
-/// Validações de formulário (spec §4.1). Retornam a mensagem de erro em
-/// pt-BR ou `null` quando o valor é válido, no formato do `FormField`.
 abstract final class Validators {
   static const int minPasswordLength = 8;
   static const int minAge = 14;
@@ -35,7 +33,6 @@ abstract final class Validators {
     return null;
   }
 
-  /// Valida a confirmação contra a senha digitada.
   static String? Function(String?) confirmPassword(String password) {
     return (value) {
       if ((value ?? '').isEmpty) return 'Confirme sua senha.';
@@ -68,7 +65,6 @@ abstract final class Validators {
     return null;
   }
 
-  /// Meta calórica manual (T21): inteiro de 800 a 6000 kcal.
   static String? manualCalorieGoal(String? value) {
     final v = int.tryParse((value ?? '').trim());
     if (v == null || v < minManualKcal || v > maxManualKcal) {
@@ -77,7 +73,6 @@ abstract final class Validators {
     return null;
   }
 
-  /// Lê "72,5" (ou "72.5") com no máximo uma casa decimal.
   static double? parseDecimal(String? value) {
     final v = (value ?? '').trim();
     if (!_decimal.hasMatch(v)) return null;

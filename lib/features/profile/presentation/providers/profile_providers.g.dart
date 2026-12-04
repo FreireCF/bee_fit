@@ -105,18 +105,8 @@ final class MacroGoalCalculatorProvider
 String _$macroGoalCalculatorHash() =>
     r'09c190796126604e01ec31d2507472339e5f151e';
 
-/// Perfil do usuário logado; `null` sem login ou sem documento de perfil.
-///
-/// Só é refeito quando o uid muda, então sair e entrar com outra conta
-/// nunca mostra o perfil anterior (spec §9).
-
 @ProviderFor(userProfile)
 final userProfileProvider = UserProfileProvider._();
-
-/// Perfil do usuário logado; `null` sem login ou sem documento de perfil.
-///
-/// Só é refeito quando o uid muda, então sair e entrar com outra conta
-/// nunca mostra o perfil anterior (spec §9).
 
 final class UserProfileProvider
     extends
@@ -126,10 +116,6 @@ final class UserProfileProvider
           Stream<UserProfile?>
         >
     with $FutureModifier<UserProfile?>, $StreamProvider<UserProfile?> {
-  /// Perfil do usuário logado; `null` sem login ou sem documento de perfil.
-  ///
-  /// Só é refeito quando o uid muda, então sair e entrar com outra conta
-  /// nunca mostra o perfil anterior (spec §9).
   UserProfileProvider._()
     : super(
         from: null,

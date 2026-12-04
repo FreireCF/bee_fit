@@ -13,10 +13,6 @@ part 'firestore_meal_repository.g.dart';
 MealRepository mealRepository(Ref ref) =>
     FirestoreMealRepository(FirebaseFirestore.instance);
 
-/// Refeições em `users/{uid}/refeicoes` (spec §10.1).
-///
-/// Como no treino, as gravações não esperam a confirmação do servidor:
-/// offline a tela travaria até a conexão voltar. Falhas são logadas.
 class FirestoreMealRepository implements MealRepository {
   FirestoreMealRepository(this._firestore);
 
@@ -31,7 +27,6 @@ class FirestoreMealRepository implements MealRepository {
     DateTime start,
     DateTime end,
   ) {
-    // Intervalo e ordenação no mesmo campo: sem índice composto.
     return _meals(uid)
         .where('dataHora', isGreaterThanOrEqualTo: Timestamp.fromDate(start))
         .where('dataHora', isLessThan: Timestamp.fromDate(end))

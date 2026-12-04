@@ -15,8 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MealAnalysis {
 
- List<MealItem> get items;/// Observação curta da IA sobre incertezas, se houver.
- String? get note;
+ List<MealItem> get items; String? get note;
 /// Create a copy of MealAnalysis
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -224,7 +223,6 @@ class _MealAnalysis implements MealAnalysis {
   return EqualUnmodifiableListView(_items);
 }
 
-/// Observação curta da IA sobre incertezas, se houver.
 @override final  String? note;
 
 /// Create a copy of MealAnalysis

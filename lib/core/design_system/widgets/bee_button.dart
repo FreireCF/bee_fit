@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Variantes visuais do [BeeButton].
 enum BeeButtonVariant { primary, success, secondary, text, destructive }
 
-/// Botão padrão do BeeFit (spec §12.1). Altura 54, raio 12.
 class BeeButton extends StatelessWidget {
   const BeeButton({
     super.key,
@@ -19,15 +17,12 @@ class BeeButton extends StatelessWidget {
 
   final String label;
 
-  /// `null` desabilita o botão.
   final VoidCallback? onPressed;
   final BeeButtonVariant variant;
   final IconData? icon;
 
-  /// Mostra um indicador de progresso e ignora toques.
   final bool loading;
 
-  /// Ocupa toda a largura disponível.
   final bool expand;
 
   bool get _enabled => onPressed != null;
@@ -52,7 +47,6 @@ class BeeButton extends StatelessWidget {
                 Icon(icon, size: AppSizes.iconSm, color: colors.foreground),
                 const SizedBox(width: AppSpacing.sm),
               ],
-              // Em telas estreitas o rótulo encolhe em vez de ser cortado.
               Flexible(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,

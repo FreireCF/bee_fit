@@ -1,6 +1,5 @@
 import 'meal_type.dart';
 
-/// Pré-seleção do tipo pelo horário (spec §4.2). Nunca escolhe "Outros".
 class MealTypeResolver {
   const MealTypeResolver();
 

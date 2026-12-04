@@ -3,9 +3,6 @@ import 'package:flutter/services.dart';
 
 import '../tokens/tokens.dart';
 
-/// Campo de texto com rótulo acima (spec §12.1).
-///
-/// Com [obscure], mostra o botão de olho para exibir ou ocultar o texto.
 class BeeTextField extends StatefulWidget {
   const BeeTextField({
     super.key,
@@ -30,13 +27,11 @@ class BeeTextField extends StatefulWidget {
   final TextEditingController controller;
   final String? hint;
 
-  /// Unidade à direita do valor (ex.: "kg", "cm", "anos").
   final String? suffixText;
   final TextInputType? keyboardType;
   final bool obscure;
   final FormFieldValidator<String>? validator;
 
-  /// Erro vindo de fora do formulário (ex.: "e-mail já em uso").
   final String? errorText;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onSubmitted;

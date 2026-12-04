@@ -7,10 +7,6 @@ import '../../../../core/utils/validators.dart';
 import '../../domain/active_session.dart';
 import '../../domain/workout_session.dart';
 
-/// Linha da tabela de séries (T14): número, reps, carga e check.
-///
-/// Série feita mostra os valores; série não feita mostra campos com a dica
-/// "anterior N" (a mesma série da última sessão).
 class SetRow extends StatefulWidget {
   const SetRow({
     super.key,
@@ -27,7 +23,6 @@ class SetRow extends StatefulWidget {
   final ActiveSet set;
   final SetEntry? previous;
 
-  /// Primeira série ainda não feita: fica em destaque.
   final bool isCurrent;
   final ValueChanged<int?> onRepsChanged;
   final ValueChanged<double?> onWeightChanged;
@@ -56,7 +51,6 @@ class _SetRowState extends State<SetRow> {
   @override
   void didUpdateWidget(SetRow oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // Atualiza com o valor salvo, sem atrapalhar quem está digitando.
     if (!_repsFocus.hasFocus && _reps.text != _repsText(widget.set)) {
       _reps.text = _repsText(widget.set);
     }
@@ -219,8 +213,6 @@ class _NumberField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A célula inteira é a área de toque (RNF07): tocar fora do texto
-    // também foca o campo.
     return MergeSemantics(
       child: Semantics(
         label: semanticLabel,

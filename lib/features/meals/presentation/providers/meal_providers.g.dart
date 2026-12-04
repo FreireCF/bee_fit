@@ -144,12 +144,8 @@ final class MealSourceResolverProvider
 String _$mealSourceResolverHash() =>
     r'bc9c87cbe8b8b3f6a34c4e3e40e1e9b4b238961b';
 
-/// Refeições do usuário logado com `dataHora` em [start, end).
-
 @ProviderFor(mealsBetween)
 final mealsBetweenProvider = MealsBetweenFamily._();
-
-/// Refeições do usuário logado com `dataHora` em [start, end).
 
 final class MealsBetweenProvider
     extends
@@ -159,7 +155,6 @@ final class MealsBetweenProvider
           Stream<List<Meal>>
         >
     with $FutureModifier<List<Meal>>, $StreamProvider<List<Meal>> {
-  /// Refeições do usuário logado com `dataHora` em [start, end).
   MealsBetweenProvider._({
     required MealsBetweenFamily super.from,
     required (DateTime, DateTime) super.argument,
@@ -205,8 +200,6 @@ final class MealsBetweenProvider
 
 String _$mealsBetweenHash() => r'4854edb66faef6606eb38ce5263435a29383ab8c';
 
-/// Refeições do usuário logado com `dataHora` em [start, end).
-
 final class MealsBetweenFamily extends $Family
     with $FunctionalFamilyOverride<Stream<List<Meal>>, (DateTime, DateTime)> {
   MealsBetweenFamily._()
@@ -218,8 +211,6 @@ final class MealsBetweenFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Refeições do usuário logado com `dataHora` em [start, end).
-
   MealsBetweenProvider call(DateTime start, DateTime end) =>
       MealsBetweenProvider._(argument: (start, end), from: this);
 
@@ -227,12 +218,8 @@ final class MealsBetweenFamily extends $Family
   String toString() => r'mealsBetweenProvider';
 }
 
-/// Refeições do dia de [day], em ordem de horário (T07).
-
 @ProviderFor(mealsOfDay)
 final mealsOfDayProvider = MealsOfDayFamily._();
-
-/// Refeições do dia de [day], em ordem de horário (T07).
 
 final class MealsOfDayProvider
     extends
@@ -242,7 +229,6 @@ final class MealsOfDayProvider
           Stream<List<Meal>>
         >
     with $FutureModifier<List<Meal>>, $StreamProvider<List<Meal>> {
-  /// Refeições do dia de [day], em ordem de horário (T07).
   MealsOfDayProvider._({
     required MealsOfDayFamily super.from,
     required DateTime super.argument,
@@ -288,8 +274,6 @@ final class MealsOfDayProvider
 
 String _$mealsOfDayHash() => r'b94b04e0cd76bbeb79b3aff623fa10a8db042f06';
 
-/// Refeições do dia de [day], em ordem de horário (T07).
-
 final class MealsOfDayFamily extends $Family
     with $FunctionalFamilyOverride<Stream<List<Meal>>, DateTime> {
   MealsOfDayFamily._()
@@ -301,8 +285,6 @@ final class MealsOfDayFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Refeições do dia de [day], em ordem de horário (T07).
-
   MealsOfDayProvider call(DateTime day) =>
       MealsOfDayProvider._(argument: day, from: this);
 
@@ -310,17 +292,12 @@ final class MealsOfDayFamily extends $Family
   String toString() => r'mealsOfDayProvider';
 }
 
-/// Refeição pelo id (T09), ou `null` se foi apagada.
-
 @ProviderFor(meal)
 final mealProvider = MealFamily._();
-
-/// Refeição pelo id (T09), ou `null` se foi apagada.
 
 final class MealProvider
     extends $FunctionalProvider<AsyncValue<Meal?>, Meal?, Stream<Meal?>>
     with $FutureModifier<Meal?>, $StreamProvider<Meal?> {
-  /// Refeição pelo id (T09), ou `null` se foi apagada.
   MealProvider._({
     required MealFamily super.from,
     required String super.argument,
@@ -366,8 +343,6 @@ final class MealProvider
 
 String _$mealHash() => r'3ead77a6cb3357c49fac1d3e331ea5f8d5365220';
 
-/// Refeição pelo id (T09), ou `null` se foi apagada.
-
 final class MealFamily extends $Family
     with $FunctionalFamilyOverride<Stream<Meal?>, String> {
   MealFamily._()
@@ -379,22 +354,14 @@ final class MealFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Refeição pelo id (T09), ou `null` se foi apagada.
-
   MealProvider call(String id) => MealProvider._(argument: id, from: this);
 
   @override
   String toString() => r'mealProvider';
 }
 
-/// Dias da semana de [weekStart] com ≥ 1 refeição, sessão finalizada ou
-/// cardio (faixa da semana da T07). A sessão conta no dia em que começou.
-
 @ProviderFor(weekActivity)
 final weekActivityProvider = WeekActivityFamily._();
-
-/// Dias da semana de [weekStart] com ≥ 1 refeição, sessão finalizada ou
-/// cardio (faixa da semana da T07). A sessão conta no dia em que começou.
 
 final class WeekActivityProvider
     extends
@@ -404,8 +371,6 @@ final class WeekActivityProvider
           FutureOr<Set<DateTime>>
         >
     with $FutureModifier<Set<DateTime>>, $FutureProvider<Set<DateTime>> {
-  /// Dias da semana de [weekStart] com ≥ 1 refeição, sessão finalizada ou
-  /// cardio (faixa da semana da T07). A sessão conta no dia em que começou.
   WeekActivityProvider._({
     required WeekActivityFamily super.from,
     required DateTime super.argument,
@@ -452,9 +417,6 @@ final class WeekActivityProvider
 
 String _$weekActivityHash() => r'dc54edb6a6b70ef6285585a5a5cfa6aa760fb34d';
 
-/// Dias da semana de [weekStart] com ≥ 1 refeição, sessão finalizada ou
-/// cardio (faixa da semana da T07). A sessão conta no dia em que começou.
-
 final class WeekActivityFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<Set<DateTime>>, DateTime> {
   WeekActivityFamily._()
@@ -465,9 +427,6 @@ final class WeekActivityFamily extends $Family
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
-
-  /// Dias da semana de [weekStart] com ≥ 1 refeição, sessão finalizada ou
-  /// cardio (faixa da semana da T07). A sessão conta no dia em que começou.
 
   WeekActivityProvider call(DateTime weekStart) =>
       WeekActivityProvider._(argument: weekStart, from: this);

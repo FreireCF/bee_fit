@@ -7,8 +7,6 @@ import '../../domain/meal_item.dart';
 import '../meal_labels.dart';
 import '../providers/meal_form_controller.dart';
 
-/// Card de resultado da T08 (spec §4.2): dica inicial, "Analisando…",
-/// erro com saídas, ou os itens com o total e o lápis (T10).
 class AnalysisResultCard extends StatelessWidget {
   const AnalysisResultCard({
     super.key,
@@ -27,7 +25,6 @@ class AnalysisResultCard extends StatelessWidget {
   final VoidCallback onAddManual;
   final String? error;
 
-  /// `null` quando repetir não resolve (ex.: chave não configurada).
   final VoidCallback? onRetry;
   final String? note;
 

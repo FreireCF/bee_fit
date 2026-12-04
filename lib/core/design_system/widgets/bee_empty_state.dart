@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../tokens/tokens.dart';
 import 'bee_button.dart';
 
-/// Estado vazio: ícone, título, mensagem e ação opcional (spec §11.6).
 class BeeEmptyState extends StatelessWidget {
   const BeeEmptyState({
     super.key,

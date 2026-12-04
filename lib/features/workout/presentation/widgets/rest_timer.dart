@@ -7,9 +7,6 @@ import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/services/clock.dart';
 import '../../../../core/utils/formatters.dart';
 
-/// Timer de descanso (spec §4.3): tempo desde a última série feita em
-/// qualquer exercício. Antes da primeira série mostra "00:00" parado.
-/// Só exibição: sem alarme nem som.
 class RestTimer extends ConsumerStatefulWidget {
   const RestTimer({super.key, required this.lastSetAt});
 

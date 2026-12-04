@@ -8,8 +8,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../domain/exercise_progress_calculator.dart';
 import '../workout_labels.dart';
 
-/// Gráfico de linha com área do Progresso (spec §4.5): um ponto por sessão
-/// no período, com o último ponto destacado em amarelo.
 class ProgressChart extends StatelessWidget {
   const ProgressChart({
     super.key,
@@ -19,7 +17,6 @@ class ProgressChart extends StatelessWidget {
     required this.end,
   });
 
-  /// Pontos do período, do mais antigo ao mais recente.
   final List<ExerciseSessionPoint> points;
   final ProgressMetric metric;
   final DateTime start;
@@ -141,8 +138,6 @@ class ProgressChart extends StatelessWidget {
   }
 }
 
-/// Eixo Y com passos "redondos" (1, 2, 2,5 ou 5 × 10ⁿ), cerca de 3 faixas
-/// e uma folga para os pontos não encostarem nas bordas.
 class _Axis {
   const _Axis(this.min, this.max, this.step);
 

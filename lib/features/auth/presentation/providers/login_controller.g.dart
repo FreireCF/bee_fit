@@ -8,18 +8,12 @@ part of 'login_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Login por e-mail e senha (T02). Em caso de sucesso, o redirect leva à
-/// Home; o erro fica no estado para a tela mostrar o SnackBar.
 
 @ProviderFor(LoginController)
 final loginControllerProvider = LoginControllerProvider._();
 
-/// Login por e-mail e senha (T02). Em caso de sucesso, o redirect leva à
-/// Home; o erro fica no estado para a tela mostrar o SnackBar.
 final class LoginControllerProvider
     extends $AsyncNotifierProvider<LoginController, void> {
-  /// Login por e-mail e senha (T02). Em caso de sucesso, o redirect leva à
-  /// Home; o erro fica no estado para a tela mostrar o SnackBar.
   LoginControllerProvider._()
     : super(
         from: null,
@@ -40,9 +34,6 @@ final class LoginControllerProvider
 }
 
 String _$loginControllerHash() => r'c477b6802a2dd7c7f7934c2d8627956121b3ddd2';
-
-/// Login por e-mail e senha (T02). Em caso de sucesso, o redirect leva à
-/// Home; o erro fica no estado para a tela mostrar o SnackBar.
 
 abstract class _$LoginController extends $AsyncNotifier<void> {
   FutureOr<void> build();

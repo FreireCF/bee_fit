@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/design_system/tokens/tokens.dart';
 
-/// Título grande e subtítulo do topo das telas de auth ("Vamos começar").
 class AuthTitles extends StatelessWidget {
   const AuthTitles({super.key, required this.title, required this.subtitle});
 

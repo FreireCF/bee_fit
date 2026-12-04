@@ -5,7 +5,6 @@ import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../domain/meal_item.dart';
 
-/// Abre o formulário de item manual e devolve o item (ou `null`).
 Future<MealItem?> showManualItemSheet(BuildContext context) {
   return showModalBottomSheet<MealItem>(
     context: context,
@@ -15,8 +14,6 @@ Future<MealItem?> showManualItemSheet(BuildContext context) {
   );
 }
 
-/// Item manual (spec §4.2): nome, gramas, kcal, proteína, carbo e gordura,
-/// todos obrigatórios e ≥ 0.
 class ManualItemForm extends StatefulWidget {
   const ManualItemForm({super.key});
 
@@ -27,7 +24,6 @@ class ManualItemForm extends StatefulWidget {
 class _ManualItemFormState extends State<ManualItemForm> {
   static final RegExp _pattern = RegExp(r'^\d{0,5}([,.]\d?)?$');
 
-  /// Até 5 dígitos e uma casa decimal.
   static final TextInputFormatter _number = TextInputFormatter.withFunction(
     (oldValue, newValue) =>
         _pattern.hasMatch(newValue.text) ? newValue : oldValue,

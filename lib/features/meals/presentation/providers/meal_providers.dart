@@ -22,7 +22,6 @@ MealItemScaler mealItemScaler(Ref ref) => const MealItemScaler();
 @Riverpod(keepAlive: true)
 MealSourceResolver mealSourceResolver(Ref ref) => const MealSourceResolver();
 
-/// Refeições do usuário logado com `dataHora` em [start, end).
 @riverpod
 Stream<List<Meal>> mealsBetween(Ref ref, DateTime start, DateTime end) {
   final uid = ref.watch(authStateProvider.select((auth) => auth.value?.uid));
@@ -30,7 +29,6 @@ Stream<List<Meal>> mealsBetween(Ref ref, DateTime start, DateTime end) {
   return ref.watch(mealRepositoryProvider).watchMealsBetween(uid, start, end);
 }
 
-/// Refeições do dia de [day], em ordem de horário (T07).
 @riverpod
 Stream<List<Meal>> mealsOfDay(Ref ref, DateTime day) {
   final uid = ref.watch(authStateProvider.select((auth) => auth.value?.uid));
@@ -41,7 +39,6 @@ Stream<List<Meal>> mealsOfDay(Ref ref, DateTime day) {
       .watchMealsBetween(uid, start, AppDates.addDays(start, 1));
 }
 
-/// Refeição pelo id (T09), ou `null` se foi apagada.
 @riverpod
 Stream<Meal?> meal(Ref ref, String id) {
   final uid = ref.watch(authStateProvider.select((auth) => auth.value?.uid));
@@ -49,8 +46,6 @@ Stream<Meal?> meal(Ref ref, String id) {
   return ref.watch(mealRepositoryProvider).watchMeal(uid, id);
 }
 
-/// Dias da semana de [weekStart] com ≥ 1 refeição, sessão finalizada ou
-/// cardio (faixa da semana da T07). A sessão conta no dia em que começou.
 @riverpod
 Future<Set<DateTime>> weekActivity(Ref ref, DateTime weekStart) async {
   final start = AppDates.startOfDay(weekStart);

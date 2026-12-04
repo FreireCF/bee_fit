@@ -18,15 +18,11 @@ import '../widgets/meal_items_sheet.dart';
 import '../widgets/meal_type_selector.dart';
 import '../widgets/photo_source_sheet.dart';
 
-/// T08 (nova) e T09 (edição) de refeição (spec §4.2). Fica no navigator
-/// raiz, sem barra inferior; voltar leva à origem real (spec §6).
 class MealFormScreen extends ConsumerWidget {
   const MealFormScreen({super.key, this.mealId, this.date, this.type});
 
-  /// Id da refeição em edição (T09); `null` na T08.
   final String? mealId;
 
-  /// `?data=aaaa-MM-dd` e `?tipo=` da T08.
   final String? date;
   final String? type;
 
@@ -125,7 +121,6 @@ class _MealFormState extends ConsumerState<_MealForm> {
       ? s.isDirty
       : s.items.isNotEmpty || _text.text.trim().isNotEmpty;
 
-  /// Nova análise com itens já existentes pede confirmação (spec §4.2).
   Future<bool> _confirmReplace() async {
     if (_state.items.isEmpty) return true;
     return showBeeConfirmDialog(
@@ -173,7 +168,6 @@ class _MealFormState extends ConsumerState<_MealForm> {
     if (s.failedAnalysis == MealSource.photo) {
       _analyzePhoto();
     } else if (s.lastText != null) {
-      // A confirmação de substituir não se repete: o usuário já confirmou.
       _controller.analyzeText(s.lastText!);
     }
   }
@@ -270,7 +264,6 @@ class _MealFormState extends ConsumerState<_MealForm> {
     _leave();
   }
 
-  /// `pop` direto não consulta o `PopScope`.
   void _leave() {
     _leaving = true;
     context.pop();

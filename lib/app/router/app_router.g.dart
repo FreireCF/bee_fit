@@ -8,20 +8,13 @@ part of 'app_router.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Router do app (spec §5): redirect central de auth, shell de 4 abas com
-/// uma pilha por aba e as rotas de refeição no navigator raiz.
 
 @ProviderFor(appRouter)
 final appRouterProvider = AppRouterProvider._();
 
-/// Router do app (spec §5): redirect central de auth, shell de 4 abas com
-/// uma pilha por aba e as rotas de refeição no navigator raiz.
-
 final class AppRouterProvider
     extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
     with $Provider<GoRouter> {
-  /// Router do app (spec §5): redirect central de auth, shell de 4 abas com
-  /// uma pilha por aba e as rotas de refeição no navigator raiz.
   AppRouterProvider._()
     : super(
         from: null,

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Campo de formulário para uma escolha (sexo, nível, objetivo, modalidade):
-/// rótulo, o seletor e a mensagem de erro do `validator`.
 class BeeChoiceField<T> extends FormField<T> {
   BeeChoiceField({
     super.key,

@@ -5,7 +5,6 @@ import '../../../../core/design_system/widgets/bee_option_card.dart';
 import '../../domain/profile_enums.dart';
 import '../profile_labels.dart';
 
-/// Lista dos 5 níveis de atividade (spec §4.1).
 class ActivityLevelSelector extends StatelessWidget {
   const ActivityLevelSelector({
     super.key,

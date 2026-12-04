@@ -57,15 +57,11 @@ final class CardioCalorieCalculatorProvider
 String _$cardioCalorieCalculatorHash() =>
     r'e5a4e2cfd4dbad65c7d7b6036e5c32ed4ef8a943';
 
-/// Salva o cardio da T17 (spec §4.4). O estado indica o andamento.
-
 @ProviderFor(CardioFormController)
 final cardioFormControllerProvider = CardioFormControllerProvider._();
 
-/// Salva o cardio da T17 (spec §4.4). O estado indica o andamento.
 final class CardioFormControllerProvider
     extends $AsyncNotifierProvider<CardioFormController, void> {
-  /// Salva o cardio da T17 (spec §4.4). O estado indica o andamento.
   CardioFormControllerProvider._()
     : super(
         from: null,
@@ -87,8 +83,6 @@ final class CardioFormControllerProvider
 
 String _$cardioFormControllerHash() =>
     r'7455c054c9546dfdc0a0a5dd1cae0c6d525a247b';
-
-/// Salva o cardio da T17 (spec §4.4). O estado indica o andamento.
 
 abstract class _$CardioFormController extends $AsyncNotifier<void> {
   FutureOr<void> build();

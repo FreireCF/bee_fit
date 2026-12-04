@@ -6,9 +6,6 @@ import '../../../../core/utils/app_dates.dart';
 import '../../../../core/utils/formatters.dart';
 import '../meal_labels.dart';
 
-/// Faixa da semana do Histórico (T07, spec §4.2): S T Q Q S S D, dias
-/// cumpridos preenchidos, dia selecionado em destaque, hoje com contorno e
-/// dias futuros desabilitados. As setas trocam de semana.
 class WeekStrip extends StatelessWidget {
   const WeekStrip({
     super.key,
@@ -21,17 +18,14 @@ class WeekStrip extends StatelessWidget {
     required this.onNextWeek,
   });
 
-  /// Segunda-feira da semana exibida.
   final DateTime weekStart;
   final DateTime selectedDay;
   final DateTime today;
 
-  /// Dias (00:00) com algum registro.
   final Set<DateTime> activeDays;
   final ValueChanged<DateTime> onSelectDay;
   final VoidCallback onPreviousWeek;
 
-  /// `null` na semana atual (seta desabilitada).
   final VoidCallback? onNextWeek;
 
   @override
@@ -182,7 +176,6 @@ class _WeekDay extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.xxs),
-              // Ícone além da cor: o status não depende só dela.
               SizedBox(
                 height: AppSizes.iconXs,
                 child: active

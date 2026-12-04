@@ -6,7 +6,6 @@ import '../features/profile/presentation/providers/reminder_providers.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 
-/// Raiz do app: tema, localização pt-BR e router (spec §11.4, §11.7).
 class BeeFitApp extends ConsumerWidget {
   const BeeFitApp({super.key});
 
@@ -14,7 +13,6 @@ class BeeFitApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Agenda o lembrete diário na abertura e o mantém em dia (spec §4.9).
     ref.listen(reminderSyncProvider, (_, _) {});
     return MaterialApp.router(
       title: 'BeeFit',

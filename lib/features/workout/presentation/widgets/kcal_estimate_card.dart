@@ -4,8 +4,6 @@ import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/utils/formatters.dart';
 
-/// Calorias estimadas do cardio, atualizadas enquanto o usuário preenche
-/// (T17, spec §4.4).
 class KcalEstimateCard extends StatelessWidget {
   const KcalEstimateCard({
     super.key,
@@ -13,7 +11,6 @@ class KcalEstimateCard extends StatelessWidget {
     required this.weightKg,
   });
 
-  /// `null` enquanto faltam a modalidade ou a duração.
   final int? kcal;
   final double weightKg;
 

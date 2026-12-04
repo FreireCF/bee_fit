@@ -20,10 +20,6 @@ import '../widgets/rest_timer.dart';
 import '../widgets/sets_table.dart';
 import '../workout_labels.dart';
 
-/// T14: registro de séries de um exercício da sessão (spec §4.3).
-///
-/// Cada alteração é salva na sessão em andamento, sem botão salvar.
-/// Voltar leva à T13.
 class ExerciseLogScreen extends ConsumerWidget {
   const ExerciseLogScreen({super.key, required this.exerciseId});
 

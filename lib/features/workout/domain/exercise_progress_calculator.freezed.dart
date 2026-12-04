@@ -15,11 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ExerciseSessionPoint {
 
- String get sessionId; DateTime get date;/// Maior carga entre as séries.
- double get maxWeightKg;/// Maior número de reps numa série.
- int get maxReps;/// Σ reps × kg.
- double get volume; int get sets;/// Reps da melhor série (maior carga; no empate, mais reps).
- int get bestSetReps;
+ String get sessionId; DateTime get date; double get maxWeightKg; int get maxReps; double get volume; int get sets; int get bestSetReps;
 /// Create a copy of ExerciseSessionPoint
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -227,14 +223,10 @@ class _ExerciseSessionPoint extends ExerciseSessionPoint {
 
 @override final  String sessionId;
 @override final  DateTime date;
-/// Maior carga entre as séries.
 @override final  double maxWeightKg;
-/// Maior número de reps numa série.
 @override final  int maxReps;
-/// Σ reps × kg.
 @override final  double volume;
 @override final  int sets;
-/// Reps da melhor série (maior carga; no empate, mais reps).
 @override final  int bestSetReps;
 
 /// Create a copy of ExerciseSessionPoint
@@ -305,10 +297,7 @@ as int,
 /// @nodoc
 mixin _$ProgressStats {
 
-/// Pontos do período, do mais antigo ao mais recente.
- List<ExerciseSessionPoint> get points;/// Valor da última sessão do período.
- double get last;/// Último − primeiro do período.
- double get delta;
+ List<ExerciseSessionPoint> get points; double get last; double get delta;
 /// Create a copy of ProgressStats
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -510,18 +499,14 @@ class _ProgressStats implements ProgressStats {
   const _ProgressStats({required  List<ExerciseSessionPoint> points, required this.last, required this.delta}): _points = points;
   
 
-/// Pontos do período, do mais antigo ao mais recente.
  final  List<ExerciseSessionPoint> _points;
-/// Pontos do período, do mais antigo ao mais recente.
 @override List<ExerciseSessionPoint> get points {
   if (_points is EqualUnmodifiableListView) return _points;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_points);
 }
 
-/// Valor da última sessão do período.
 @override final  double last;
-/// Último − primeiro do período.
 @override final  double delta;
 
 /// Create a copy of ProgressStats

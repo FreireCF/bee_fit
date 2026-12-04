@@ -28,10 +28,6 @@ MealAnalysisRepository mealAnalysisRepository(Ref ref) =>
       apiKey: Env.anthropicApiKey,
     );
 
-/// Análise de refeição pela API de mensagens da Anthropic (spec §10.4).
-///
-/// Chamada direta do app (decisão do MVP). A chave vem do `--dart-define` e
-/// nunca é logada.
 class AnthropicMealAnalysisRepository implements MealAnalysisRepository {
   AnthropicMealAnalysisRepository(
     this._client, {
@@ -66,7 +62,6 @@ class AnthropicMealAnalysisRepository implements MealAnalysisRepository {
     {'type': 'text', 'text': MealAnalysisPrompt.photoMessage},
   ]);
 
-  /// Corpo da requisição (exposto para testes).
   @visibleForTesting
   static Map<String, Object> requestBody(List<Map<String, Object>> content) => {
     'model': MealAnalysisPrompt.model,

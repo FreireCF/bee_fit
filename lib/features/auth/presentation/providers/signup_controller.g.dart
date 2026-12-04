@@ -8,27 +8,12 @@ part of 'signup_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Cadastro (spec §4.10): o passo 1 só valida localmente; "Criar conta" no
-/// passo 2 cria a conta e grava `users/{uid}` com as metas.
-///
-/// Se o usuário já estiver logado sem perfil (falha entre criar a conta e
-/// gravar o perfil, spec §5.2), o passo 2 só grava o perfil.
 
 @ProviderFor(SignupController)
 final signupControllerProvider = SignupControllerProvider._();
 
-/// Cadastro (spec §4.10): o passo 1 só valida localmente; "Criar conta" no
-/// passo 2 cria a conta e grava `users/{uid}` com as metas.
-///
-/// Se o usuário já estiver logado sem perfil (falha entre criar a conta e
-/// gravar o perfil, spec §5.2), o passo 2 só grava o perfil.
 final class SignupControllerProvider
     extends $NotifierProvider<SignupController, SignupState> {
-  /// Cadastro (spec §4.10): o passo 1 só valida localmente; "Criar conta" no
-  /// passo 2 cria a conta e grava `users/{uid}` com as metas.
-  ///
-  /// Se o usuário já estiver logado sem perfil (falha entre criar a conta e
-  /// gravar o perfil, spec §5.2), o passo 2 só grava o perfil.
   SignupControllerProvider._()
     : super(
         from: null,
@@ -57,12 +42,6 @@ final class SignupControllerProvider
 }
 
 String _$signupControllerHash() => r'172edc3ae05345cfc9c79b69d22f4c1a8c3075c2';
-
-/// Cadastro (spec §4.10): o passo 1 só valida localmente; "Criar conta" no
-/// passo 2 cria a conta e grava `users/{uid}` com as metas.
-///
-/// Se o usuário já estiver logado sem perfil (falha entre criar a conta e
-/// gravar o perfil, spec §5.2), o passo 2 só grava o perfil.
 
 abstract class _$SignupController extends $Notifier<SignupState> {
   SignupState build();

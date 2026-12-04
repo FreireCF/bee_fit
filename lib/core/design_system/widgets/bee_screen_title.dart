@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Título grande das telas raiz das abas (spec §12.1, §11.5).
 class BeeScreenTitle extends StatelessWidget {
   const BeeScreenTitle({
     super.key,
@@ -14,7 +13,6 @@ class BeeScreenTitle extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  /// Ex.: badge de streak ou ícone de progresso.
   final Widget? trailing;
 
   @override

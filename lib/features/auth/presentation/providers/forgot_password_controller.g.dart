@@ -8,27 +8,12 @@ part of 'forgot_password_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Envio do e-mail de redefinição de senha (T03, spec §4.10).
-///
-/// O estado é `true` depois do envio. Para não revelar quais e-mails têm
-/// conta, erros de credencial também resultam em `true` (mensagem neutra).
-/// Só falhas de rede e excesso de tentativas viram erro.
 
 @ProviderFor(ForgotPasswordController)
 final forgotPasswordControllerProvider = ForgotPasswordControllerProvider._();
 
-/// Envio do e-mail de redefinição de senha (T03, spec §4.10).
-///
-/// O estado é `true` depois do envio. Para não revelar quais e-mails têm
-/// conta, erros de credencial também resultam em `true` (mensagem neutra).
-/// Só falhas de rede e excesso de tentativas viram erro.
 final class ForgotPasswordControllerProvider
     extends $AsyncNotifierProvider<ForgotPasswordController, bool> {
-  /// Envio do e-mail de redefinição de senha (T03, spec §4.10).
-  ///
-  /// O estado é `true` depois do envio. Para não revelar quais e-mails têm
-  /// conta, erros de credencial também resultam em `true` (mensagem neutra).
-  /// Só falhas de rede e excesso de tentativas viram erro.
   ForgotPasswordControllerProvider._()
     : super(
         from: null,
@@ -50,12 +35,6 @@ final class ForgotPasswordControllerProvider
 
 String _$forgotPasswordControllerHash() =>
     r'de3ff5962d6085f3d7978186b4f2163c6c2fac40';
-
-/// Envio do e-mail de redefinição de senha (T03, spec §4.10).
-///
-/// O estado é `true` depois do envio. Para não revelar quais e-mails têm
-/// conta, erros de credencial também resultam em `true` (mensagem neutra).
-/// Só falhas de rede e excesso de tentativas viram erro.
 
 abstract class _$ForgotPasswordController extends $AsyncNotifier<bool> {
   FutureOr<bool> build();

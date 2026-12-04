@@ -3,9 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import 'app_exception.dart';
 
-/// Converte erros do Firebase em [AppException] (spec §7.4).
 abstract final class FirebaseErrorMapper {
-  /// Códigos de `FirebaseAuthException` → [AppException].
   static AppException fromAuth(FirebaseAuthException e) {
     final code = switch (e.code) {
       'invalid-credential' ||
@@ -24,7 +22,6 @@ abstract final class FirebaseErrorMapper {
     return AuthException.fromCode(code);
   }
 
-  /// Códigos de `FirebaseException` (Firestore etc.) → [AppException].
   static AppException fromFirebase(FirebaseException e) {
     if (e is FirebaseAuthException) return fromAuth(e);
     return switch (e.code) {
@@ -35,7 +32,6 @@ abstract final class FirebaseErrorMapper {
     };
   }
 
-  /// Qualquer erro → [AppException]. Erros inesperados são logados em debug.
   static AppException fromError(Object error, [StackTrace? stackTrace]) {
     if (error is AppException) return error;
     if (error is FirebaseException) return fromFirebase(error);

@@ -8,16 +8,12 @@ part of 'clock.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Use `ref.read(clockProvider)()` em vez de `DateTime.now()` na lógica.
 
 @ProviderFor(clock)
 final clockProvider = ClockProvider._();
 
-/// Use `ref.read(clockProvider)()` em vez de `DateTime.now()` na lógica.
-
 final class ClockProvider extends $FunctionalProvider<Clock, Clock, Clock>
     with $Provider<Clock> {
-  /// Use `ref.read(clockProvider)()` em vez de `DateTime.now()` na lógica.
   ClockProvider._()
     : super(
         from: null,

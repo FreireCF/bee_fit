@@ -8,7 +8,6 @@ import '../../domain/meal_type.dart';
 
 part 'meal_dto.g.dart';
 
-/// Item de `refeicoes/{id}.itens[]` (spec §10.1).
 @JsonSerializable()
 class MealItemDto {
   const MealItemDto({
@@ -41,7 +40,6 @@ class MealItemDto {
   final double carbo;
   final double gordura;
 
-  /// `ia` | `manual`.
   final String origem;
 
   Map<String, dynamic> toJson() => _$MealItemDtoToJson(this);
@@ -57,7 +55,6 @@ class MealItemDto {
   );
 }
 
-/// `refeicoes/{id}.totais`.
 @JsonSerializable()
 class NutritionTotalsDto {
   const NutritionTotalsDto({
@@ -86,7 +83,6 @@ class NutritionTotalsDto {
   Map<String, dynamic> toJson() => _$NutritionTotalsDtoToJson(this);
 }
 
-/// Documento `users/{uid}/refeicoes/{id}` (spec §10.1).
 @JsonSerializable(explicitToJson: true)
 class MealDto {
   const MealDto({
@@ -102,7 +98,6 @@ class MealDto {
   factory MealDto.fromJson(Map<String, dynamic> json) =>
       _$MealDtoFromJson(json);
 
-  /// Os totais são sempre recalculados a partir dos itens.
   factory MealDto.fromEntity(Meal m) => MealDto(
     tipo: typeIds[m.type]!,
     dataHora: m.dateTime,
@@ -127,7 +122,6 @@ class MealDto {
     MealSource.manual: 'manual',
   };
 
-  /// `cafe` → [MealType.breakfast]; desconhecido → `null`.
   static MealType? typeFromId(String? id) {
     for (final e in typeIds.entries) {
       if (e.value == id) return e.key;

@@ -4,7 +4,6 @@ import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/bee_card.dart';
 import '../../../../core/utils/formatters.dart';
 
-/// Card "Meta calórica atual" (T20, spec §4.8, §11.5).
 class CalorieGoalCard extends StatelessWidget {
   const CalorieGoalCard({
     super.key,
@@ -14,7 +13,6 @@ class CalorieGoalCard extends StatelessWidget {
 
   final int kcal;
 
-  /// A meta foi definida manualmente pelo usuário.
   final bool isManual;
 
   @override

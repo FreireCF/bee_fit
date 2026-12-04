@@ -13,9 +13,6 @@ part 'streak_providers.g.dart';
 @Riverpod(keepAlive: true)
 StreakCalculator streakCalculator(Ref ref) => const StreakCalculator();
 
-/// Sequência atual e "hoje cumprido" (spec §4.6), recalculados a cada
-/// refeição, sessão finalizada ou cardio registrado. Lê só os últimos
-/// [StreakCalculator.windowDays] dias.
 @riverpod
 Future<StreakStatus> streakStatus(Ref ref) async {
   final now = ref.watch(clockProvider)();
@@ -29,19 +26,16 @@ Future<StreakStatus> streakStatus(Ref ref) async {
   final times = [
     for (final m in await meals) m.dateTime,
     for (final c in await cardio) c.dateTime,
-    // A sessão conta no dia em que começou (como na faixa da semana).
     for (final s in await sessions)
       if (!s.startedAt.isBefore(start)) s.startedAt,
   ];
   return ref.watch(streakCalculatorProvider).status(times, now);
 }
 
-/// Sequência atual, em dias.
 @riverpod
 Future<int> currentStreak(Ref ref) async =>
     (await ref.watch(streakStatusProvider.future)).days;
 
-/// "Tentar novamente": refaz as leituras de que a sequência depende.
 void retryCurrentStreak(WidgetRef ref) {
   ref
     ..invalidate(mealsBetweenProvider)

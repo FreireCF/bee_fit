@@ -15,10 +15,6 @@ import '../widgets/exercise_list_card.dart';
 import '../widgets/rest_timer.dart';
 import '../workout_labels.dart';
 
-/// T13: lista de exercícios da sessão, em seções por grupo (spec §4.3).
-///
-/// Voltar leva à T12 sem perder a sessão. Finalizar e Descartar têm
-/// confirmação própria.
 class SessionScreen extends ConsumerWidget {
   const SessionScreen({super.key});
 

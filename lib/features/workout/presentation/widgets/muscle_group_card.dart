@@ -4,9 +4,6 @@ import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/bee_card.dart';
 import 'group_icon.dart';
 
-/// Cartão de grupo muscular da T12 (a altura vem da grade), com estado selecionado
-/// (migrado de `lib/core/widgets/muscle_group_card.dart`, mantendo o efeito
-/// de escala ao tocar).
 class MuscleGroupCard extends StatefulWidget {
   const MuscleGroupCard({
     super.key,
@@ -22,7 +19,6 @@ class MuscleGroupCard extends StatefulWidget {
   final String? iconAsset;
   final bool selected;
 
-  /// `null` desabilita (ex.: com treino em andamento).
   final VoidCallback? onTap;
 
   @override

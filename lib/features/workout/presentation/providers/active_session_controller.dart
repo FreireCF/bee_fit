@@ -14,12 +14,6 @@ import 'workout_providers.dart';
 
 part 'active_session_controller.g.dart';
 
-/// Ações da sessão em andamento (spec §4.3). O estado indica o andamento
-/// das ações demoradas (iniciar, finalizar, descartar).
-///
-/// Mantém uma cópia local da sessão: cada edição é aplicada nela na hora,
-/// e a gravação no Firestore é feita em seguida. Reps e carga digitadas são
-/// gravadas com um pequeno atraso, para não gravar a cada tecla.
 @Riverpod(keepAlive: true)
 class ActiveSessionController extends _$ActiveSessionController {
   static const Duration saveDelay = Duration(milliseconds: 600);
@@ -30,13 +24,11 @@ class ActiveSessionController extends _$ActiveSessionController {
   @override
   FutureOr<void> build() {
     ref.listen(activeSessionProvider, (_, next) {
-      // Com gravação pendente, a cópia local é mais nova que o Firestore.
       if (_pendingSave == null && next.hasValue) _current = next.value;
     }, fireImmediately: true);
     ref.onDispose(() => _pendingSave?.cancel());
   }
 
-  /// Sessão com as edições locais mais recentes.
   ActiveSession? get current =>
       _current ?? ref.read(activeSessionProvider).value;
 
@@ -67,7 +59,6 @@ class ActiveSessionController extends _$ActiveSessionController {
     });
   }
 
-  /// Reps ou carga digitadas (gravação com atraso).
   void updateSet(
     String exerciseId,
     int index, {
@@ -93,7 +84,6 @@ class ActiveSessionController extends _$ActiveSessionController {
     _pendingSave = Timer(saveDelay, _saveNow);
   }
 
-  /// Marca ou desmarca a série. Retorna `false` se faltam reps ou carga.
   bool toggleSet(String exerciseId, int index) {
     final session = current;
     if (session == null) return false;
@@ -125,8 +115,6 @@ class ActiveSessionController extends _$ActiveSessionController {
     });
   }
 
-  /// Finaliza a sessão e devolve a sessão gravada (ou `null` com erro no
-  /// estado). Lança [ValidationException] se nenhuma série foi feita.
   Future<WorkoutSession?> finish() async {
     final session = current;
     if (session == null) return null;

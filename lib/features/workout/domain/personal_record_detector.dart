@@ -1,10 +1,8 @@
 import 'workout_session.dart';
 
-/// Recordes de carga (spec §4.3).
 class PersonalRecordDetector {
   const PersonalRecordDetector();
 
-  /// Maior carga já registrada no exercício, ou `null` sem histórico.
   double? bestWeight(Iterable<WorkoutSession> sessions, String exerciseId) {
     double? best;
     for (final session in sessions) {
@@ -16,11 +14,6 @@ class PersonalRecordDetector {
     return best;
   }
 
-  /// Exercícios de [exercises] cuja carga máxima superou a de todas as
-  /// sessões anteriores.
-  ///
-  /// Sem sessão anterior com o exercício, não há recorde (não há o que
-  /// superar), e carga 0 (peso corporal) nunca é recorde.
   List<String> detect(
     List<SessionExercise> exercises,
     Map<String, List<WorkoutSession>> previousByExercise,

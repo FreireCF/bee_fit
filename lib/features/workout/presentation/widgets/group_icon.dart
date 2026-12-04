@@ -3,8 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/design_system/tokens/tokens.dart';
 
-/// Ícone do grupo muscular: o SVG do catálogo ou, sem SVG, um ícone
-/// Material provisório (Abdômen, spec §10.3).
 class GroupIcon extends StatelessWidget {
   const GroupIcon({
     super.key,

@@ -11,7 +11,6 @@ part 'firebase_auth_repository.g.dart';
 AuthRepository authRepository(Ref ref) =>
     FirebaseAuthRepository(FirebaseAuth.instance);
 
-/// Autenticação por e-mail e senha com o Firebase Auth (spec §4.10).
 class FirebaseAuthRepository implements AuthRepository {
   FirebaseAuthRepository(this._auth);
 

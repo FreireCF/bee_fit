@@ -2,14 +2,12 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'workout_session.freezed.dart';
 
-/// Série feita, gravada na sessão finalizada.
 @freezed
 abstract class SetEntry with _$SetEntry {
   const factory SetEntry({required int reps, required double weightKg}) =
       _SetEntry;
 }
 
-/// Exercício da sessão finalizada, só com as séries feitas.
 @freezed
 abstract class SessionExercise with _$SessionExercise {
   const SessionExercise._();
@@ -19,18 +17,15 @@ abstract class SessionExercise with _$SessionExercise {
     required List<SetEntry> sets,
   }) = _SessionExercise;
 
-  /// Maior carga do exercício nesta sessão.
   double get maxWeightKg =>
       sets.fold(0, (max, s) => s.weightKg > max ? s.weightKg : max);
 }
 
-/// Sessão de musculação finalizada (`sessoes/{id}`, spec §10.1).
 @freezed
 abstract class WorkoutSession with _$WorkoutSession {
   const WorkoutSession._();
 
   const factory WorkoutSession({
-    /// Vazio antes de gravar; o repositório gera o id.
     @Default('') String id,
     required DateTime startedAt,
     required DateTime endedAt,
@@ -38,7 +33,6 @@ abstract class WorkoutSession with _$WorkoutSession {
     required List<SessionExercise> exercises,
     required double totalVolume,
 
-    /// Exercícios com recorde de carga nesta sessão.
     required List<String> records,
   }) = _WorkoutSession;
 

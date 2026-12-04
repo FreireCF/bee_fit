@@ -4,7 +4,6 @@ import '../../../../core/design_system/tokens/tokens.dart';
 import '../../domain/streak_milestone.dart';
 import '../streak_labels.dart';
 
-/// Linha de um marco no card "Sua sequência" (spec §4.6).
 class MilestoneRow extends StatelessWidget {
   const MilestoneRow({
     super.key,

@@ -15,7 +15,6 @@ part 'cardio_form_controller.g.dart';
 CardioCalorieCalculator cardioCalorieCalculator(Ref ref) =>
     const CardioCalorieCalculator();
 
-/// Salva o cardio da T17 (spec §4.4). O estado indica o andamento.
 @riverpod
 class CardioFormController extends _$CardioFormController {
   static const String futureDateMessage =
@@ -24,7 +23,6 @@ class CardioFormController extends _$CardioFormController {
   @override
   FutureOr<void> build() {}
 
-  /// Grava o registro e devolve-o (ou `null` com o erro no estado).
   Future<CardioEntry?> save({
     required String modalityId,
     required int durationMin,

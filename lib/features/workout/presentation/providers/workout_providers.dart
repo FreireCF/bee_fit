@@ -24,11 +24,9 @@ SessionStatusResolver sessionStatusResolver(Ref ref) =>
 @Riverpod(keepAlive: true)
 SessionFinisher sessionFinisher(Ref ref) => const SessionFinisher();
 
-/// Catálogo empacotado, carregado uma vez.
 @Riverpod(keepAlive: true)
 Future<Catalog> catalog(Ref ref) => ref.watch(catalogRepositoryProvider).load();
 
-/// Sessão em andamento do usuário logado, ou `null`.
 @Riverpod(keepAlive: true)
 Stream<ActiveSession?> activeSession(Ref ref) {
   final uid = ref.watch(authStateProvider.select((auth) => auth.value?.uid));
@@ -36,7 +34,6 @@ Stream<ActiveSession?> activeSession(Ref ref) {
   return ref.watch(workoutRepositoryProvider).watchActiveSession(uid);
 }
 
-/// Histórico do exercício nas sessões finalizadas (T14).
 @riverpod
 Future<ExerciseHistory> exerciseHistory(Ref ref, String exerciseId) async {
   final uid = ref.watch(authStateProvider.select((auth) => auth.value?.uid));
@@ -47,7 +44,6 @@ Future<ExerciseHistory> exerciseHistory(Ref ref, String exerciseId) async {
   return ExerciseHistory(exerciseId, sessions);
 }
 
-/// Última sessão finalizada neste uso do app, mostrada no Resumo (T16).
 @Riverpod(keepAlive: true)
 class LastFinishedSession extends _$LastFinishedSession {
   @override

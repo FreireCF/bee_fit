@@ -5,8 +5,6 @@ import '../../../../core/design_system/widgets/widgets.dart';
 import '../../../../core/utils/formatters.dart';
 import 'exercise_thumbnail.dart';
 
-/// Card do exercício na T14: miniatura, músculos, recorde, "Última vez" e
-/// "Ver instruções" (spec §4.3).
 class ExerciseInfoCard extends StatelessWidget {
   const ExerciseInfoCard({
     super.key,
@@ -20,10 +18,8 @@ class ExerciseInfoCard extends StatelessWidget {
   final List<String> muscles;
   final String? groupIcon;
 
-  /// "3×8 · 62,5 kg" ou "Primeira vez".
   final String lastTime;
 
-  /// Maior carga já registrada; `null` esconde o badge.
   final double? bestWeightKg;
   final VoidCallback onInstructions;
 

@@ -14,7 +14,6 @@ part 'asset_catalog_repository.g.dart';
 CatalogRepository catalogRepository(Ref ref) =>
     AssetCatalogRepository(rootBundle);
 
-/// Lê o catálogo empacotado em `assets/catalog/catalog.json` (spec §10.3).
 class AssetCatalogRepository implements CatalogRepository {
   AssetCatalogRepository(this._bundle);
 

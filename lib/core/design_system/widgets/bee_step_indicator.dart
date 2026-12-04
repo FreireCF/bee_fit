@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Barras de progresso de um fluxo em passos, como o cadastro (spec §12.1).
 class BeeStepIndicator extends StatelessWidget {
   const BeeStepIndicator({
     super.key,
@@ -13,7 +12,6 @@ class BeeStepIndicator extends StatelessWidget {
 
   final int total;
 
-  /// Passo atual, começando em 1.
   final int current;
 
   @override

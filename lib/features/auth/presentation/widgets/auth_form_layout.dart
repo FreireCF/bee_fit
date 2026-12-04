@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/design_system/tokens/tokens.dart';
 
-/// Esqueleto das telas de autenticação (spec §11.6): conteúdo rolável e
-/// rodapé fixo, que sobe junto com o teclado.
 class AuthFormLayout extends StatelessWidget {
   const AuthFormLayout({
     super.key,
@@ -12,11 +10,9 @@ class AuthFormLayout extends StatelessWidget {
     this.header,
   });
 
-  /// Fica fixo no topo (ex.: `BeeHeader` + `BeeStepIndicator`).
   final Widget? header;
   final Widget body;
 
-  /// Botão principal e ações secundárias.
   final Widget footer;
 
   @override

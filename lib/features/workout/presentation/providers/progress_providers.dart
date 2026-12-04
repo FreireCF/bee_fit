@@ -12,7 +12,6 @@ part 'progress_providers.g.dart';
 ExerciseProgressCalculator exerciseProgressCalculator(Ref ref) =>
     const ExerciseProgressCalculator();
 
-/// Sessões finalizadas do usuário logado, mais recente primeiro.
 @riverpod
 Stream<List<WorkoutSession>> finishedSessions(Ref ref) {
   final uid = ref.watch(authStateProvider.select((auth) => auth.value?.uid));
@@ -20,8 +19,6 @@ Stream<List<WorkoutSession>> finishedSessions(Ref ref) {
   return ref.watch(workoutRepositoryProvider).watchSessions(uid);
 }
 
-/// Exercícios com ≥ 1 sessão finalizada; o primeiro é o treinado mais
-/// recentemente (seletor da T18).
 @riverpod
 Future<List<String>> trainedExercises(Ref ref) async {
   final sessions = await ref.watch(finishedSessionsProvider.future);
@@ -30,14 +27,11 @@ Future<List<String>> trainedExercises(Ref ref) async {
       .trainedExerciseIds(sessions);
 }
 
-/// Dados do Progresso de um exercício (T18, T19).
 class ExerciseProgress {
   const ExerciseProgress({required this.points, this.recordSessionId});
 
-  /// Um ponto por sessão, mais recente primeiro.
   final List<ExerciseSessionPoint> points;
 
-  /// Sessão com a maior carga de todas (badge "Recorde").
   final String? recordSessionId;
 
   bool get isEmpty => points.isEmpty;

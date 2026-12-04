@@ -5,8 +5,6 @@ import '../../../../core/design_system/widgets/bee_card.dart';
 import '../../domain/session_status_resolver.dart';
 import 'exercise_thumbnail.dart';
 
-/// Cartão de exercício da T13: miniatura, nome, detalhe e status.
-/// O status aparece também no ícone (check verde ou seta), não só na cor.
 class ExerciseListCard extends StatelessWidget {
   const ExerciseListCard({
     super.key,

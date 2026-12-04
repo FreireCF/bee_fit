@@ -15,11 +15,6 @@ part 'reminder_providers.g.dart';
 @Riverpod(keepAlive: true)
 ReminderPlanner reminderPlanner(Ref ref) => const ReminderPlanner();
 
-/// Mantém o lembrete diário em dia (spec §4.9). Reagenda na abertura do
-/// app, depois de qualquer registro (o streak muda) e ao mudar as
-/// configurações; com o lembrete desligado ou sem login, cancela tudo.
-///
-/// Fica ativo enquanto o app estiver aberto (o `BeeFitApp` o observa).
 @Riverpod(keepAlive: true)
 Future<void> reminderSync(Ref ref) async {
   final settings = await ref.watch(
@@ -47,21 +42,17 @@ Future<void> reminderSync(Ref ref) async {
         LocalNotification(id: s.id, at: s.at, title: s.title, body: s.body),
     ]);
   } catch (e) {
-    // O lembrete nunca derruba o app; tenta de novo na próxima mudança.
     debugPrint('Falha ao agendar o lembrete: $e');
   }
 }
 
-/// Resultado de ligar o lembrete.
 enum ReminderToggleResult { enabled, disabled, permissionDenied, failure }
 
-/// Configurações da T22, salvas na hora no perfil (spec §4.8).
 @riverpod
 class ReminderSettingsController extends _$ReminderSettingsController {
   @override
   FutureOr<void> build() {}
 
-  /// Liga ou desliga o lembrete. Ao ligar, pede a permissão antes.
   Future<ReminderToggleResult> setEnabled(bool enabled) async {
     if (enabled) {
       state = const AsyncLoading();
@@ -86,7 +77,6 @@ class ReminderSettingsController extends _$ReminderSettingsController {
         : ReminderToggleResult.disabled;
   }
 
-  /// Muda o horário ("HH:mm"); o [reminderSyncProvider] reagenda.
   Future<bool> setTime(int hour, int minute) => _save(
     (p) => p.copyWith(reminderTime: ReminderPlanner.formatTime(hour, minute)),
   );

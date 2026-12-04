@@ -19,8 +19,6 @@ import 'meal_providers.dart';
 part 'meal_form_controller.freezed.dart';
 part 'meal_form_controller.g.dart';
 
-/// Item no formulário: [original] guarda os valores de quando o item chegou
-/// (IA, manual ou refeição gravada), base do recálculo das gramas.
 @freezed
 abstract class EditableMealItem with _$EditableMealItem {
   const factory EditableMealItem({
@@ -34,40 +32,32 @@ abstract class EditableMealItem with _$EditableMealItem {
 
 enum AnalysisStatus { idle, loading, error }
 
-/// Estado do formulário da T08/T09.
 @freezed
 abstract class MealFormState with _$MealFormState {
   const MealFormState._();
 
   const factory MealFormState({
-    /// Id da refeição em edição; `null` na T08.
     String? mealId,
     required MealType type,
 
-    /// O usuário escolheu o tipo: a hora não muda mais a pré-seleção.
     @Default(false) bool typeChosen,
     required DateTime dateTime,
     @Default([]) List<EditableMealItem> items,
 
-    /// Origem da última análise (texto ou foto) nesta edição.
     MealSource? lastAnalysis,
 
-    /// Origem já gravada (edição).
     MealSource? previousSource,
     DateTime? createdAt,
     @Default(AnalysisStatus.idle) AnalysisStatus analysis,
     String? analysisError,
 
-    /// A falha permite repetir a mesma análise (não vale para a chave).
     @Default(false) bool canRetry,
 
-    /// Tipo da análise que falhou (repetir texto ou abrir a foto de novo).
     MealSource? failedAnalysis,
     String? lastText,
     String? note,
     @Default(false) bool saving,
 
-    /// Valores iniciais, para saber se houve alteração (T09).
     required MealType initialType,
     required DateTime initialDateTime,
     @Default([]) List<MealItem> initialItems,
@@ -93,10 +83,6 @@ abstract class MealFormState with _$MealFormState {
   }
 }
 
-/// Formulário de refeição (T08 nova, T09 edição; spec §4.2).
-///
-/// [mealId] abre a refeição gravada; [date] (aaaa-MM-dd) e [type] (id do
-/// Firestore) vêm da rota da T08.
 @riverpod
 class MealFormController extends _$MealFormController {
   static const String futureMessage =
@@ -133,8 +119,6 @@ class MealFormController extends _$MealFormController {
       );
     }
 
-    // Outro dia vindo do Histórico: esse dia com a hora atual (nunca no
-    // futuro, porque só dias passados ou hoje podem ser escolhidos).
     final day = AppDates.parseIso(date);
     var dateTime = now;
     if (day != null && day.isBefore(AppDates.startOfDay(now))) {
@@ -168,8 +152,6 @@ class MealFormController extends _$MealFormController {
   void setType(MealType type) =>
       _set(_s.copyWith(type: type, typeChosen: true));
 
-  /// Muda data/hora e refaz a pré-seleção do tipo, se o usuário ainda não
-  /// escolheu um.
   void setDateTime(DateTime dateTime) {
     final s = _s;
     _set(
@@ -182,7 +164,6 @@ class MealFormController extends _$MealFormController {
     );
   }
 
-  /// Analisa o texto e substitui os itens. Retorna `true` com sucesso.
   Future<bool> analyzeText(String text) {
     final description = text.trim();
     if (description.isEmpty) return Future.value(false);
@@ -193,7 +174,6 @@ class MealFormController extends _$MealFormController {
     );
   }
 
-  /// Analisa a foto e substitui os itens. Os bytes não são guardados.
   Future<bool> analyzePhoto(Uint8List jpeg) =>
       _analyze(MealSource.photo, (repo) => repo.analyzePhoto(jpeg));
 
@@ -239,11 +219,9 @@ class MealFormController extends _$MealFormController {
     }
   }
 
-  /// Fecha a mensagem de erro da análise.
   void dismissAnalysisError() =>
       _set(_s.copyWith(analysis: AnalysisStatus.idle, analysisError: null));
 
-  /// Novas gramas: recalcula a partir dos valores originais do item.
   void setItemGrams(int index, double grams) {
     final items = [..._s.items];
     final item = items[index];
@@ -253,7 +231,6 @@ class MealFormController extends _$MealFormController {
     _set(_s.copyWith(items: items));
   }
 
-  /// Remove e devolve o item, para o "Desfazer".
   EditableMealItem removeItem(int index) {
     final items = [..._s.items];
     final removed = items.removeAt(index);
@@ -278,8 +255,6 @@ class MealFormController extends _$MealFormController {
     ),
   );
 
-  /// Grava e devolve a refeição. Lança [ValidationException] se faltar item
-  /// ou a data estiver no futuro.
   Future<Meal> save() async {
     final s = _s;
     if (s.items.isEmpty) throw const ValidationException(noItemsMessage);

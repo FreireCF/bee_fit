@@ -6,8 +6,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../domain/exercise_progress_calculator.dart';
 import '../workout_labels.dart';
 
-/// Linha do histórico do exercício: data, carga máxima, séries × reps e o
-/// badge "Recorde". Sem chevron (spec §4.5).
 class HistoryRow extends StatelessWidget {
   const HistoryRow({super.key, required this.point, this.isRecord = false});
 

@@ -16,8 +16,6 @@ import '../providers/cardio_form_controller.dart';
 import '../providers/workout_providers.dart';
 import '../widgets/kcal_estimate_card.dart';
 
-/// T17: registrar cardio (spec §4.4). Salvar volta para a T12; sair com
-/// algum campo preenchido pede confirmação (spec §6).
 class CardioFormScreen extends ConsumerWidget {
   const CardioFormScreen({super.key});
 
@@ -100,7 +98,6 @@ class _CardioForm extends ConsumerStatefulWidget {
 class _CardioFormState extends ConsumerState<_CardioForm> {
   static final RegExp _distancePattern = RegExp(r'^\d{0,3}([,.]\d{0,2})?$');
 
-  /// Até 3 dígitos e duas casas decimais ("5,25").
   static final TextInputFormatter _distanceFormatter =
       TextInputFormatter.withFunction(
         (oldValue, newValue) =>
@@ -252,7 +249,6 @@ class _CardioFormState extends ConsumerState<_CardioForm> {
     _leave();
   }
 
-  /// `pop` direto não consulta o `PopScope`.
   void _leave() => context.pop();
 
   Future<void> _confirmDiscard() async {

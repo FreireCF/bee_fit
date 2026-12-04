@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/bee_card.dart';
 
-/// Banner "Treino em andamento · Continuar" no topo da T12 (spec §4.3).
 class ActiveSessionBanner extends StatelessWidget {
   const ActiveSessionBanner({
     super.key,
@@ -11,7 +10,6 @@ class ActiveSessionBanner extends StatelessWidget {
     required this.onContinue,
   });
 
-  /// Título da sessão ("Peito + Costas").
   final String title;
   final VoidCallback onContinue;
 

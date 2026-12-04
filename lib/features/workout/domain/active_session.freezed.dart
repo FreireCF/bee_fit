@@ -558,8 +558,7 @@ as List<ActiveSet>,
 /// @nodoc
 mixin _$ActiveSession {
 
- DateTime get startedAt; List<String> get groupIds; List<ActiveExercise> get exercises;/// Momento da última série marcada como feita (timer de descanso).
- DateTime? get lastSetAt;
+ DateTime get startedAt; List<String> get groupIds; List<ActiveExercise> get exercises; DateTime? get lastSetAt;
 /// Create a copy of ActiveSession
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -777,7 +776,6 @@ class _ActiveSession extends ActiveSession {
   return EqualUnmodifiableListView(_exercises);
 }
 
-/// Momento da última série marcada como feita (timer de descanso).
 @override final  DateTime? lastSetAt;
 
 /// Create a copy of ActiveSession

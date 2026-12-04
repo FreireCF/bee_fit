@@ -5,8 +5,6 @@ import '../../../../core/design_system/widgets/bee_card.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/user_profile.dart';
 
-/// Iniciais do nome para o avatar: primeira letra do primeiro e do último
-/// nome ("Luis Fernando Maia" → "LM").
 String initialsOf(String name) {
   final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty);
   if (parts.isEmpty) return '?';
@@ -15,7 +13,6 @@ String initialsOf(String name) {
   return (first + last).toUpperCase();
 }
 
-/// Avatar, nome, "Membro desde" e idade/altura/peso (T20, spec §4.8).
 class ProfileHeaderCard extends StatelessWidget {
   const ProfileHeaderCard({super.key, required this.profile});
 

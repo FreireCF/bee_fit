@@ -13,7 +13,6 @@ import '../../../workout/presentation/providers/progress_providers.dart';
 
 part 'home_providers.g.dart';
 
-/// Kcal e macros consumidos hoje (card Calorias diárias da T06).
 @riverpod
 Future<NutritionTotals> todayTotals(Ref ref) async {
   final today = AppDates.startOfDay(ref.watch(clockProvider)());
@@ -24,7 +23,6 @@ Future<NutritionTotals> todayTotals(Ref ref) async {
   );
 }
 
-/// Metas do dia: kcal efetiva e macros (spec §4.1).
 class DailyGoals {
   const DailyGoals({required this.kcal, required this.macros});
 
@@ -32,7 +30,6 @@ class DailyGoals {
   final MacroGoals macros;
 }
 
-/// Metas do usuário logado; `null` sem perfil.
 @riverpod
 Future<DailyGoals?> dailyGoals(Ref ref) async {
   final profile = await ref.watch(userProfileProvider.future);
@@ -50,11 +47,9 @@ Future<DailyGoals?> dailyGoals(Ref ref) async {
   );
 }
 
-/// Treino exibido no card Exercícios da T06.
 sealed class TodayWorkout {
   const TodayWorkout();
 
-  /// Quando começou (o treino conta no dia em que começou).
   DateTime get startedAt;
 }
 
@@ -76,8 +71,6 @@ final class TodayCardio extends TodayWorkout {
   DateTime get startedAt => entry.dateTime;
 }
 
-/// O treino mais recente de hoje (musculação finalizada ou cardio), ou
-/// `null` se ainda não houve treino hoje (spec §4.7).
 @riverpod
 Future<TodayWorkout?> todayWorkout(Ref ref) async {
   final today = AppDates.startOfDay(ref.watch(clockProvider)());

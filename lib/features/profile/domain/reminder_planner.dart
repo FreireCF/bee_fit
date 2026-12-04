@@ -1,4 +1,3 @@
-/// Uma notificação do lembrete diário, já com data e texto.
 class ReminderSlot {
   const ReminderSlot({
     required this.id,
@@ -7,10 +6,8 @@ class ReminderSlot {
     required this.body,
   });
 
-  /// Id fixo do dia (0 = hoje … 6 = daqui a 6 dias).
   final int id;
 
-  /// Horário local em que a notificação aparece.
   final DateTime at;
   final String title;
   final String body;
@@ -30,21 +27,17 @@ class ReminderSlot {
   String toString() => 'ReminderSlot($id, $at, $body)';
 }
 
-/// Regras do lembrete diário (spec §4.9).
 class ReminderPlanner {
   const ReminderPlanner();
 
-  /// Dias agendados de uma vez, a partir de hoje.
   static const int daysAhead = 7;
 
-  /// Ids fixos: `firstId` … `firstId + 6`.
   static const int firstId = 100;
 
   static const String title = 'BeeFit';
   static const String baseBody =
       'Não perca seu streak! Registre uma refeição ou um treino hoje.';
 
-  /// "HH:mm" → (hora, minuto); inválido → `null`.
   static (int, int)? parseTime(String value) {
     final match = RegExp(r'^(\d{2}):(\d{2})$').firstMatch(value);
     if (match == null) return null;
@@ -54,16 +47,10 @@ class ReminderPlanner {
     return (hour, minute);
   }
 
-  /// (hora, minuto) → "HH:mm".
   static String formatTime(int hour, int minute) =>
       '${hour.toString().padLeft(2, '0')}:'
       '${minute.toString().padLeft(2, '0')}';
 
-  /// Notificações dos próximos [daysAhead] dias no horário [time].
-  ///
-  /// Pula hoje se hoje já foi cumprido ou se o horário já passou. O texto
-  /// acrescenta "Você está em N dias." com a sequência que estará valendo
-  /// naquele dia se nada mais for registrado até lá.
   List<ReminderSlot> plan({
     required DateTime now,
     required String time,
@@ -86,7 +73,6 @@ class ReminderPlanner {
     ];
   }
 
-  /// Texto da notificação para a sequência [streak].
   static String bodyFor(int streak) {
     if (streak <= 0) return baseBody;
     final days = streak == 1 ? '1 dia' : '$streak dias';
@@ -106,9 +92,6 @@ class ReminderPlanner {
     return at.isAfter(now);
   }
 
-  /// Sequência no dia `hoje + day`, supondo que nada mais seja registrado:
-  /// hoje vale a atual; amanhã só continua se hoje foi cumprido; depois
-  /// disso a sequência já terá sido quebrada.
   static int _streakOn(int day, int streak, bool todayDone) => switch (day) {
     0 => streak,
     1 => todayDone ? streak : 0,

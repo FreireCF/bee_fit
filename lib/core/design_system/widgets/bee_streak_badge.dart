@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Badge amarelo da sequência: fogo + número de dias (spec §12.1).
 class BeeStreakBadge extends StatelessWidget {
   const BeeStreakBadge({super.key, required this.days});
 

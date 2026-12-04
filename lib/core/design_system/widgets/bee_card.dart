@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Card base do BeeFit: fundo branco, borda, raio 16 e sombra (spec §12.1).
 class BeeCard extends StatelessWidget {
   const BeeCard({
     super.key,
@@ -17,14 +16,10 @@ class BeeCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
 
-  /// Borda e fundo na cor primária.
   final bool selected;
 
-  /// Fundo alternativo. Use somente tokens de [AppColors].
   final Color? color;
 
-  /// Fundo, borda, raio e sombra do card, para listas longas em slivers
-  /// (`DecoratedSliver`), que constroem as linhas sob demanda.
   static const BoxDecoration decoration = BoxDecoration(
     color: AppColors.surface,
     borderRadius: AppRadius.lgAll,

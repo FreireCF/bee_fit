@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Barra de navegação inferior com as 4 abas fixas (spec §12.1).
 class BeeBottomNav extends StatelessWidget {
   const BeeBottomNav({
     super.key,

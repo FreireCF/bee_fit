@@ -9,7 +9,6 @@ import '../meal_labels.dart';
 import '../providers/meal_form_controller.dart';
 import 'manual_item_form.dart';
 
-/// Abre a T10 sobre o formulário de [provider].
 Future<void> showMealItemsSheet(
   BuildContext context,
   MealFormControllerProvider provider,
@@ -18,7 +17,6 @@ Future<void> showMealItemsSheet(
     context: context,
     isScrollControlled: true,
     useRootNavigator: true,
-    // A folha desenha o próprio fundo (ver o Scaffold transparente abaixo).
     backgroundColor: AppColors.transparent,
     elevation: 0,
     showDragHandle: false,
@@ -26,8 +24,6 @@ Future<void> showMealItemsSheet(
   );
 }
 
-/// T10: itens da refeição. Gramas editáveis (recalcula kcal e macros),
-/// lixeira com "Desfazer", item manual e "Concluir".
 class MealItemsSheet extends ConsumerWidget {
   const MealItemsSheet({super.key, required this.provider});
 
@@ -56,14 +52,12 @@ class MealItemsSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final items = ref.watch(provider).value?.items ?? const [];
-    // Messenger próprio: a SnackBar de "Desfazer" aparece sobre a folha.
     return ScaffoldMessenger(
       child: Builder(
         builder: (context) => Scaffold(
           backgroundColor: AppColors.transparent,
           body: Stack(
             children: [
-              // Tocar fora da folha fecha, como numa folha comum.
               Positioned.fill(
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,

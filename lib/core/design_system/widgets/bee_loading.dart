@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 
-/// Indicador de carregamento centralizado (spec §11.6).
 class BeeLoading extends StatelessWidget {
   const BeeLoading({super.key, this.message});
 

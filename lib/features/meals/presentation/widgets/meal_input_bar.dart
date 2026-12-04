@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/design_system/tokens/tokens.dart';
 import '../../../../core/design_system/widgets/widgets.dart';
 
-/// Campo de descrição da refeição com "Analisar" e câmera (T08).
 class MealInputBar extends StatelessWidget {
   const MealInputBar({
     super.key,
@@ -15,7 +14,6 @@ class MealInputBar extends StatelessWidget {
 
   final TextEditingController controller;
 
-  /// `false` durante a análise.
   final bool enabled;
   final VoidCallback onSubmit;
   final VoidCallback onCamera;

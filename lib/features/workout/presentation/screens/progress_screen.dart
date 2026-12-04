@@ -16,16 +16,11 @@ import '../widgets/history_list.dart';
 import '../widgets/stat_card.dart';
 import '../workout_labels.dart';
 
-/// Linhas de "Últimos treinos" na T18.
 const int _recentCount = 3;
 
-/// T18: progresso por exercício (spec §4.5). Aberta pela T14 (com o
-/// exercício atual) ou pela T12 (com o treinado mais recentemente); voltar
-/// leva à origem.
 class ProgressScreen extends ConsumerStatefulWidget {
   const ProgressScreen({super.key, this.exerciseId});
 
-  /// Exercício pedido pela rota; `null` usa o treinado mais recentemente.
   final String? exerciseId;
 
   @override
